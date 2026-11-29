@@ -3,6 +3,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.util;
 import com.github.ysbbbbbb.kaleidoscopecookery.api.item.IHasContainer;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -38,9 +39,9 @@ public class ItemUtils {
             entity.playSound(SoundEvents.ITEM_PICKUP, 0.2F, ((random.nextFloat() - random.nextFloat()) * 0.7F + 1.0F) * 2.0F);
         } else if (entity instanceof Player player) {
             ItemHandlerHelper.giveItemToPlayer(player, stack, preferredSlot);
-        } else {
+        } else if (entity.level() instanceof ServerLevel level) {
             // 否则直接在实体所处位置生成物品
-            ItemEntity dropItem = entity.spawnAtLocation(stack);
+            ItemEntity dropItem = entity.spawnAtLocation(level, stack);
             if (dropItem != null) {
                 dropItem.setPickUpDelay(0);
             }
