@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.*;
@@ -41,7 +40,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public class ShawarmaSpitBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock, EntityBlock {
-    public static final MapCodec<ShawarmaSpitBlock> CODEC = simpleCodec(p -> new ShawarmaSpitBlock());
+    public static final MapCodec<ShawarmaSpitBlock> CODEC = simpleCodec(ShawarmaSpitBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
@@ -55,8 +54,8 @@ public class ShawarmaSpitBlock extends HorizontalDirectionalBlock implements Sim
             Block.box(6, 7, 6, 10, 16, 10)
     );
 
-    public ShawarmaSpitBlock() {
-        super(BlockBehaviour.Properties.of()
+    public ShawarmaSpitBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.METAL)
                 .noOcclusion()
                 .instrument(NoteBlockInstrument.BASS)

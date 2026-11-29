@@ -26,8 +26,8 @@ import static com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils.playUseEffe
 import static com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils.shouldPlayUseEffects;
 
 public class ClayPotMilkTeaItem extends BlockItem implements IHasContainer {
-    public ClayPotMilkTeaItem(Block block) {
-        super(block, new Item.Properties().stacksTo(16));
+    public ClayPotMilkTeaItem(Block block, Properties properties) {
+        super(block, properties.overrideDescription(block.getDescriptionId()).stacksTo(16));
     }
 
     @Override

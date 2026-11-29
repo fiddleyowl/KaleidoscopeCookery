@@ -40,8 +40,8 @@ public class BambooTrayBlock extends Block implements EntityBlock {
     public static final BooleanProperty STAND = BooleanProperty.create("stand");
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
 
-    public BambooTrayBlock() {
-        super(Properties.of()
+    public BambooTrayBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.WOOD)
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(0.5F)

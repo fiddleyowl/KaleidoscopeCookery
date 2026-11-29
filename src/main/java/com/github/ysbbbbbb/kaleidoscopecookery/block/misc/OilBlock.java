@@ -10,13 +10,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 
 public class OilBlock extends Block {
-    public OilBlock() {
-        super(BlockBehaviour.Properties.of()
+    public OilBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.ICE)
                 // 讨个好彩头，考上 985
                 .friction(0.985f)

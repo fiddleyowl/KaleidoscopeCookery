@@ -28,8 +28,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.function.Consumer;
 
 public class ScarecrowItem extends Item {
-    public ScarecrowItem() {
-        super(new Properties());
+    public ScarecrowItem(Properties properties) {
+        super(properties);
     }
 
     @Override

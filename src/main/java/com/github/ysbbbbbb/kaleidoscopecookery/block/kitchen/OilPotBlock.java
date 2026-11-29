@@ -21,7 +21,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -41,14 +40,14 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public class OilPotBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock, EntityBlock {
-    public static final MapCodec<OilPotBlock> CODEC = simpleCodec(p -> new OilPotBlock());
+    public static final MapCodec<OilPotBlock> CODEC = simpleCodec(OilPotBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty HAS_OIL = BooleanProperty.create("has_oil");
 
     private static final VoxelShape AABB = Block.box(5, 0, 5, 11, 10, 11);
 
-    public OilPotBlock() {
-        super(BlockBehaviour.Properties.of()
+    public OilPotBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.METAL)
                 .instrument(NoteBlockInstrument.BELL)
                 .instabreak()

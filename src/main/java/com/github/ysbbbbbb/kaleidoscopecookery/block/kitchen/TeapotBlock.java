@@ -21,7 +21,6 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -46,7 +45,7 @@ import static net.minecraft.world.InteractionResult.*;
 
 @SuppressWarnings({"deprecation", "unchecked"})
 public class TeapotBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock, EntityBlock {
-    public static final MapCodec<TeapotBlock> CODEC = simpleCodec(p -> new TeapotBlock());
+    public static final MapCodec<TeapotBlock> CODEC = simpleCodec(TeapotBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final IntegerProperty VARIANT = IntegerProperty.create("variant", 0, 2);
 
@@ -59,8 +58,8 @@ public class TeapotBlock extends HorizontalDirectionalBlock implements SimpleWat
             Block.box(5, 6, 5, 11, 8, 11)
     );
 
-    public TeapotBlock() {
-        super(BlockBehaviour.Properties.of()
+    public TeapotBlock(Properties properties) {
+        super(properties
                 .sound(SoundType.LANTERN)
                 .mapColor(MapColor.COLOR_ORANGE)
                 .noOcclusion()

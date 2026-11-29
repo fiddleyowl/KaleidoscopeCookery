@@ -6,8 +6,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public class FlourItem extends Item {
-    public FlourItem() {
-        super(new Item.Properties());
+    public FlourItem(Properties properties) {
+        super(properties);
     }
 
     @Override

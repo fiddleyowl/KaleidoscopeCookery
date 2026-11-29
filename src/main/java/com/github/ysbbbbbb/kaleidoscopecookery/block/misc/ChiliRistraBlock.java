@@ -24,7 +24,6 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -42,8 +41,8 @@ public class ChiliRistraBlock extends Block {
     private static final VoxelShape AABB_HEAD = Block.box(4, 2, 4, 12, 16, 12);
     private static final VoxelShape AABB_BODY = Block.box(3.5, 0, 3.5, 12.5, 16, 12.5);
 
-    public ChiliRistraBlock() {
-        super(BlockBehaviour.Properties.of()
+    public ChiliRistraBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.COLOR_RED)
                 .noCollision()
                 .instabreak()

@@ -24,7 +24,6 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -48,7 +47,7 @@ import static net.minecraft.world.InteractionResult.TRY_WITH_EMPTY_HAND;
 
 @SuppressWarnings({"deprecation"})
 public class TrashCanBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock, EntityBlock {
-    public static final MapCodec<TrashCanBlock> CODEC = simpleCodec(p -> new TrashCanBlock());
+    public static final MapCodec<TrashCanBlock> CODEC = simpleCodec(TrashCanBlock::new);
     /**
      * 吸取物品的范围
      */
@@ -61,8 +60,8 @@ public class TrashCanBlock extends HorizontalDirectionalBlock implements SimpleW
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    public TrashCanBlock() {
-        super(BlockBehaviour.Properties.of()
+    public TrashCanBlock(Properties properties) {
+        super(properties
                 .sound(SoundType.METAL)
                 .mapColor(MapColor.COLOR_BLACK)
                 .noOcclusion()

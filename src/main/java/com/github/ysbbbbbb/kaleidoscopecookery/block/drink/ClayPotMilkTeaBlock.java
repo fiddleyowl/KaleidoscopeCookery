@@ -15,7 +15,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.MapColor;
@@ -28,10 +27,10 @@ import org.jspecify.annotations.Nullable;
 @SuppressWarnings("deprecation")
 public class ClayPotMilkTeaBlock extends HorizontalDirectionalBlock {
     private static final VoxelShape AABB = Block.box(3, 0, 3, 13, 10, 13);
-    private static final MapCodec<ClayPotMilkTeaBlock> CODEC = simpleCodec(p -> new ClayPotMilkTeaBlock());
+    private static final MapCodec<ClayPotMilkTeaBlock> CODEC = simpleCodec(ClayPotMilkTeaBlock::new);
 
-    public ClayPotMilkTeaBlock() {
-        super(BlockBehaviour.Properties.of()
+    public ClayPotMilkTeaBlock(Properties properties) {
+        super(properties
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.TERRACOTTA_BROWN)

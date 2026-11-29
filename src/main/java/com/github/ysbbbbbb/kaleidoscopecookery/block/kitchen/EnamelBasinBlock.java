@@ -22,7 +22,6 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -55,8 +54,8 @@ public class EnamelBasinBlock extends Block implements SimpleWaterloggedBlock {
             Block.box(2.5, 5, 2.5, 13.5, 6, 13.5),
             Block.box(7, 6, 7, 9, 7, 9));
 
-    public EnamelBasinBlock() {
-        super(BlockBehaviour.Properties.of()
+    public EnamelBasinBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.STONE)
                 .instrument(NoteBlockInstrument.BELL)
                 .strength(1.0F, 1.5F)

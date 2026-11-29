@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -38,13 +37,13 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public class EmptyCupBlock extends HorizontalDirectionalBlock {
-    public static final MapCodec<EmptyCupBlock> CODEC = simpleCodec(p -> new EmptyCupBlock());
+    public static final MapCodec<EmptyCupBlock> CODEC = simpleCodec(EmptyCupBlock::new);
     public static final VoxelShape AABB = Block.box(1, 0, 1, 15, 2, 15);
     public static final int MAX_COUNT = 4;
     public static final IntegerProperty CUP_COUNT = IntegerProperty.create("cup_count", 1, MAX_COUNT);
 
-    public EmptyCupBlock() {
-        super(BlockBehaviour.Properties.of()
+    public EmptyCupBlock(Properties properties) {
+        super(properties
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.WOOD)

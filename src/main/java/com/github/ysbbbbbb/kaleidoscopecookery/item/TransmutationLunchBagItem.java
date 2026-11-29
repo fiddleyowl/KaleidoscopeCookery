@@ -53,8 +53,8 @@ public class TransmutationLunchBagItem extends Item {
 
     private static final int MAX_SIZE = 24;
 
-    public TransmutationLunchBagItem() {
-        super((new Item.Properties()).stacksTo(1).rarity(Rarity.UNCOMMON));
+    public TransmutationLunchBagItem(Properties properties) {
+        super(properties.stacksTo(1).rarity(Rarity.UNCOMMON));
     }
 
     @OnlyIn(Dist.CLIENT)

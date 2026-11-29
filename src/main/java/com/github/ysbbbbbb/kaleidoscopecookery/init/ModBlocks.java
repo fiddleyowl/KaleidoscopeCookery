@@ -29,35 +29,35 @@ public class ModBlocks {
     public static DeferredBlock<Block> STOVE = BLOCKS.registerBlock("stove", StoveBlock::new);
     public static DeferredBlock<Block> POT = BLOCKS.registerBlock("pot", PotBlock::new);
     public static DeferredBlock<Block> STOCKPOT = BLOCKS.registerBlock("stockpot", StockpotBlock::new);
-    public static DeferredBlock<Block> FRUIT_BASKET = BLOCKS.register("fruit_basket", FruitBasketBlock::new);
-    public static DeferredBlock<Block> CHOPPING_BOARD = BLOCKS.register("chopping_board", ChoppingBoardBlock::new);
-    public static DeferredBlock<Block> OIL_BLOCK = BLOCKS.register("oil_block", OilBlock::new);
-    public static DeferredBlock<Block> ENAMEL_BASIN = BLOCKS.register("enamel_basin", EnamelBasinBlock::new);
-    public static DeferredBlock<Block> KITCHENWARE_RACKS = BLOCKS.register("kitchenware_racks", KitchenwareRacksBlock::new);
-    public static DeferredBlock<Block> KITCHEN_SHELF = BLOCKS.register("kitchen_shelf", KitchenShelfBlock::new);
-    public static DeferredBlock<Block> BAMBOO_TRAY = BLOCKS.register("bamboo_tray", BambooTrayBlock::new);
-    public static DeferredBlock<Block> CHILI_RISTRA = BLOCKS.register("chili_ristra", ChiliRistraBlock::new);
-    public static DeferredBlock<Block> STRUNG_MUSHROOMS = BLOCKS.register("strung_mushrooms", StrungMushroomsBlock::new);
-    public static DeferredBlock<Block> STRAW_BLOCK = BLOCKS.register("straw_block", StrawBlocks::new);
-    public static DeferredBlock<Block> SHAWARMA_SPIT = BLOCKS.register("shawarma_spit", ShawarmaSpitBlock::new);
-    public static DeferredBlock<Block> MILLSTONE = BLOCKS.register("millstone", MillstoneBlock::new);
-    public static DeferredBlock<Block> STEAMER = BLOCKS.register("steamer", SteamerBlock::new);
+    public static DeferredBlock<Block> FRUIT_BASKET = BLOCKS.registerBlock("fruit_basket", FruitBasketBlock::new);
+    public static DeferredBlock<Block> CHOPPING_BOARD = BLOCKS.registerBlock("chopping_board", ChoppingBoardBlock::new);
+    public static DeferredBlock<Block> OIL_BLOCK = BLOCKS.registerBlock("oil_block", OilBlock::new);
+    public static DeferredBlock<Block> ENAMEL_BASIN = BLOCKS.registerBlock("enamel_basin", EnamelBasinBlock::new);
+    public static DeferredBlock<Block> KITCHENWARE_RACKS = BLOCKS.registerBlock("kitchenware_racks", KitchenwareRacksBlock::new);
+    public static DeferredBlock<Block> KITCHEN_SHELF = BLOCKS.registerBlock("kitchen_shelf", KitchenShelfBlock::new);
+    public static DeferredBlock<Block> BAMBOO_TRAY = BLOCKS.registerBlock("bamboo_tray", BambooTrayBlock::new);
+    public static DeferredBlock<Block> CHILI_RISTRA = BLOCKS.registerBlock("chili_ristra", ChiliRistraBlock::new);
+    public static DeferredBlock<Block> STRUNG_MUSHROOMS = BLOCKS.registerBlock("strung_mushrooms", StrungMushroomsBlock::new);
+    public static DeferredBlock<Block> STRAW_BLOCK = BLOCKS.registerBlock("straw_block", StrawBlocks::new);
+    public static DeferredBlock<Block> SHAWARMA_SPIT = BLOCKS.registerBlock("shawarma_spit", ShawarmaSpitBlock::new);
+    public static DeferredBlock<Block> MILLSTONE = BLOCKS.registerBlock("millstone", MillstoneBlock::new);
+    public static DeferredBlock<Block> STEAMER = BLOCKS.registerBlock("steamer", SteamerBlock::new);
 
-    public static DeferredBlock<Block> TEAPOT = BLOCKS.register("teapot", TeapotBlock::new);
-    public static DeferredBlock<Block> EMPTY_CUP = BLOCKS.register("empty_cup", EmptyCupBlock::new);
-    public static DeferredBlock<Block> CLAY_POT_MILK_TEA = BLOCKS.register("clay_pot_milk_tea", ClayPotMilkTeaBlock::new);
+    public static DeferredBlock<Block> TEAPOT = BLOCKS.registerBlock("teapot", TeapotBlock::new);
+    public static DeferredBlock<Block> EMPTY_CUP = BLOCKS.registerBlock("empty_cup", EmptyCupBlock::new);
+    public static DeferredBlock<Block> CLAY_POT_MILK_TEA = BLOCKS.registerBlock("clay_pot_milk_tea", ClayPotMilkTeaBlock::new);
 
-    public static DeferredBlock<Block> TRASH_CAN = BLOCKS.register("trash_can", TrashCanBlock::new);
+    public static DeferredBlock<Block> TRASH_CAN = BLOCKS.registerBlock("trash_can", TrashCanBlock::new);
 
-    public static DeferredBlock<Block> OIL_POT = BLOCKS.register("oil_pot", OilPotBlock::new);
-    public static DeferredBlock<Block> RECIPE_BLOCK = BLOCKS.register("recipe_block", RecipeBlock::new);
-    public static DeferredBlock<Block> TEA_BANNER = BLOCKS.register("tea_banner", TeaBannerBlock::new);
+    public static DeferredBlock<Block> OIL_POT = BLOCKS.registerBlock("oil_pot", OilPotBlock::new);
+    public static DeferredBlock<Block> RECIPE_BLOCK = BLOCKS.registerBlock("recipe_block", RecipeBlock::new);
+    public static DeferredBlock<Block> TEA_BANNER = BLOCKS.registerBlock("tea_banner", TeaBannerBlock::new);
 
     public static DeferredBlock<Block> TOMATO_CROP = BLOCKS.registerBlock("tomato_crop", properties -> new BaseCropBlock(properties, ModItems.TOMATO, ModItems.TOMATO_SEED));
     public static DeferredBlock<Block> CHILI_CROP = BLOCKS.registerBlock("chili_crop", ChiliCropBlock::new);
     public static DeferredBlock<Block> LETTUCE_CROP = BLOCKS.registerBlock("lettuce_crop", LettuceCropBlock::new);
     public static DeferredBlock<Block> RICE_CROP = BLOCKS.registerBlock("rice_crop", RiceCropBlock::new);
-    public static DeferredBlock<Block> TEA_TREE = BLOCKS.register("tea_tree", TeaTreeBlock::new);
+    public static DeferredBlock<Block> TEA_TREE = BLOCKS.registerBlock("tea_tree", TeaTreeBlock::new);
 
     public static DeferredBlock<Block> COOK_STOOL_OAK = BLOCKS.registerBlock("cook_stool_oak", CookStoolBlock::new);
     public static DeferredBlock<Block> COOK_STOOL_SPRUCE = BLOCKS.registerBlock("cook_stool_spruce", CookStoolBlock::new);
@@ -95,9 +95,9 @@ public class ModBlocks {
     public static DeferredBlock<Block> TABLE_MANGROVE = BLOCKS.registerBlock("table_mangrove", TableBlock::new);
     public static DeferredBlock<Block> TABLE_WARPED = BLOCKS.registerBlock("table_warped", TableBlock::new);
 
-    public static DeferredBlock<Block> LONG_BENCH = BLOCKS.register("long_bench", LongBenchBlock::new);
-    public static DeferredBlock<Block> RED_LANTERN = BLOCKS.register("red_lantern", RedLanternBlock::new);
-    public static DeferredBlock<Block> EIGHT_IMMORTALS_TABLE = BLOCKS.register("eight_immortals_table", EightImmortalsTableBlock::new);
+    public static DeferredBlock<Block> LONG_BENCH = BLOCKS.registerBlock("long_bench", LongBenchBlock::new);
+    public static DeferredBlock<Block> RED_LANTERN = BLOCKS.registerBlock("red_lantern", RedLanternBlock::new);
+    public static DeferredBlock<Block> EIGHT_IMMORTALS_TABLE = BLOCKS.registerBlock("eight_immortals_table", EightImmortalsTableBlock::new);
 
     public static DeferredBlock<Block> CANDIED_GLOW_BERRY_SKEWER_UPRIGHT = candiedSkewer(
             "candied_glow_berry_skewer_upright", 12, true,
@@ -154,7 +154,8 @@ public class ModBlocks {
             properties, ModFoods.COLD_CUT_HAM_SLICES_BLOCK, 8, null
     ));
 
-    public static DeferredBlock<Block> BAMBOO_TUBE_RICE = BLOCKS.register("bamboo_tube_rice", StackableFoodBlock.create()
+    public static DeferredBlock<Block> BAMBOO_TUBE_RICE = BLOCKS.registerBlock(
+            "bamboo_tube_rice", properties -> StackableFoodBlock.create(properties)
             .maxCount(4)
             .item(() -> ModItems.BAMBOO_TUBE_RICE.get())
             .shapes(
@@ -168,7 +169,7 @@ public class ModBlocks {
                             Block.box(4, 0, 0, 12, 10, 15)
                     ),
                     Block.box(0, 0, 0, 16, 10, 16)
-            ).build());
+            ).build().get());
 
     public static Supplier<BlockEntityType<PotBlockEntity>> POT_BE = BLOCK_ENTITIES.register("pot",
             () -> new BlockEntityType<>(PotBlockEntity::new, POT.get()));
@@ -231,6 +232,6 @@ public class ModBlocks {
     ));
 
     private static DeferredBlock<Block> candiedSkewer(String name, int maxCount, boolean upright, Supplier<Item> item, int lightLevel) {
-        return BLOCKS.register(name, () -> new CandiedSkewerBlock(maxCount, item, lightLevel, upright));
+        return BLOCKS.registerBlock(name, properties -> new CandiedSkewerBlock(properties, maxCount, item, lightLevel, upright));
     }
 }

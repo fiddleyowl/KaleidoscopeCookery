@@ -6,7 +6,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.TooltipFlag;
@@ -22,8 +21,8 @@ public class StockpotLidItem extends ShieldItem {
     private static final int NORMAL = 0;
     private static final int USING = 1;
 
-    public StockpotLidItem() {
-        super(new Item.Properties().durability(120));
+    public StockpotLidItem(Properties properties) {
+        super(properties.durability(120));
     }
 
     @OnlyIn(Dist.CLIENT)

@@ -26,13 +26,13 @@ import org.jspecify.annotations.Nullable;
 
 public class EightImmortalsTableBlock extends HorizontalDirectionalBlock {
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
-    private static final MapCodec<EightImmortalsTableBlock> CODEC = simpleCodec(p -> new EightImmortalsTableBlock());
+    private static final MapCodec<EightImmortalsTableBlock> CODEC = simpleCodec(EightImmortalsTableBlock::new);
 
     private static final VoxelShape SELECTION_SHAPE = Block.box(0, 0, 0, 16, 16, 16);
     private static final VoxelShape COLLISION_SHAPE = Block.box(0, 12, 0, 16, 16, 16);
 
-    public EightImmortalsTableBlock() {
-        super(Properties.of()
+    public EightImmortalsTableBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.WOOD)
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(2.0F, 3.0F)

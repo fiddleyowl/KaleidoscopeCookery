@@ -9,8 +9,8 @@ import net.minecraft.world.level.Level;
 public class ChiliItem extends Item {
     private final int damage;
 
-    public ChiliItem(int damage) {
-        super(ModFoods.CHILI.applyTo(new Item.Properties()));
+    public ChiliItem(int damage, Properties properties) {
+        super(ModFoods.CHILI.applyTo(properties));
         this.damage = damage;
     }
 

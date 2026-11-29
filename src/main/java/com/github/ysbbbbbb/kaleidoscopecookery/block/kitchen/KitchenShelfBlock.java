@@ -40,7 +40,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 
 @SuppressWarnings("deprecation")
 public class KitchenShelfBlock extends BaseEntityBlock implements EntityBlock {
-    public static final MapCodec<KitchenShelfBlock> CODEC = simpleCodec(p -> new KitchenShelfBlock());
+    public static final MapCodec<KitchenShelfBlock> CODEC = simpleCodec(KitchenShelfBlock::new);
     public static final BooleanProperty SNEAK_PLACED = BooleanProperty.create("sneak_placed");
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
 
@@ -49,8 +49,8 @@ public class KitchenShelfBlock extends BaseEntityBlock implements EntityBlock {
      */
     private static final int DISPENSE_DELAY = 4;
 
-    public KitchenShelfBlock() {
-        super(Properties.of()
+    public KitchenShelfBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.WOOD)
                 .strength(2.0F)
                 .sound(SoundType.WOOD)

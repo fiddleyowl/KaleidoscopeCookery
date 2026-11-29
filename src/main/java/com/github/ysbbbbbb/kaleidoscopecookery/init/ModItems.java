@@ -18,49 +18,58 @@ public final class ModItems {
             properties -> new WithTooltipsBlockItem(ModBlocks.POT.get(), properties.useBlockDescriptionPrefix(), "pot", "pot.fail"));
     public static DeferredItem<Item> STOCKPOT = ITEMS.registerItem("stockpot",
             properties -> new WithTooltipsBlockItem(ModBlocks.STOCKPOT.get(), properties.useBlockDescriptionPrefix(), "stockpot", "stockpot.fail"));
-    public static DeferredItem<Item> STOCKPOT_LID = ITEMS.register("stockpot_lid", StockpotLidItem::new);
+    public static DeferredItem<Item> STOCKPOT_LID = ITEMS.registerItem("stockpot_lid", StockpotLidItem::new);
     public static DeferredItem<Item> CHOPPING_BOARD = ITEMS.registerItem("chopping_board",
             properties -> new WithTooltipsBlockItem(ModBlocks.CHOPPING_BOARD.get(), properties.useBlockDescriptionPrefix(), "chopping_board"));
-    public static DeferredItem<Item> KITCHENWARE_RACKS = ITEMS.register("kitchenware_racks", () -> new WithTooltipsBlockItem(ModBlocks.KITCHENWARE_RACKS.get(), "kitchenware_racks"));
-    public static DeferredItem<Item> KITCHEN_SHELF = ITEMS.register("kitchen_shelf", () -> new BlockItem(ModBlocks.KITCHEN_SHELF.get(), new Item.Properties()));
-    public static DeferredItem<Item> BAMBOO_TRAY = ITEMS.register("bamboo_tray", () -> new BlockItem(ModBlocks.BAMBOO_TRAY.get(), new Item.Properties()));
+    public static DeferredItem<Item> KITCHENWARE_RACKS = ITEMS.registerItem("kitchenware_racks",
+            properties -> new WithTooltipsBlockItem(ModBlocks.KITCHENWARE_RACKS.get(), properties.useBlockDescriptionPrefix(), "kitchenware_racks"));
+    public static DeferredItem<Item> KITCHEN_SHELF = ITEMS.registerItem("kitchen_shelf",
+            properties -> new BlockItem(ModBlocks.KITCHEN_SHELF.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> BAMBOO_TRAY = ITEMS.registerItem("bamboo_tray",
+            properties -> new BlockItem(ModBlocks.BAMBOO_TRAY.get(), properties.useBlockDescriptionPrefix()));
     public static DeferredItem<Item> SHAWARMA_SPIT = ITEMS.registerItem("shawarma_spit",
             properties -> new WithTooltipsBlockItem(ModBlocks.SHAWARMA_SPIT.get(), properties.useBlockDescriptionPrefix(), "shawarma_spit"));
     public static DeferredItem<Item> MILLSTONE = ITEMS.registerItem("millstone",
             properties -> new WithTooltipsBlockItem(ModBlocks.MILLSTONE.get(), properties.useBlockDescriptionPrefix(), "millstone"));
-    public static DeferredItem<Item> STEAMER = ITEMS.register("steamer", SteamerItem::new);
+    public static DeferredItem<Item> STEAMER = ITEMS.registerItem("steamer", SteamerItem::new);
 
     // 茶
-    public static DeferredItem<Item> TEAPOT = ITEMS.register("teapot", TeapotItem::new);
-    public static DeferredItem<Item> EMPTY_CUP = ITEMS.register("empty_cup", EmptyCupItem::new);
-    public static DeferredItem<Item> TIEGUANYIN_TEA_BAG = ITEMS.register("tieguanyin_tea_bag", () -> new Item(new Item.Properties()));
-    public static DeferredItem<Item> BILUOCHUN_TEA_BAG = ITEMS.register("biluochun_tea_bag", () -> new Item(new Item.Properties()));
-    public static DeferredItem<Item> OOLONG_TEA_BAG = ITEMS.register("oolong_tea_bag", () -> new Item(new Item.Properties()));
-    public static DeferredItem<Item> SAKURA_FUBUKI_TEA_BAG = ITEMS.register("sakura_fubuki_tea_bag", () -> new Item(new Item.Properties()));
-    public static DeferredItem<Item> BARLEY_TEA_BAG = ITEMS.register("barley_tea_bag", () -> new Item(new Item.Properties()));
-    public static DeferredItem<Item> BUTTER_TEA_BAG = ITEMS.register("butter_tea_bag", () -> new Item(new Item.Properties()));
-    public static DeferredItem<Item> CLAY_POT_MILK_TEA = ITEMS.register("clay_pot_milk_tea", () -> new ClayPotMilkTeaItem(ModBlocks.CLAY_POT_MILK_TEA.get()));
+    public static DeferredItem<Item> TEAPOT = ITEMS.registerItem("teapot", TeapotItem::new);
+    public static DeferredItem<Item> EMPTY_CUP = ITEMS.registerItem("empty_cup", EmptyCupItem::new);
+    public static DeferredItem<Item> TIEGUANYIN_TEA_BAG = ITEMS.registerSimpleItem("tieguanyin_tea_bag");
+    public static DeferredItem<Item> BILUOCHUN_TEA_BAG = ITEMS.registerSimpleItem("biluochun_tea_bag");
+    public static DeferredItem<Item> OOLONG_TEA_BAG = ITEMS.registerSimpleItem("oolong_tea_bag");
+    public static DeferredItem<Item> SAKURA_FUBUKI_TEA_BAG = ITEMS.registerSimpleItem("sakura_fubuki_tea_bag");
+    public static DeferredItem<Item> BARLEY_TEA_BAG = ITEMS.registerSimpleItem("barley_tea_bag");
+    public static DeferredItem<Item> BUTTER_TEA_BAG = ITEMS.registerSimpleItem("butter_tea_bag");
+    public static DeferredItem<Item> CLAY_POT_MILK_TEA = ITEMS.registerItem("clay_pot_milk_tea",
+            properties -> new ClayPotMilkTeaItem(ModBlocks.CLAY_POT_MILK_TEA.get(), properties));
 
     // 垃圾桶
-    public static DeferredItem<Item> TRASH_CAN = ITEMS.register("trash_can", () -> new BlockItem(ModBlocks.TRASH_CAN.get(), new Item.Properties()));
+    public static DeferredItem<Item> TRASH_CAN = ITEMS.registerItem("trash_can",
+            properties -> new BlockItem(ModBlocks.TRASH_CAN.get(), properties.useBlockDescriptionPrefix()));
 
     // 油
-    public static DeferredItem<Item> OIL = ITEMS.register("oil", OilItem::new);
-    public static DeferredItem<Item> OIL_POT = ITEMS.register("oil_pot", OilPotItem::new);
-    public static DeferredItem<Item> OIL_BLOCK = ITEMS.register("oil_block", () -> new BlockItem(ModBlocks.OIL_BLOCK.get(), new Item.Properties()));
+    public static DeferredItem<Item> OIL = ITEMS.registerItem("oil", OilItem::new);
+    public static DeferredItem<Item> OIL_POT = ITEMS.registerItem("oil_pot", OilPotItem::new);
+    public static DeferredItem<Item> OIL_BLOCK = ITEMS.registerItem("oil_block",
+            properties -> new BlockItem(ModBlocks.OIL_BLOCK.get(), properties.useBlockDescriptionPrefix()));
     public static DeferredItem<Item> ENAMEL_BASIN = ITEMS.registerItem("enamel_basin",
             properties -> new WithTooltipsBlockItem(ModBlocks.ENAMEL_BASIN.get(), properties.useBlockDescriptionPrefix(), "enamel_basin"));
 
     // 杂项
-    public static DeferredItem<Item> CHILI_RISTRA = ITEMS.register("chili_ristra", () -> new BlockItem(ModBlocks.CHILI_RISTRA.get(), new Item.Properties()));
-    public static DeferredItem<Item> STRUNG_MUSHROOMS = ITEMS.register("strung_mushrooms", () -> new BlockItem(ModBlocks.STRUNG_MUSHROOMS.get(), new Item.Properties()));
-    public static DeferredItem<Item> STRAW_BLOCK = ITEMS.register("straw_block", () -> new BlockItem(ModBlocks.STRAW_BLOCK.get(), new Item.Properties()));
+    public static DeferredItem<Item> CHILI_RISTRA = ITEMS.registerItem("chili_ristra",
+            properties -> new BlockItem(ModBlocks.CHILI_RISTRA.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> STRUNG_MUSHROOMS = ITEMS.registerItem("strung_mushrooms",
+            properties -> new BlockItem(ModBlocks.STRUNG_MUSHROOMS.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> STRAW_BLOCK = ITEMS.registerItem("straw_block",
+            properties -> new BlockItem(ModBlocks.STRAW_BLOCK.get(), properties.useBlockDescriptionPrefix()));
     public static DeferredItem<Item> FRUIT_BASKET = ITEMS.registerItem("fruit_basket",
             properties -> new FruitBasketItem(properties.useBlockDescriptionPrefix()));
-    public static DeferredItem<Item> SCARECROW = ITEMS.register("scarecrow", ScarecrowItem::new);
-    public static DeferredItem<Item> RECIPE_ITEM = ITEMS.register("recipe_item", RecipeItem::new);
-    public static DeferredItem<Item> TRANSMUTATION_LUNCH_BAG = ITEMS.register("transmutation_lunch_bag", TransmutationLunchBagItem::new);
-    public static DeferredItem<Item> TEA_BANNER = ITEMS.register("tea_banner", TeaBannerItem::new);
+    public static DeferredItem<Item> SCARECROW = ITEMS.registerItem("scarecrow", ScarecrowItem::new);
+    public static DeferredItem<Item> RECIPE_ITEM = ITEMS.registerItem("recipe_item", RecipeItem::new);
+    public static DeferredItem<Item> TRANSMUTATION_LUNCH_BAG = ITEMS.registerItem("transmutation_lunch_bag", TransmutationLunchBagItem::new);
+    public static DeferredItem<Item> TEA_BANNER = ITEMS.registerItem("tea_banner", TeaBannerItem::new);
 
     // 工具
     public static DeferredItem<Item> IRON_KITCHEN_KNIFE = ITEMS.registerItem("iron_kitchen_knife",
@@ -98,56 +107,93 @@ public final class ModItems {
             properties -> new WithTooltipsBlockItem(ModBlocks.TEA_TREE.get(), properties.useItemDescriptionPrefix(), "crop_seed"));
 
     // 凳子
-    public static DeferredItem<Item> COOK_STOOL_OAK = ITEMS.register("cook_stool_oak", () -> new BlockItem(ModBlocks.COOK_STOOL_OAK.get(), new Item.Properties()));
-    public static DeferredItem<Item> COOK_STOOL_SPRUCE = ITEMS.register("cook_stool_spruce", () -> new BlockItem(ModBlocks.COOK_STOOL_SPRUCE.get(), new Item.Properties()));
-    public static DeferredItem<Item> COOK_STOOL_ACACIA = ITEMS.register("cook_stool_acacia", () -> new BlockItem(ModBlocks.COOK_STOOL_ACACIA.get(), new Item.Properties()));
-    public static DeferredItem<Item> COOK_STOOL_BAMBOO = ITEMS.register("cook_stool_bamboo", () -> new BlockItem(ModBlocks.COOK_STOOL_BAMBOO.get(), new Item.Properties()));
-    public static DeferredItem<Item> COOK_STOOL_BIRCH = ITEMS.register("cook_stool_birch", () -> new BlockItem(ModBlocks.COOK_STOOL_BIRCH.get(), new Item.Properties()));
-    public static DeferredItem<Item> COOK_STOOL_CHERRY = ITEMS.register("cook_stool_cherry", () -> new BlockItem(ModBlocks.COOK_STOOL_CHERRY.get(), new Item.Properties()));
-    public static DeferredItem<Item> COOK_STOOL_CRIMSON = ITEMS.register("cook_stool_crimson", () -> new BlockItem(ModBlocks.COOK_STOOL_CRIMSON.get(), new Item.Properties()));
-    public static DeferredItem<Item> COOK_STOOL_DARK_OAK = ITEMS.register("cook_stool_dark_oak", () -> new BlockItem(ModBlocks.COOK_STOOL_DARK_OAK.get(), new Item.Properties()));
-    public static DeferredItem<Item> COOK_STOOL_JUNGLE = ITEMS.register("cook_stool_jungle", () -> new BlockItem(ModBlocks.COOK_STOOL_JUNGLE.get(), new Item.Properties()));
-    public static DeferredItem<Item> COOK_STOOL_MANGROVE = ITEMS.register("cook_stool_mangrove", () -> new BlockItem(ModBlocks.COOK_STOOL_MANGROVE.get(), new Item.Properties()));
-    public static DeferredItem<Item> COOK_STOOL_WARPED = ITEMS.register("cook_stool_warped", () -> new BlockItem(ModBlocks.COOK_STOOL_WARPED.get(), new Item.Properties()));
+    public static DeferredItem<Item> COOK_STOOL_OAK = ITEMS.registerItem("cook_stool_oak",
+            properties -> new BlockItem(ModBlocks.COOK_STOOL_OAK.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> COOK_STOOL_SPRUCE = ITEMS.registerItem("cook_stool_spruce",
+            properties -> new BlockItem(ModBlocks.COOK_STOOL_SPRUCE.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> COOK_STOOL_ACACIA = ITEMS.registerItem("cook_stool_acacia",
+            properties -> new BlockItem(ModBlocks.COOK_STOOL_ACACIA.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> COOK_STOOL_BAMBOO = ITEMS.registerItem("cook_stool_bamboo",
+            properties -> new BlockItem(ModBlocks.COOK_STOOL_BAMBOO.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> COOK_STOOL_BIRCH = ITEMS.registerItem("cook_stool_birch",
+            properties -> new BlockItem(ModBlocks.COOK_STOOL_BIRCH.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> COOK_STOOL_CHERRY = ITEMS.registerItem("cook_stool_cherry",
+            properties -> new BlockItem(ModBlocks.COOK_STOOL_CHERRY.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> COOK_STOOL_CRIMSON = ITEMS.registerItem("cook_stool_crimson",
+            properties -> new BlockItem(ModBlocks.COOK_STOOL_CRIMSON.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> COOK_STOOL_DARK_OAK = ITEMS.registerItem("cook_stool_dark_oak",
+            properties -> new BlockItem(ModBlocks.COOK_STOOL_DARK_OAK.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> COOK_STOOL_JUNGLE = ITEMS.registerItem("cook_stool_jungle",
+            properties -> new BlockItem(ModBlocks.COOK_STOOL_JUNGLE.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> COOK_STOOL_MANGROVE = ITEMS.registerItem("cook_stool_mangrove",
+            properties -> new BlockItem(ModBlocks.COOK_STOOL_MANGROVE.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> COOK_STOOL_WARPED = ITEMS.registerItem("cook_stool_warped",
+            properties -> new BlockItem(ModBlocks.COOK_STOOL_WARPED.get(), properties.useBlockDescriptionPrefix()));
 
     // 椅子
-    public static DeferredItem<Item> CHAIR_OAK = ITEMS.register("chair_oak", () -> new BlockItem(ModBlocks.CHAIR_OAK.get(), new Item.Properties()));
-    public static DeferredItem<Item> CHAIR_SPRUCE = ITEMS.register("chair_spruce", () -> new BlockItem(ModBlocks.CHAIR_SPRUCE.get(), new Item.Properties()));
-    public static DeferredItem<Item> CHAIR_ACACIA = ITEMS.register("chair_acacia", () -> new BlockItem(ModBlocks.CHAIR_ACACIA.get(), new Item.Properties()));
-    public static DeferredItem<Item> CHAIR_BAMBOO = ITEMS.register("chair_bamboo", () -> new BlockItem(ModBlocks.CHAIR_BAMBOO.get(), new Item.Properties()));
-    public static DeferredItem<Item> CHAIR_BIRCH = ITEMS.register("chair_birch", () -> new BlockItem(ModBlocks.CHAIR_BIRCH.get(), new Item.Properties()));
-    public static DeferredItem<Item> CHAIR_CHERRY = ITEMS.register("chair_cherry", () -> new BlockItem(ModBlocks.CHAIR_CHERRY.get(), new Item.Properties()));
-    public static DeferredItem<Item> CHAIR_CRIMSON = ITEMS.register("chair_crimson", () -> new BlockItem(ModBlocks.CHAIR_CRIMSON.get(), new Item.Properties()));
-    public static DeferredItem<Item> CHAIR_DARK_OAK = ITEMS.register("chair_dark_oak", () -> new BlockItem(ModBlocks.CHAIR_DARK_OAK.get(), new Item.Properties()));
-    public static DeferredItem<Item> CHAIR_JUNGLE = ITEMS.register("chair_jungle", () -> new BlockItem(ModBlocks.CHAIR_JUNGLE.get(), new Item.Properties()));
-    public static DeferredItem<Item> CHAIR_MANGROVE = ITEMS.register("chair_mangrove", () -> new BlockItem(ModBlocks.CHAIR_MANGROVE.get(), new Item.Properties()));
-    public static DeferredItem<Item> CHAIR_WARPED = ITEMS.register("chair_warped", () -> new BlockItem(ModBlocks.CHAIR_WARPED.get(), new Item.Properties()));
+    public static DeferredItem<Item> CHAIR_OAK = ITEMS.registerItem("chair_oak",
+            properties -> new BlockItem(ModBlocks.CHAIR_OAK.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> CHAIR_SPRUCE = ITEMS.registerItem("chair_spruce",
+            properties -> new BlockItem(ModBlocks.CHAIR_SPRUCE.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> CHAIR_ACACIA = ITEMS.registerItem("chair_acacia",
+            properties -> new BlockItem(ModBlocks.CHAIR_ACACIA.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> CHAIR_BAMBOO = ITEMS.registerItem("chair_bamboo",
+            properties -> new BlockItem(ModBlocks.CHAIR_BAMBOO.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> CHAIR_BIRCH = ITEMS.registerItem("chair_birch",
+            properties -> new BlockItem(ModBlocks.CHAIR_BIRCH.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> CHAIR_CHERRY = ITEMS.registerItem("chair_cherry",
+            properties -> new BlockItem(ModBlocks.CHAIR_CHERRY.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> CHAIR_CRIMSON = ITEMS.registerItem("chair_crimson",
+            properties -> new BlockItem(ModBlocks.CHAIR_CRIMSON.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> CHAIR_DARK_OAK = ITEMS.registerItem("chair_dark_oak",
+            properties -> new BlockItem(ModBlocks.CHAIR_DARK_OAK.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> CHAIR_JUNGLE = ITEMS.registerItem("chair_jungle",
+            properties -> new BlockItem(ModBlocks.CHAIR_JUNGLE.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> CHAIR_MANGROVE = ITEMS.registerItem("chair_mangrove",
+            properties -> new BlockItem(ModBlocks.CHAIR_MANGROVE.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> CHAIR_WARPED = ITEMS.registerItem("chair_warped",
+            properties -> new BlockItem(ModBlocks.CHAIR_WARPED.get(), properties.useBlockDescriptionPrefix()));
 
     // 桌子
-    public static DeferredItem<Item> TABLE_OAK = ITEMS.register("table_oak", () -> new BlockItem(ModBlocks.TABLE_OAK.get(), new Item.Properties()));
-    public static DeferredItem<Item> TABLE_SPRUCE = ITEMS.register("table_spruce", () -> new BlockItem(ModBlocks.TABLE_SPRUCE.get(), new Item.Properties()));
-    public static DeferredItem<Item> TABLE_ACACIA = ITEMS.register("table_acacia", () -> new BlockItem(ModBlocks.TABLE_ACACIA.get(), new Item.Properties()));
-    public static DeferredItem<Item> TABLE_BAMBOO = ITEMS.register("table_bamboo", () -> new BlockItem(ModBlocks.TABLE_BAMBOO.get(), new Item.Properties()));
-    public static DeferredItem<Item> TABLE_BIRCH = ITEMS.register("table_birch", () -> new BlockItem(ModBlocks.TABLE_BIRCH.get(), new Item.Properties()));
-    public static DeferredItem<Item> TABLE_CHERRY = ITEMS.register("table_cherry", () -> new BlockItem(ModBlocks.TABLE_CHERRY.get(), new Item.Properties()));
-    public static DeferredItem<Item> TABLE_CRIMSON = ITEMS.register("table_crimson", () -> new BlockItem(ModBlocks.TABLE_CRIMSON.get(), new Item.Properties()));
-    public static DeferredItem<Item> TABLE_DARK_OAK = ITEMS.register("table_dark_oak", () -> new BlockItem(ModBlocks.TABLE_DARK_OAK.get(), new Item.Properties()));
-    public static DeferredItem<Item> TABLE_JUNGLE = ITEMS.register("table_jungle", () -> new BlockItem(ModBlocks.TABLE_JUNGLE.get(), new Item.Properties()));
-    public static DeferredItem<Item> TABLE_MANGROVE = ITEMS.register("table_mangrove", () -> new BlockItem(ModBlocks.TABLE_MANGROVE.get(), new Item.Properties()));
-    public static DeferredItem<Item> TABLE_WARPED = ITEMS.register("table_warped", () -> new BlockItem(ModBlocks.TABLE_WARPED.get(), new Item.Properties()));
-    public static DeferredItem<Item> LONG_BENCH = ITEMS.register("long_bench", () -> new BlockItem(ModBlocks.LONG_BENCH.get(), new Item.Properties()));
-    public static DeferredItem<Item> RED_LANTERN = ITEMS.register("red_lantern", () -> new BlockItem(ModBlocks.RED_LANTERN.get(), new Item.Properties()));
-    public static DeferredItem<Item> EIGHT_IMMORTALS_TABLE = ITEMS.register("eight_immortals_table", () -> new BlockItem(ModBlocks.EIGHT_IMMORTALS_TABLE.get(), new Item.Properties()));
+    public static DeferredItem<Item> TABLE_OAK = ITEMS.registerItem("table_oak",
+            properties -> new BlockItem(ModBlocks.TABLE_OAK.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> TABLE_SPRUCE = ITEMS.registerItem("table_spruce",
+            properties -> new BlockItem(ModBlocks.TABLE_SPRUCE.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> TABLE_ACACIA = ITEMS.registerItem("table_acacia",
+            properties -> new BlockItem(ModBlocks.TABLE_ACACIA.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> TABLE_BAMBOO = ITEMS.registerItem("table_bamboo",
+            properties -> new BlockItem(ModBlocks.TABLE_BAMBOO.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> TABLE_BIRCH = ITEMS.registerItem("table_birch",
+            properties -> new BlockItem(ModBlocks.TABLE_BIRCH.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> TABLE_CHERRY = ITEMS.registerItem("table_cherry",
+            properties -> new BlockItem(ModBlocks.TABLE_CHERRY.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> TABLE_CRIMSON = ITEMS.registerItem("table_crimson",
+            properties -> new BlockItem(ModBlocks.TABLE_CRIMSON.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> TABLE_DARK_OAK = ITEMS.registerItem("table_dark_oak",
+            properties -> new BlockItem(ModBlocks.TABLE_DARK_OAK.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> TABLE_JUNGLE = ITEMS.registerItem("table_jungle",
+            properties -> new BlockItem(ModBlocks.TABLE_JUNGLE.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> TABLE_MANGROVE = ITEMS.registerItem("table_mangrove",
+            properties -> new BlockItem(ModBlocks.TABLE_MANGROVE.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> TABLE_WARPED = ITEMS.registerItem("table_warped",
+            properties -> new BlockItem(ModBlocks.TABLE_WARPED.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> LONG_BENCH = ITEMS.registerItem("long_bench",
+            properties -> new BlockItem(ModBlocks.LONG_BENCH.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> RED_LANTERN = ITEMS.registerItem("red_lantern",
+            properties -> new BlockItem(ModBlocks.RED_LANTERN.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> EIGHT_IMMORTALS_TABLE = ITEMS.registerItem("eight_immortals_table",
+            properties -> new BlockItem(ModBlocks.EIGHT_IMMORTALS_TABLE.get(), properties.useBlockDescriptionPrefix()));
 
     // 蔬菜食材
-    public static DeferredItem<Item> TOMATO = ITEMS.register("tomato", () -> new Item(ModFoods.TOMATO.applyTo(new Item.Properties())));
-    public static DeferredItem<Item> RED_CHILI = ITEMS.register("red_chili", () -> new ChiliItem(2));
-    public static DeferredItem<Item> GREEN_CHILI = ITEMS.register("green_chili", () -> new ChiliItem(1));
-    public static DeferredItem<Item> LETTUCE = ITEMS.register("lettuce", () -> new Item(ModFoods.LETTUCE.applyTo(new Item.Properties())));
-    public static DeferredItem<Item> RICE_PANICLE = ITEMS.register("rice_panicle", () -> new Item(new Item.Properties()));
-    public static DeferredItem<Item> FRESH_TEA_LEAVES = ITEMS.register("fresh_tea_leaves", () -> new Item(new Item.Properties()));
-    public static DeferredItem<Item> DRIED_TEA_LEAVES = ITEMS.register("dried_tea_leaves", () -> new Item(new Item.Properties()));
-    public static DeferredItem<Item> CATERPILLAR = ITEMS.register("caterpillar", () -> new WithTooltipsItem(ModFoods.CATERPILLAR.applyTo(new Item.Properties()), "caterpillar"));
+    public static DeferredItem<Item> TOMATO = ITEMS.registerSimpleItem("tomato", properties -> ModFoods.TOMATO.applyTo(properties));
+    public static DeferredItem<Item> RED_CHILI = ITEMS.registerItem("red_chili", properties -> new ChiliItem(2, properties));
+    public static DeferredItem<Item> GREEN_CHILI = ITEMS.registerItem("green_chili", properties -> new ChiliItem(1, properties));
+    public static DeferredItem<Item> LETTUCE = ITEMS.registerSimpleItem("lettuce", properties -> ModFoods.LETTUCE.applyTo(properties));
+    public static DeferredItem<Item> RICE_PANICLE = ITEMS.registerSimpleItem("rice_panicle");
+    public static DeferredItem<Item> FRESH_TEA_LEAVES = ITEMS.registerSimpleItem("fresh_tea_leaves");
+    public static DeferredItem<Item> DRIED_TEA_LEAVES = ITEMS.registerSimpleItem("dried_tea_leaves");
+    public static DeferredItem<Item> CATERPILLAR = ITEMS.registerItem("caterpillar",
+            properties -> new WithTooltipsItem(ModFoods.CATERPILLAR.applyTo(properties), "caterpillar"));
 
     // 果串
     public static DeferredItem<Item> GLOW_BERRY_SKEWER = ITEMS.registerItem("glow_berry_skewer", properties -> new FruitSkewerItem(properties, ModFoods.BERRY_SKEWER));
@@ -174,20 +220,20 @@ public final class ModItems {
                     ModBlocks.CANDIED_CATERPILLAR_SKEWER_UPRIGHT, ModBlocks.CANDIED_CATERPILLAR_SKEWER_SIDE, ModFoods.CANDIED_CATERPILLAR_SKEWER, MobEffects.NAUSEA, 15 * 20));
 
     // 面类食材
-    public static DeferredItem<Item> FLOUR = ITEMS.register("flour", FlourItem::new);
-    public static DeferredItem<Item> RAW_DOUGH = ITEMS.register("raw_dough", RawDoughItem::new);
-    public static DeferredItem<Item> RAW_NOODLES = ITEMS.register("raw_noodles", () -> new Item(new Item.Properties()));
-    public static DeferredItem<Item> STUFFED_DOUGH_FOOD = ITEMS.register("stuffed_dough_food", () -> new Item(new Item.Properties()));
-    public static DeferredItem<Item> RAW_ZONGZI = ITEMS.register("raw_zongzi", () -> new Item(new Item.Properties()));
-    public static DeferredItem<Item> RAW_BAMBOO_TUBE_RICE = ITEMS.register("raw_bamboo_tube_rice", () -> new Item(new Item.Properties()));
+    public static DeferredItem<Item> FLOUR = ITEMS.registerItem("flour", FlourItem::new);
+    public static DeferredItem<Item> RAW_DOUGH = ITEMS.registerItem("raw_dough", RawDoughItem::new);
+    public static DeferredItem<Item> RAW_NOODLES = ITEMS.registerSimpleItem("raw_noodles");
+    public static DeferredItem<Item> STUFFED_DOUGH_FOOD = ITEMS.registerSimpleItem("stuffed_dough_food");
+    public static DeferredItem<Item> RAW_ZONGZI = ITEMS.registerSimpleItem("raw_zongzi");
+    public static DeferredItem<Item> RAW_BAMBOO_TUBE_RICE = ITEMS.registerSimpleItem("raw_bamboo_tube_rice");
 
     // 基础食物
-    public static DeferredItem<Item> FRIED_EGG = ITEMS.register("fried_egg", () -> new Item(ModFoods.FRIED_EGG.applyTo(new Item.Properties())));
+    public static DeferredItem<Item> FRIED_EGG = ITEMS.registerSimpleItem("fried_egg", properties -> ModFoods.FRIED_EGG.applyTo(properties));
     public static DeferredItem<Item> TEA_EGG = ITEMS.registerItem("tea_egg", properties -> new FoodWithEffectsItem(properties, ModFoods.TEA_EGG));
     public static DeferredItem<Item> DONKEY_BURGER = ITEMS.registerItem("donkey_burger", properties -> new FoodWithEffectsItem(properties, ModFoods.DONKEY_BURGER));
     public static DeferredItem<Item> BAOZI = ITEMS.registerItem("baozi", properties -> new FoodWithEffectsItem(properties, ModFoods.BAOZI));
     public static DeferredItem<Item> SHENGJIAN_MANTOU = ITEMS.registerItem("shengjian_mantou", properties -> new FoodWithEffectsItem(properties, ModFoods.SHENGJIAN_MANTOU_ITEM));
-    public static DeferredItem<Item> DUMPLING = ITEMS.register("dumpling", () -> new Item(ModFoods.DUMPLING.applyTo(new Item.Properties())));
+    public static DeferredItem<Item> DUMPLING = ITEMS.registerSimpleItem("dumpling", properties -> ModFoods.DUMPLING.applyTo(properties));
     public static DeferredItem<Item> SAMSA = ITEMS.registerItem("samsa", properties -> new FoodWithEffectsItem(properties, ModFoods.SAMSA));
     public static DeferredItem<Item> MANTOU = ITEMS.registerItem("mantou", properties -> new FoodWithEffectsItem(properties, ModFoods.MANTOU));
     public static DeferredItem<Item> MEAT_PIE = ITEMS.registerItem("meat_pie", properties -> new FoodWithEffectsItem(properties, ModFoods.MEAT_PIE));
@@ -232,20 +278,21 @@ public final class ModItems {
     public static DeferredItem<Item> HOT_DRY_NOODLES = ITEMS.registerItem("hot_dry_noodles", properties -> new BowlFoodOnlyItem(properties, ModFoods.HOT_DRY_NOODLES));
 
     // 生肉类
-    public static DeferredItem<Item> SASHIMI = ITEMS.register("sashimi", () -> new Item(ModFoods.SASHIMI.applyTo(new Item.Properties())));
-    public static DeferredItem<Item> RAW_LAMB_CHOPS = ITEMS.register("raw_lamb_chops", () -> new Item(ModFoods.RAW_LAMB_CHOPS.applyTo(new Item.Properties())));
-    public static DeferredItem<Item> RAW_COW_OFFAL = ITEMS.register("raw_cow_offal", () -> new Item(ModFoods.RAW_COW_OFFAL.applyTo(new Item.Properties())));
-    public static DeferredItem<Item> RAW_PORK_BELLY = ITEMS.register("raw_pork_belly", () -> new Item(ModFoods.RAW_PORK_BELLY.applyTo(new Item.Properties())));
-    public static DeferredItem<Item> RAW_CUT_SMALL_MEATS = ITEMS.register("raw_cut_small_meats", () -> new Item(ModFoods.RAW_CUT_SMALL_MEATS.applyTo(new Item.Properties())));
-    public static DeferredItem<Item> RAW_MEATBALL = ITEMS.register("raw_meatball", () -> new Item(ModFoods.RAW_MEATBALL.applyTo(new Item.Properties())));
+    public static DeferredItem<Item> SASHIMI = ITEMS.registerSimpleItem("sashimi", properties -> ModFoods.SASHIMI.applyTo(properties));
+    public static DeferredItem<Item> RAW_LAMB_CHOPS = ITEMS.registerSimpleItem("raw_lamb_chops", properties -> ModFoods.RAW_LAMB_CHOPS.applyTo(properties));
+    public static DeferredItem<Item> RAW_COW_OFFAL = ITEMS.registerSimpleItem("raw_cow_offal", properties -> ModFoods.RAW_COW_OFFAL.applyTo(properties));
+    public static DeferredItem<Item> RAW_PORK_BELLY = ITEMS.registerSimpleItem("raw_pork_belly", properties -> ModFoods.RAW_PORK_BELLY.applyTo(properties));
+    public static DeferredItem<Item> RAW_CUT_SMALL_MEATS = ITEMS.registerSimpleItem("raw_cut_small_meats", properties -> ModFoods.RAW_CUT_SMALL_MEATS.applyTo(properties));
+    public static DeferredItem<Item> RAW_MEATBALL = ITEMS.registerSimpleItem("raw_meatball", properties -> ModFoods.RAW_MEATBALL.applyTo(properties));
 
     // 熟肉类
-    public static DeferredItem<Item> COOKED_LAMB_CHOPS = ITEMS.register("cooked_lamb_chops", () -> new Item(ModFoods.COOKED_LAMB_CHOPS.applyTo(new Item.Properties())));
-    public static DeferredItem<Item> COOKED_COW_OFFAL = ITEMS.register("cooked_cow_offal", () -> new Item(ModFoods.COOKED_COW_OFFAL.applyTo(new Item.Properties())));
-    public static DeferredItem<Item> COOKED_PORK_BELLY = ITEMS.register("cooked_pork_belly", () -> new Item(ModFoods.COOKED_PORK_BELLY.applyTo(new Item.Properties())));
-    public static DeferredItem<Item> COOKED_CUT_SMALL_MEATS = ITEMS.register("cooked_cut_small_meats", () -> new Item(ModFoods.COOKED_CUT_SMALL_MEATS.applyTo(new Item.Properties())));
-    public static DeferredItem<Item> COOKED_MEATBALL = ITEMS.register("cooked_meatball", () -> new Item(ModFoods.COOKED_MEATBALL.applyTo(new Item.Properties())));
+    public static DeferredItem<Item> COOKED_LAMB_CHOPS = ITEMS.registerSimpleItem("cooked_lamb_chops", properties -> ModFoods.COOKED_LAMB_CHOPS.applyTo(properties));
+    public static DeferredItem<Item> COOKED_COW_OFFAL = ITEMS.registerSimpleItem("cooked_cow_offal", properties -> ModFoods.COOKED_COW_OFFAL.applyTo(properties));
+    public static DeferredItem<Item> COOKED_PORK_BELLY = ITEMS.registerSimpleItem("cooked_pork_belly", properties -> ModFoods.COOKED_PORK_BELLY.applyTo(properties));
+    public static DeferredItem<Item> COOKED_CUT_SMALL_MEATS = ITEMS.registerSimpleItem("cooked_cut_small_meats", properties -> ModFoods.COOKED_CUT_SMALL_MEATS.applyTo(properties));
+    public static DeferredItem<Item> COOKED_MEATBALL = ITEMS.registerSimpleItem("cooked_meatball", properties -> ModFoods.COOKED_MEATBALL.applyTo(properties));
 
     // 特殊
-    public static DeferredItem<Item> COLD_CUT_HAM_SLICES = ITEMS.register("cold_cut_ham_slices", () -> new LiftBlockItem(ModBlocks.COLD_CUT_HAM_SLICES.get(), "cold_cut_ham_slices"));
+    public static DeferredItem<Item> COLD_CUT_HAM_SLICES = ITEMS.registerItem("cold_cut_ham_slices",
+            properties -> new LiftBlockItem(ModBlocks.COLD_CUT_HAM_SLICES.get(), properties.useBlockDescriptionPrefix(), "cold_cut_ham_slices"));
 }

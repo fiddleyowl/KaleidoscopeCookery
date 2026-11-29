@@ -17,8 +17,9 @@ import net.minecraft.world.level.storage.ValueInput;
 import java.util.function.Consumer;
 
 public class TeaBannerItem extends BlockItem {
-    public TeaBannerItem() {
-        super(ModBlocks.TEA_BANNER.get(), new Item.Properties().stacksTo(1));
+    public TeaBannerItem(Properties properties) {
+        super(ModBlocks.TEA_BANNER.get(),
+                properties.overrideDescription(ModBlocks.TEA_BANNER.get().getDescriptionId()).stacksTo(1));
     }
 
     @Override

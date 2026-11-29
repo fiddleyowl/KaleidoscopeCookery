@@ -34,7 +34,7 @@ import net.neoforged.neoforge.common.CommonHooks;
 public class TeaTreeBlock extends BushBlock implements BonemealableBlock {
     public static final int MAX_AGE = 5;
     public static final IntegerProperty AGE = IntegerProperty.create("age", 0, MAX_AGE);
-    private static final MapCodec<BushBlock> CODEC = simpleCodec(p -> new TeaTreeBlock());
+    private static final MapCodec<BushBlock> CODEC = simpleCodec(TeaTreeBlock::new);
     private static final VoxelShape[] SHAPE_BY_AGE = new VoxelShape[]{
             Block.box(3, 0, 3, 13, 4, 13),
             Block.box(3, 0, 3, 13, 5, 13),
@@ -44,8 +44,8 @@ public class TeaTreeBlock extends BushBlock implements BonemealableBlock {
             Block.box(3, 0, 3, 13, 9, 13)
     };
 
-    public TeaTreeBlock() {
-        super(Properties.of()
+    public TeaTreeBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.PLANT)
                 .noCollision()
                 .randomTicks()

@@ -37,8 +37,8 @@ public class StrungMushroomsBlock extends Block {
     private static final VoxelShape AABB_HEAD = Block.box(4, 2, 4, 12, 16, 12);
     private static final VoxelShape AABB_BODY = Block.box(3.5, 0, 3.5, 12.5, 16, 12.5);
 
-    public StrungMushroomsBlock() {
-        super(Properties.of()
+    public StrungMushroomsBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.COLOR_BROWN)
                 .noCollision()
                 .instabreak()

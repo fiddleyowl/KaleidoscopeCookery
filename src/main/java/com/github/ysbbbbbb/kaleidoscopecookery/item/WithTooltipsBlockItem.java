@@ -27,10 +27,6 @@ public class WithTooltipsBlockItem extends BlockItem {
         this.additionalNames = List.of(additionalNames);
     }
 
-    public WithTooltipsBlockItem(Block block, String name) {
-        this(block, new Properties(), name);
-    }
-
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         tooltip.accept(Component.translatable(key).withStyle(ChatFormatting.GRAY));

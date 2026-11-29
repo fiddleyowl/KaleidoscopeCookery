@@ -30,7 +30,6 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -51,7 +50,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public class SteamerBlock extends FallingBlock implements EntityBlock, SimpleWaterloggedBlock {
-    public static final MapCodec<SteamerBlock> CODEC = simpleCodec(p -> new SteamerBlock());
+    public static final MapCodec<SteamerBlock> CODEC = simpleCodec(SteamerBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty HALF = BooleanProperty.create("half");
     public static final BooleanProperty HAS_LID = BooleanProperty.create("has_lid");
@@ -61,8 +60,8 @@ public class SteamerBlock extends FallingBlock implements EntityBlock, SimpleWat
     private static final VoxelShape HALF_AABB = Block.box(1, 0, 1, 15, 8, 15);
     private static final VoxelShape FULL_AABB = Block.box(1, 0, 1, 15, 16, 15);
 
-    public SteamerBlock() {
-        super(BlockBehaviour.Properties.of()
+    public SteamerBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.WOOD)
                 .instrument(NoteBlockInstrument.BASEDRUM)
                 .instabreak()

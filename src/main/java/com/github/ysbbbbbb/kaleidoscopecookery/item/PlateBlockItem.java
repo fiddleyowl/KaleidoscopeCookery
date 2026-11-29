@@ -15,10 +15,6 @@ public class PlateBlockItem extends WithTooltipsBlockItem {
         super(block, properties, name);
     }
 
-    public PlateBlockItem(Block block, String name) {
-        super(block, name);
-    }
-
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         MutableComponent full = Component.translatable(key).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);

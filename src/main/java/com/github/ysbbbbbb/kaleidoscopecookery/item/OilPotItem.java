@@ -10,7 +10,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -29,8 +28,8 @@ public class OilPotItem extends BlockItem {
     private static final int NO_OIL = 0;
     private static final int HAS_OIL = 1;
 
-    public OilPotItem() {
-        super(ModBlocks.OIL_POT.get(), new Item.Properties().stacksTo(1));
+    public OilPotItem(Properties properties) {
+        super(ModBlocks.OIL_POT.get(), properties.overrideDescription(ModBlocks.OIL_POT.get().getDescriptionId()).stacksTo(1));
     }
 
     public static void setOilCount(ItemStack stack, int count) {

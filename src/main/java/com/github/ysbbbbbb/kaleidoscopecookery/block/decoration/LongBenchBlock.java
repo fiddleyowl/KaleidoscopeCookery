@@ -15,7 +15,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -42,8 +41,8 @@ public class LongBenchBlock extends Block {
     private static final VoxelShape EAST_WEST = Block.box(0, 0, 3, 16, 8, 13);
     private static final VoxelShape NORTH_SOUTH = Block.box(3, 0, 0, 13, 8, 16);
 
-    public LongBenchBlock() {
-        super(BlockBehaviour.Properties.of()
+    public LongBenchBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.WOOD)
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(2.0F, 3.0F)

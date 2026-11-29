@@ -36,7 +36,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public class KitchenwareRacksBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock, EntityBlock {
-    public static final MapCodec<KitchenwareRacksBlock> CODEC = simpleCodec(p -> new KitchenwareRacksBlock());
+    public static final MapCodec<KitchenwareRacksBlock> CODEC = simpleCodec(KitchenwareRacksBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     private static final VoxelShape NORTH = Block.box(1, 9, 14, 15, 14, 16);
@@ -44,8 +44,8 @@ public class KitchenwareRacksBlock extends HorizontalDirectionalBlock implements
     private static final VoxelShape EAST = Block.box(0, 9, 1, 2, 14, 15);
     private static final VoxelShape WEST = Block.box(14, 9, 1, 16, 14, 15);
 
-    public KitchenwareRacksBlock() {
-        super(Properties.of()
+    public KitchenwareRacksBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.WOOD)
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(2.0F, 3.0F)

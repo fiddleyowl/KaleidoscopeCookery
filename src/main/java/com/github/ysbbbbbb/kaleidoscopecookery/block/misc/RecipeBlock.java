@@ -18,7 +18,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.AttachFace;
@@ -37,7 +36,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public class RecipeBlock extends FaceAttachedHorizontalDirectionalBlock implements EntityBlock, SimpleWaterloggedBlock {
-    public static final MapCodec<RecipeBlock> CODEC = simpleCodec(p -> new RecipeBlock());
+    public static final MapCodec<RecipeBlock> CODEC = simpleCodec(RecipeBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     private static final VoxelShape CEILING_AABB_X = Block.box(1.5D, 15.75D, 3.0D, 14.5D, 16.0D, 13.0D);
@@ -50,8 +49,8 @@ public class RecipeBlock extends FaceAttachedHorizontalDirectionalBlock implemen
     private static final VoxelShape WEST_AABB = Block.box(15.75D, 1.5D, 3.0D, 16.0D, 14.5D, 13.0D);
     private static final VoxelShape EAST_AABB = Block.box(0.0D, 1.5D, 3.0D, 0.25D, 14.5D, 13.0D);
 
-    public RecipeBlock() {
-        super(BlockBehaviour.Properties.of()
+    public RecipeBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.COLOR_YELLOW)
                 .instabreak()
                 .noOcclusion()

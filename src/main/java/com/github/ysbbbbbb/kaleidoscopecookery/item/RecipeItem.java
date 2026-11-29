@@ -67,8 +67,8 @@ public class RecipeItem extends BlockItem {
     private static final int NO_RECIPE = 0;
     private static final int HAS_RECIPE = 1;
 
-    public RecipeItem() {
-        super(ModBlocks.RECIPE_BLOCK.get(), new Item.Properties());
+    public RecipeItem(Properties properties) {
+        super(ModBlocks.RECIPE_BLOCK.get(), properties.overrideDescription(ModBlocks.RECIPE_BLOCK.get().getDescriptionId()));
     }
 
     public static void setRecipe(ItemStack stack, RecipeRecord record) {

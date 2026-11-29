@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.AttachFace;
@@ -45,10 +44,10 @@ public class TeaBannerBlock extends FaceAttachedHorizontalDirectionalBlock imple
     private static final VoxelShape WEST_SHAPE = box(4, 7, 0, 12, 15, 16);
     private static final VoxelShape EAST_SHAPE = box(4, 7, 0, 12, 15, 16);
 
-    private static final MapCodec<TeaBannerBlock> CODEC = simpleCodec(p -> new TeaBannerBlock());
+    private static final MapCodec<TeaBannerBlock> CODEC = simpleCodec(TeaBannerBlock::new);
 
-    public TeaBannerBlock() {
-        super(BlockBehaviour.Properties.of()
+    public TeaBannerBlock(Properties properties) {
+        super(properties
                 .mapColor(MapColor.COLOR_RED)
                 .strength(1.0F)
                 .noCollision()

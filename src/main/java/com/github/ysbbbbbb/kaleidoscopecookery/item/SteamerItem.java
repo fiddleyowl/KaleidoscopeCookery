@@ -18,7 +18,6 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -40,8 +39,8 @@ public class SteamerItem extends BlockItem {
     private static final int NONE = 0;
     private static final int HAS = 1;
 
-    public SteamerItem() {
-        super(ModBlocks.STEAMER.get(), new Item.Properties());
+    public SteamerItem(Properties properties) {
+        super(ModBlocks.STEAMER.get(), properties.overrideDescription(ModBlocks.STEAMER.get().getDescriptionId()));
     }
 
     @OnlyIn(Dist.CLIENT)

@@ -17,10 +17,6 @@ public class LiftBlockItem extends WithTooltipsBlockItem {
         super(block, properties, name);
     }
 
-    public LiftBlockItem(Block block, String name) {
-        super(block, name);
-    }
-
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         tooltip.accept(Component.translatable(key).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));

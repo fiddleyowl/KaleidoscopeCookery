@@ -143,7 +143,11 @@ public class StackableFoodBlock extends HorizontalDirectionalBlock {
     }
 
     public static Builder create() {
-        return new Builder();
+        return create(BlockBehaviour.Properties.of());
+    }
+
+    public static Builder create(Properties properties) {
+        return new Builder(properties);
     }
 
     public static class Builder {
@@ -152,8 +156,8 @@ public class StackableFoodBlock extends HorizontalDirectionalBlock {
         private VoxelShape[] shapes;
         private Properties properties;
 
-        private Builder() {
-            this.properties = BlockBehaviour.Properties.of()
+        private Builder(Properties properties) {
+            this.properties = properties
                     .forceSolidOn()
                     .instabreak()
                     .mapColor(MapColor.WOOD)
@@ -163,7 +167,7 @@ public class StackableFoodBlock extends HorizontalDirectionalBlock {
         }
 
         public static Builder create() {
-            return new Builder();
+            return StackableFoodBlock.create();
         }
 
         public Builder maxCount(int maxCount) {

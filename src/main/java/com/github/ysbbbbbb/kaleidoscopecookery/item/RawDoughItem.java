@@ -31,8 +31,8 @@ public class RawDoughItem extends Item {
     public static final Identifier PULL_PROPERTY = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "pull");
     private static final int MIN_USE_DURATION = 30;
 
-    public RawDoughItem() {
-        super(new Properties());
+    public RawDoughItem(Properties properties) {
+        super(properties);
     }
 
     @OnlyIn(Dist.CLIENT)

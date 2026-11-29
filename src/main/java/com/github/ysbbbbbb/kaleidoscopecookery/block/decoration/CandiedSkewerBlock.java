@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -33,7 +32,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public class CandiedSkewerBlock extends HorizontalDirectionalBlock {
-    public static final MapCodec<CandiedSkewerBlock> CODEC = simpleCodec(p -> new CandiedSkewerBlock(
+    public static final MapCodec<CandiedSkewerBlock> CODEC = simpleCodec(p -> new CandiedSkewerBlock(p,
             12, () -> ModItems.CANDIED_GLOW_BERRY_SKEWER.get(), 8, true
     ));
 
@@ -46,8 +45,8 @@ public class CandiedSkewerBlock extends HorizontalDirectionalBlock {
     private final IntegerProperty countProperty;
     private final boolean upright;
 
-    public CandiedSkewerBlock(int maxCount, Supplier<Item> item, int lightLevel, boolean upright) {
-        super(BlockBehaviour.Properties.of()
+    public CandiedSkewerBlock(Properties properties, int maxCount, Supplier<Item> item, int lightLevel, boolean upright) {
+        super(properties
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.WOOD)

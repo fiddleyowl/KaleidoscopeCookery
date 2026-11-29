@@ -13,14 +13,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 
 public class StrawBlocks extends RotatedPillarBlock {
-    public StrawBlocks() {
-        super(BlockBehaviour.Properties.of()
+    public StrawBlocks(Properties properties) {
+        super(properties
                 .mapColor(MapColor.COLOR_YELLOW)
                 .instrument(NoteBlockInstrument.BANJO)
                 .strength(0.5F)

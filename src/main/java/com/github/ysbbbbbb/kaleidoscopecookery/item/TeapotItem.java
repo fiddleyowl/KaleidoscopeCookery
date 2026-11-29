@@ -60,8 +60,8 @@ import java.util.function.Function;
 import static com.github.ysbbbbbb.kaleidoscopecookery.crafting.serializer.TeapotRecipeSerializer.EMPTY_TEA_FLUID;
 
 public class TeapotItem extends BlockItem {
-    public TeapotItem() {
-        super(ModBlocks.TEAPOT.get(), new Properties().stacksTo(1));
+    public TeapotItem(Properties properties) {
+        super(ModBlocks.TEAPOT.get(), properties.overrideDescription(ModBlocks.TEAPOT.get().getDescriptionId()).stacksTo(1));
     }
 
     /**
