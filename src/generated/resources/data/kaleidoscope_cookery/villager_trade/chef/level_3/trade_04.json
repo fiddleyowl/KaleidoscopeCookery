@@ -1,0 +1,52 @@
+{
+  "gives": {
+    "components": {
+      "kaleidoscope_cookery:recipe_record": {
+        "type": "kaleidoscope_cookery:stockpot",
+        "flex_recipe": false,
+        "input": [
+          {
+            "count": 1,
+            "id": "minecraft:beef"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:beef"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:beef"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:potato"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:potato"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:potato"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:potato"
+          }
+        ],
+        "output": {
+          "count": 1,
+          "id": "kaleidoscope_cookery:braised_beef_with_potatoes"
+        }
+      }
+    },
+    "id": "kaleidoscope_cookery:recipe_item"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.1,
+  "wants": {
+    "count": 3.0,
+    "id": "minecraft:emerald"
+  },
+  "xp": 4.0
+}

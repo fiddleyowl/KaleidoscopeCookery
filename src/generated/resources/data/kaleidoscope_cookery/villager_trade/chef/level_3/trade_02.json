@@ -1,0 +1,44 @@
+{
+  "gives": {
+    "components": {
+      "kaleidoscope_cookery:recipe_record": {
+        "type": "kaleidoscope_cookery:stockpot",
+        "flex_recipe": false,
+        "input": [
+          {
+            "count": 1,
+            "id": "minecraft:pufferfish"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:pufferfish"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:pufferfish"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:seagrass"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:seagrass"
+          }
+        ],
+        "output": {
+          "count": 1,
+          "id": "kaleidoscope_cookery:pufferfish_soup"
+        }
+      }
+    },
+    "id": "kaleidoscope_cookery:recipe_item"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.1,
+  "wants": {
+    "count": 3.0,
+    "id": "minecraft:emerald"
+  },
+  "xp": 4.0
+}

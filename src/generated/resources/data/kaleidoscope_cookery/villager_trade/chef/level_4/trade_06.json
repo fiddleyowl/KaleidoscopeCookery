@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "count": 3,
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.1,
+  "wants": {
+    "id": "kaleidoscope_cookery:wild_mushroom_rabbit_soup"
+  },
+  "xp": 10.0
+}

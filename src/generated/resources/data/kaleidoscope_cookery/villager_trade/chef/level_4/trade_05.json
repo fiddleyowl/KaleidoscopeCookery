@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "count": 2,
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.1,
+  "wants": {
+    "id": "kaleidoscope_cookery:braised_beef_with_potatoes"
+  },
+  "xp": 10.0
+}

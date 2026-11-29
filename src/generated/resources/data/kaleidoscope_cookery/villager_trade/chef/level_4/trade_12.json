@@ -1,0 +1,56 @@
+{
+  "gives": {
+    "components": {
+      "kaleidoscope_cookery:recipe_record": {
+        "type": "kaleidoscope_cookery:pot",
+        "flex_recipe": false,
+        "input": [
+          {
+            "count": 1,
+            "id": "minecraft:crimson_fungus"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:crimson_fungus"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:warped_fungus"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:warped_fungus"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:tropical_fish"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:tropical_fish"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:tropical_fish"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:tropical_fish"
+          }
+        ],
+        "output": {
+          "count": 1,
+          "id": "kaleidoscope_cookery:nether_style_sashimi"
+        }
+      }
+    },
+    "id": "kaleidoscope_cookery:recipe_item"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.1,
+  "wants": {
+    "count": 5.0,
+    "id": "minecraft:emerald"
+  },
+  "xp": 4.0
+}

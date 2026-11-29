@@ -1,0 +1,40 @@
+{
+  "gives": {
+    "components": {
+      "kaleidoscope_cookery:recipe_record": {
+        "type": "kaleidoscope_cookery:pot",
+        "flex_recipe": false,
+        "input": [
+          {
+            "count": 1,
+            "id": "minecraft:slime_ball"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:slime_ball"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:slime_ball"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:slime_ball"
+          }
+        ],
+        "output": {
+          "count": 1,
+          "id": "kaleidoscope_cookery:slime_ball_meal"
+        }
+      }
+    },
+    "id": "kaleidoscope_cookery:recipe_item"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.1,
+  "wants": {
+    "count": 5.0,
+    "id": "minecraft:emerald"
+  },
+  "xp": 4.0
+}

@@ -1,0 +1,48 @@
+{
+  "gives": {
+    "components": {
+      "kaleidoscope_cookery:recipe_record": {
+        "type": "kaleidoscope_cookery:pot",
+        "flex_recipe": false,
+        "input": [
+          {
+            "count": 1,
+            "id": "kaleidoscope_cookery:fried_egg"
+          },
+          {
+            "count": 1,
+            "id": "kaleidoscope_cookery:fried_egg"
+          },
+          {
+            "count": 1,
+            "id": "kaleidoscope_cookery:fried_egg"
+          },
+          {
+            "count": 1,
+            "id": "kaleidoscope_cookery:tomato"
+          },
+          {
+            "count": 1,
+            "id": "kaleidoscope_cookery:tomato"
+          },
+          {
+            "count": 1,
+            "id": "kaleidoscope_cookery:tomato"
+          }
+        ],
+        "output": {
+          "count": 1,
+          "id": "kaleidoscope_cookery:scramble_egg_with_tomatoes"
+        }
+      }
+    },
+    "id": "kaleidoscope_cookery:recipe_item"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.1,
+  "wants": {
+    "count": 3.0,
+    "id": "minecraft:emerald"
+  },
+  "xp": 4.0
+}

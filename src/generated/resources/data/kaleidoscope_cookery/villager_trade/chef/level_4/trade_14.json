@@ -1,0 +1,60 @@
+{
+  "gives": {
+    "components": {
+      "kaleidoscope_cookery:recipe_record": {
+        "type": "kaleidoscope_cookery:pot",
+        "flex_recipe": false,
+        "input": [
+          {
+            "count": 1,
+            "id": "kaleidoscope_cookery:red_chili"
+          },
+          {
+            "count": 1,
+            "id": "kaleidoscope_cookery:red_chili"
+          },
+          {
+            "count": 1,
+            "id": "kaleidoscope_cookery:red_chili"
+          },
+          {
+            "count": 1,
+            "id": "kaleidoscope_cookery:red_chili"
+          },
+          {
+            "count": 1,
+            "id": "kaleidoscope_cookery:red_chili"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:chicken"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:chicken"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:chicken"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:chicken"
+          }
+        ],
+        "output": {
+          "count": 1,
+          "id": "kaleidoscope_cookery:spicy_chicken"
+        }
+      }
+    },
+    "id": "kaleidoscope_cookery:recipe_item"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.1,
+  "wants": {
+    "count": 5.0,
+    "id": "minecraft:emerald"
+  },
+  "xp": 4.0
+}

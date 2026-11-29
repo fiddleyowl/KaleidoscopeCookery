@@ -36,6 +36,7 @@ public class DataGenerators {
         event.createProvider(ParticleDescriptionGenerator::new);
         event.createProvider(ItemModelGenerator::new);
         event.createProvider(SoundDefinitionsGenerator::new);
+        event.createDatapackRegistryObjects(VillagerTradeGenerator.create());
     }
 
     private static void bindDefaultComponents(GatherDataEvent.Client event) {
