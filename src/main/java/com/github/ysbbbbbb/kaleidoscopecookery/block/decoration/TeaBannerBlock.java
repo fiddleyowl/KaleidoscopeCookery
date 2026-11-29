@@ -4,12 +4,13 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.TeaBannerB
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BannerPatternItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -66,12 +67,13 @@ public class TeaBannerBlock extends FaceAttachedHorizontalDirectionalBlock imple
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
 
-        if (heldStack.getItem() instanceof DyeItem dyeItem) {
-            if (teaBanner.getColor() == dyeItem.getDyeColor()) {
+        DyeColor dyeColor = heldStack.get(DataComponents.DYE);
+        if (heldStack.getItem() instanceof DyeItem && dyeColor != null) {
+            if (teaBanner.getColor() == dyeColor) {
                 return InteractionResult.TRY_WITH_EMPTY_HAND;
             }
             if (!level.isClientSide()) {
-                teaBanner.setColor(dyeItem.getDyeColor());
+                teaBanner.setColor(dyeColor);
                 if (!player.getAbilities().instabuild) {
                     heldStack.shrink(1);
                 }
@@ -80,7 +82,7 @@ public class TeaBannerBlock extends FaceAttachedHorizontalDirectionalBlock imple
             return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }
 
-        if (heldStack.getItem() instanceof BannerPatternItem && TeaBannerBlockEntity.isSupportedPattern(heldStack)) {
+        if (TeaBannerBlockEntity.isSupportedPattern(heldStack)) {
             if (ItemStack.isSameItemSameComponents(heldStack, teaBanner.getPatternItem())) {
                 return InteractionResult.TRY_WITH_EMPTY_HAND;
             }

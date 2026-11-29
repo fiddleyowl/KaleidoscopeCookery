@@ -7,6 +7,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -37,6 +38,7 @@ import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -46,7 +48,7 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.fluid.FluidTintSource;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import org.apache.commons.lang3.StringUtils;
@@ -301,7 +303,13 @@ public class TeapotItem extends BlockItem {
             if (fluid.equals(Fluids.LAVA)) {
                 return 0xfba800;
             }
-            return IClientFluidTypeExtensions.of(fluid).getTintColor();
+            FluidState fluidState = fluid.defaultFluidState();
+            FluidModel model = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluidState);
+            FluidTintSource tintSource = model.fluidTintSource();
+            if (tintSource == null) {
+                return 0xFFFFFFFF;
+            }
+            return tintSource.color(fluidState);
         }
         return 0x9df7ff;
     }

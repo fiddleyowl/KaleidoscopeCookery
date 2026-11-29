@@ -37,8 +37,8 @@ public class TeaBannerItem extends BlockItem {
         }
 
         MutableComponent pattern = Component.translatable("tooltip.kaleidoscope_cookery.tea_banner.pattern.tea");
-        if (patternItem.getItem() instanceof BannerPatternItem bannerPatternItem) {
-            pattern = bannerPatternItem.getDisplayName();
+        if (!patternItem.isEmpty()) {
+            pattern = Component.translatable(patternItem.getItem().getDescriptionId() + ".desc");
         }
         MutableComponent colorName = Component.translatable("color.minecraft." + color.getName());
 
