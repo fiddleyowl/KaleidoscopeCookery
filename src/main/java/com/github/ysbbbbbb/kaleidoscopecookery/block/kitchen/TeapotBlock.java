@@ -3,7 +3,6 @@ package com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen;
 import com.github.ysbbbbbb.kaleidoscopecookery.api.blockentity.ITeapot;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.TeapotBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
-import com.github.ysbbbbbb.kaleidoscopecookery.util.FluidUtils;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,6 +36,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -166,23 +167,24 @@ public class TeapotBlock extends HorizontalDirectionalBlock implements SimpleWat
             return TRY_WITH_EMPTY_HAND;
         }
         ItemStack mainHandItem = player.getMainHandItem();
-        var capability = mainHandItem.getCapability(Capabilities.FluidHandler.ITEM);
 
         // 加入茶水
-        if (capability != null) {
-            // 如果手持物有流体，那么灌入
-            if (FluidUtils.hasFluid(mainHandItem)) {
-                boolean result = teapot.addTeaFluid(level, player, mainHandItem);
+        if (!mainHandItem.isEmpty()) {
+            // 只读取一个容器，避免叠放时把多个容器的流体合算。
+            var capability = ItemAccess.forStack(mainHandItem).oneByOne().getCapability(Capabilities.Fluid.ITEM);
+            if (capability != null) {
+                // 如果手持物有流体，那么灌入
+                if (!ResourceHandlerUtil.isEmpty(capability)) {
+                    boolean result = teapot.addTeaFluid(level, player, mainHandItem);
+                    return result ? SUCCESS : CONSUME;
+                }
+
+                // 否则取出
+                boolean result = teapot.removeTeaFluid(level, player, mainHandItem);
                 return result ? SUCCESS : CONSUME;
             }
 
-            // 否则取出
-            boolean result = teapot.removeTeaFluid(level, player, mainHandItem);
-            return result ? SUCCESS : CONSUME;
-        }
-
-        // 加入原料
-        if (!mainHandItem.isEmpty()) {
+            // 加入原料
             return teapot.addIngredient(level, player, mainHandItem) ? SUCCESS : CONSUME;
         }
 

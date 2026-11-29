@@ -50,6 +50,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.PlayerMainInvWrapper;
 import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
@@ -242,7 +243,8 @@ public class RecipeItem extends BlockItem {
                 }
 
                 // 触发特殊扣除
-                var event = new RecipeItemEvent.DeductItem(inSlot, item, new int[]{needCount});
+                var event = new RecipeItemEvent.DeductItem(inSlot, item, new int[]{needCount},
+                        ItemAccess.forPlayerSlot(player, i));
                 NeoForge.EVENT_BUS.post(event);
                 needCount = event.getNeedCount();
                 if (needCount <= 0) {
@@ -250,6 +252,7 @@ public class RecipeItem extends BlockItem {
                 }
 
                 // 正常扣除
+                inSlot = inventory.getStackInSlot(i);
                 if (inSlot.is(item)) {
                     int extracted = Math.min(needCount, inSlot.getCount());
                     inventory.extractItem(i, extracted, false);

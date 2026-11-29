@@ -48,6 +48,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.common.SoundActions;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Arrays;
@@ -248,11 +249,11 @@ public class TeapotItem extends BlockItem {
             return InteractionResult.FAIL;
         }
 
-        var capability = pickup.getCapability(Capabilities.FluidHandler.ITEM);
-        if (capability == null) {
+        var capability = ItemAccess.forStack(pickup).oneByOne().getCapability(Capabilities.Fluid.ITEM);
+        if (capability == null || capability.size() == 0) {
             return InteractionResult.FAIL;
         }
-        Fluid fluid = capability.getFluidInTank(0).getFluid();
+        Fluid fluid = capability.getResource(0).getFluid();
         boolean result = fillFluid(itemInHand, fluid, player);
         if (result) {
             return InteractionResult.SUCCESS;

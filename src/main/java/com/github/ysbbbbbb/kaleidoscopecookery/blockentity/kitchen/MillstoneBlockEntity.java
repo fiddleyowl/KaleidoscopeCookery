@@ -51,9 +51,16 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.TransferPreconditions;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ItemStackResourceHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -79,6 +86,48 @@ public class MillstoneBlockEntity extends BaseBlockEntity implements IMillstone 
 
     // 仅用于 cap，对外暴露给 Create 溜槽/漏斗等，使其能直接投料
     private final IItemHandler inputHandler = new MillstoneInputHandler(this);
+    private final ItemStackResourceHandler inputResources = new ItemStackResourceHandler() {
+        @Override
+        protected ItemStack getStack() {
+            return input;
+        }
+
+        @Override
+        protected void setStack(ItemStack stack) {
+            input = stack;
+        }
+
+        @Override
+        protected int getCapacity(ItemResource resource) {
+            return MAX_INPUT_COUNT;
+        }
+
+        @Override
+        public int insert(int index, ItemResource resource, int amount, TransactionContext transaction) {
+            Objects.checkIndex(index, size());
+            TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
+            if (level == null || amount == 0 || !input.isEmpty() || !isOutputEmpty()) {
+                return 0;
+            }
+            SimpleInput container = new SimpleInput(List.of(resource.toStack(amount)));
+            if (matchRecipe(container, level).isEmpty()) {
+                return 0;
+            }
+            return super.insert(index, resource, amount, transaction);
+        }
+
+        @Override
+        public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
+            return 0;
+        }
+
+        @Override
+        protected void onRootCommit(ItemStack original) {
+            if (level != null) {
+                startGrinding(level);
+            }
+        }
+    };
 
     private ItemStack input = ItemStack.EMPTY;
     private UUID entityId = Util.NIL_UUID;
@@ -168,16 +217,14 @@ public class MillstoneBlockEntity extends BaseBlockEntity implements IMillstone 
 
         // 如果实体带有库存，那么可以尝试往磨盘里放物品
         if (this.bindEntity.tickCount % 10 == 0 && this.isOutputEmpty() && this.input.isEmpty() && this.progress <= 0) {
-            IItemHandler handler = this.bindEntity.getCapability(Capabilities.ItemHandler.ENTITY);
+            ResourceHandler<ItemResource> handler = this.bindEntity.getCapability(Capabilities.Item.ENTITY);
             if (handler != null) {
-                for (int i = 0; i < handler.getSlots(); i++) {
-                    ItemStack stackInSlot = handler.getStackInSlot(i);
-                    if (stackInSlot.isEmpty()) {
+                for (int i = 0; i < handler.size(); i++) {
+                    ItemResource resource = handler.getResource(i);
+                    if (resource.isEmpty()) {
                         continue;
                     }
-                    ItemStack stack = handler.extractItem(i, MAX_INPUT_COUNT, true);
-                    if (this.onPutItem(level, stack)) {
-                        handler.extractItem(i, MAX_INPUT_COUNT, false);
+                    if (this.tryPutFromInventory(level, handler, i, resource)) {
                         return;
                     }
                 }
@@ -277,6 +324,34 @@ public class MillstoneBlockEntity extends BaseBlockEntity implements IMillstone 
         }
     }
 
+    private boolean tryPutFromInventory(Level level, ResourceHandler<ItemResource> handler, int slot, ItemResource resource) {
+        int available;
+        try (Transaction probe = Transaction.openRoot()) {
+            available = handler.extract(slot, resource, Math.min(MAX_INPUT_COUNT, resource.getMaxStackSize()), probe);
+        }
+        // 配方事件应看到未扣料的库存，也可以自行开启事务。
+        int previousProgress = this.progress;
+        if (available <= 0 || !this.onPutItem(level, resource.toStack(available))) {
+            return false;
+        }
+
+        boolean paid = false;
+        try (Transaction transaction = Transaction.openRoot()) {
+            paid = handler.extract(slot, resource, available, transaction) == available;
+            if (paid) {
+                transaction.commit();
+            }
+        } finally {
+            // 事件可能已改变库存，扣料失败时清除刚放入的原料。
+            if (!paid) {
+                this.input = ItemStack.EMPTY;
+                this.progress = previousProgress;
+                this.refresh();
+            }
+        }
+        return paid;
+    }
+
     @Override
     public boolean onPutItem(Level level, ItemStack putOnItem) {
         // 先清空输出槽才可以
@@ -290,13 +365,17 @@ public class MillstoneBlockEntity extends BaseBlockEntity implements IMillstone 
         SimpleInput simpleInput = new SimpleInput(List.of(putOnItem));
         return this.matchRecipe(simpleInput, level).map(recipe -> {
             this.input = putOnItem.split(MAX_INPUT_COUNT);
-            this.progress = Math.max(Math.round(this.rotSpeedTick), 1);
-            this.refresh();
-            level.playSound(null, this.worldPosition,
-                    SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.8f,
-                    level.getRandom().nextFloat() * 0.2f + 0.9f);
+            this.startGrinding(level);
             return true;
         }).orElse(false);
+    }
+
+    private void startGrinding(Level level) {
+        this.progress = Math.max(Math.round(this.rotSpeedTick), 1);
+        this.refresh();
+        level.playSound(null, this.worldPosition,
+                SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.8f,
+                level.getRandom().nextFloat() * 0.2f + 0.9f);
     }
 
     public void resetWhenTakeout() {
@@ -472,5 +551,9 @@ public class MillstoneBlockEntity extends BaseBlockEntity implements IMillstone 
 
     public IItemHandler getInputHandler() {
         return this.inputHandler;
+    }
+
+    public ResourceHandler<ItemResource> getInputResourceHandler() {
+        return this.inputResources;
     }
 }

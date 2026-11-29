@@ -12,6 +12,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 @EventBusSubscriber(modid = KaleidoscopeCookery.MOD_ID)
 public class SpecialRecipeItemEvent {
@@ -34,9 +38,17 @@ public class SpecialRecipeItemEvent {
         }
 
         // 最后检查 cap
-        IItemHandler handler = stack.getCapability(Capabilities.ItemHandler.ITEM);
+        if (stack.isEmpty()) {
+            return;
+        }
+        ResourceHandler<ItemResource> handler = ItemAccess.forStack(stack).getCapability(Capabilities.Item.ITEM);
         if (handler != null) {
-            addItems(event, handler);
+            for (int i = 0; i < handler.size(); i++) {
+                ItemResource resource = handler.getResource(i);
+                if (!resource.isEmpty()) {
+                    event.addItem(resource.getItem(), handler.getAmountAsInt(i));
+                }
+            }
         }
     }
 
@@ -59,7 +71,17 @@ public class SpecialRecipeItemEvent {
         }
 
         // 最后检查 cap
-        IItemHandler handler = stack.getCapability(Capabilities.ItemHandler.ITEM);
+        if (stack.isEmpty() || event.getNeedCount() <= 0) {
+            return;
+        }
+        ItemAccess access = event.getItemAccess();
+        if (access == null) {
+            access = ItemAccess.forStack(stack);
+        } else {
+            // 从真实槽位逐个扣料，避免叠放的容器把所需数量向下取整。
+            access = access.oneByOne();
+        }
+        ResourceHandler<ItemResource> handler = access.getCapability(Capabilities.Item.ITEM);
         if (handler != null) {
             deductItems(event, handler);
         }
@@ -87,5 +109,29 @@ public class SpecialRecipeItemEvent {
                 event.deduct(extractItem.getCount());
             }
         }
+    }
+
+    private static void deductItems(RecipeItemEvent.DeductItem event, ResourceHandler<ItemResource> items) {
+        Item needItem = event.getNeedItem();
+        int needCount = event.getNeedCount();
+        int remaining = needCount;
+        try (Transaction transaction = Transaction.openRoot()) {
+            int index = 0;
+            while (index < items.size() && remaining > 0) {
+                ItemResource resource = items.getResource(index);
+                if (!resource.isEmpty() && resource.is(needItem)) {
+                    int available = items.getAmountAsInt(index);
+                    int extracted = items.extract(index, resource, remaining, transaction);
+                    remaining -= extracted;
+                    // 收纳袋取空一个条目时，下一项可能移到同一位置。
+                    if (extracted > 0 && extracted == available) {
+                        continue;
+                    }
+                }
+                index++;
+            }
+            transaction.commit();
+        }
+        event.deduct(needCount - remaining);
     }
 }

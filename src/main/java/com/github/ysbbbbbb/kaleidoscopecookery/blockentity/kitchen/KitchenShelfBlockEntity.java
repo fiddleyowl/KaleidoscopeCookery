@@ -23,6 +23,9 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.List;
 import java.util.Set;
@@ -105,8 +108,8 @@ public class KitchenShelfBlockEntity extends BaseBlockEntity {
             if (source == null || source instanceof KitchenShelfBlockEntity) {
                 continue;
             }
-            IItemHandler handler = level.getCapability(
-                    Capabilities.ItemHandler.BLOCK, source.getBlockPos(), direction.getOpposite()
+            ResourceHandler<ItemResource> handler = level.getCapability(
+                    Capabilities.Item.BLOCK, source.getBlockPos(), direction.getOpposite()
             );
             if (handler != null) {
                 this.restockFromHandler(handler);
@@ -117,19 +120,21 @@ public class KitchenShelfBlockEntity extends BaseBlockEntity {
         }
     }
 
-    private void restockFromHandler(IItemHandler handler) {
-        for (int slot = 0; slot < handler.getSlots(); slot++) {
-            ItemStack candidate = handler.getStackInSlot(slot);
+    private void restockFromHandler(ResourceHandler<ItemResource> handler) {
+        for (int slot = 0; slot < handler.size(); slot++) {
+            ItemResource candidate = handler.getResource(slot);
             ItemStack storedStack = getStoredStack();
-            if (candidate.isEmpty() || (!storedStack.isEmpty() && !ItemStack.isSameItemSameComponents(storedStack, candidate))) {
+            if (candidate.isEmpty() || (!storedStack.isEmpty() && !candidate.matches(storedStack))) {
                 continue;
             }
             int needCount = Math.min(16, CAPACITY - storedStack.getCount());
-            ItemStack extracted = handler.extractItem(slot, needCount, false);
-            if (!extracted.isEmpty()) {
-                inventory.insertItem(0, extracted, false);
+            try (Transaction transaction = Transaction.openRoot()) {
+                int extracted = handler.extract(slot, candidate, needCount, transaction);
+                if (extracted > 0 && getItemResourceHandler().insert(0, candidate, extracted, transaction) == extracted) {
+                    transaction.commit();
+                }
             }
-            if (storedStack.getCount() >= CAPACITY) {
+            if (getStoredStack().getCount() >= CAPACITY) {
                 return;
             }
         }
@@ -245,5 +250,9 @@ public class KitchenShelfBlockEntity extends BaseBlockEntity {
 
     public IItemHandler getItemHandler() {
         return inventory;
+    }
+
+    public ResourceHandler<ItemResource> getItemResourceHandler() {
+        return inventory.getResourceHandler();
     }
 }

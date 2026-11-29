@@ -10,6 +10,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import org.jspecify.annotations.Nullable;
 
@@ -86,6 +88,14 @@ public class OilPotBlockEntity extends BaseBlockEntity {
         BlockState state = this.getBlockState();
         if (state.getBlock() instanceof OilPotBlock) {
             return this.invHandler;
+        }
+        return null;
+    }
+
+    @Nullable
+    public ResourceHandler<ItemResource> getItemResourceHandler() {
+        if (this.getBlockState().getBlock() instanceof OilPotBlock) {
+            return this.invHandler.getResourceHandler();
         }
         return null;
     }

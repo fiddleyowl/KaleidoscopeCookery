@@ -9,10 +9,10 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.TeacupRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.TeapotInputHandler;
-import com.github.ysbbbbbb.kaleidoscopecookery.util.FluidUtils;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils;
 import com.google.common.collect.Lists;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -20,12 +20,14 @@ import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -41,10 +43,18 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.common.SoundAction;
+import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ItemStackResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 import java.util.List;
 import java.util.Optional;
@@ -71,6 +81,37 @@ public class TeapotBlockEntity extends BaseBlockEntity implements ITeapot {
     private int status = PUT_INGREDIENT;
     private int currentTick = -1;
     private final IItemHandler inputHandler = new TeapotInputHandler(this);
+    private final ItemStackResourceHandler inputResources = new ItemStackResourceHandler() {
+        @Override
+        protected ItemStack getStack() {
+            return input;
+        }
+
+        @Override
+        protected void setStack(ItemStack stack) {
+            input = stack;
+        }
+
+        @Override
+        protected boolean isValid(ItemResource resource) {
+            return canInsertIngredient(resource.toStack());
+        }
+
+        @Override
+        protected int getCapacity(ItemResource resource) {
+            return 1;
+        }
+
+        @Override
+        public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
+            return 0;
+        }
+
+        @Override
+        protected void onRootCommit(ItemStack original) {
+            onIngredientInserted();
+        }
+    };
 
     public AnimationState boilingState = new AnimationState();
 
@@ -188,7 +229,8 @@ public class TeapotBlockEntity extends BaseBlockEntity implements ITeapot {
         }
 
         // 手持物品必须拥有流体能力
-        var cap = itemStack.getCapability(Capabilities.FluidHandler.ITEM);
+        ItemAccess container = fluidContainerAccess(itemStack);
+        var cap = container.getCapability(Capabilities.Fluid.ITEM);
         if (cap == null) {
             return false;
         }
@@ -199,28 +241,27 @@ public class TeapotBlockEntity extends BaseBlockEntity implements ITeapot {
             return false;
         }
 
-        // 茶壶有流体
-        // 检查流体是否相同
-
-        FluidStack fluidInTank = cap.getFluidInTank(0);
-        Fluid fluid = fluidInTank.getFluid();
-
-        Identifier id = BuiltInRegistries.FLUID.getKey(fluid);
-
-        // 固定扣 1000 mb
-        int amount = fluidInTank.getAmount();
-        if (amount < FluidType.BUCKET_VOLUME) {
+        // 仍以第一格流体为准，最多转移 1000 mB。
+        if (cap.size() == 0 || cap.getAmountAsLong(0) < FluidType.BUCKET_VOLUME) {
             this.sendActionBarMessage(user, "tooltip.kaleidoscope_cookery.teapot.add_tea_fluid.fluid_not_enough");
             return false;
         }
 
-        // 填满
-        FluidTank needFluidHandler = new FluidTank(FluidType.BUCKET_VOLUME, stack -> FluidStack.isSameFluidSameComponents(stack, fluidInTank));
-        if (!FluidUtils.emptyItem(user, itemStack, needFluidHandler, FluidType.BUCKET_VOLUME)) {
-            return false;
+        FluidResource fluid = cap.getResource(0);
+        int amount;
+        try (Transaction transaction = Transaction.openRoot()) {
+            if (!canDrainFirstFluid(cap, fluid, transaction)) {
+                return false;
+            }
+            amount = cap.extract(fluid, FluidType.BUCKET_VOLUME, transaction);
+            if (amount == 0) {
+                return false;
+            }
+            transaction.commit();
         }
 
-        this.teaFluidId = id;
+        returnFluidContainer(user, itemStack, container, fluid, amount, SoundActions.BUCKET_EMPTY);
+        this.teaFluidId = BuiltInRegistries.FLUID.getKey(fluid.getFluid());
         this.refresh();
         return true;
     }
@@ -232,7 +273,8 @@ public class TeapotBlockEntity extends BaseBlockEntity implements ITeapot {
             return false;
         }
 
-        var cap = itemStack.getCapability(Capabilities.FluidHandler.ITEM);
+        ItemAccess container = fluidContainerAccess(itemStack);
+        var cap = container.getCapability(Capabilities.Fluid.ITEM);
         if (cap == null) {
             return false;
         }
@@ -242,16 +284,53 @@ public class TeapotBlockEntity extends BaseBlockEntity implements ITeapot {
             return false;
         }
 
-        FluidTank sourceFluidHandler = new FluidTank(FluidType.BUCKET_VOLUME);
-        sourceFluidHandler.setFluid(new FluidStack(fluid, FluidType.BUCKET_VOLUME));
-        if (!FluidUtils.fillItem(user, itemStack, sourceFluidHandler, FluidType.BUCKET_VOLUME)) {
-            return false;
+        FluidResource resource = FluidResource.of(fluid);
+        int amount;
+        try (Transaction transaction = Transaction.openRoot()) {
+            amount = cap.insert(resource, FluidType.BUCKET_VOLUME, transaction);
+            if (amount == 0) {
+                return false;
+            }
+            transaction.commit();
         }
 
+        returnFluidContainer(user, itemStack, container, resource, amount, SoundActions.BUCKET_FILL);
         this.teaFluidId = TeapotRecipeSerializer.EMPTY_TEA_FLUID;
         this.currentTick = -1;
         this.refresh();
         return true;
+    }
+
+    private static boolean canDrainFirstFluid(ResourceHandler<FluidResource> handler, FluidResource expected,
+                                              TransactionContext transaction) {
+        // 按一桶试扣，判断哪种流体会先流出，容器无需一次排空。
+        try (Transaction simulation = Transaction.open(transaction)) {
+            for (int tank = 0; tank < handler.size(); tank++) {
+                FluidResource fluid = handler.getResource(tank);
+                if (!fluid.isEmpty() && handler.extract(tank, fluid, FluidType.BUCKET_VOLUME, simulation) > 0) {
+                    return fluid.equals(expected);
+                }
+            }
+        }
+        return false;
+    }
+
+    private static ItemAccess fluidContainerAccess(ItemStack stack) {
+        // 流体转移可能替换物品类型，先在独立槽位中处理一个容器。
+        var containers = new ItemStacksResourceHandler(NonNullList.of(ItemStack.EMPTY, stack.copyWithCount(1)));
+        return ItemAccess.forHandlerIndexStrict(containers, 0);
+    }
+
+    private static void returnFluidContainer(LivingEntity user, ItemStack stack, ItemAccess container,
+                                             FluidResource fluid, int amount, SoundAction soundAction) {
+        if (!(user instanceof Player player) || !player.isCreative()) {
+            stack.shrink(1);
+        }
+        ItemUtils.getItemToLivingEntity(user, container.getResource().toStack(container.getAmount()));
+        SoundEvent sound = fluid.getFluid().getFluidType().getSound(fluid.toStack(amount), soundAction);
+        if (sound != null) {
+            user.playSound(sound);
+        }
     }
 
     @Override
@@ -479,6 +558,10 @@ public class TeapotBlockEntity extends BaseBlockEntity implements ITeapot {
             return;
         }
         this.input = stack.copyWithCount(1);
+        this.onIngredientInserted();
+    }
+
+    private void onIngredientInserted() {
         this.currentTick = INGREDIENT_TIME;
         this.refresh();
     }
@@ -497,5 +580,9 @@ public class TeapotBlockEntity extends BaseBlockEntity implements ITeapot {
 
     public IItemHandler getInputHandler() {
         return this.inputHandler;
+    }
+
+    public ResourceHandler<ItemResource> getInputResourceHandler() {
+        return this.inputResources;
     }
 }

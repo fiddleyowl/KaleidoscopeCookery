@@ -4,6 +4,8 @@ import it.unimi.dsi.fastutil.objects.Reference2IntMap;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.Event;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import org.jspecify.annotations.Nullable;
 
 /**
  * 当菜谱进行物品放入时触发
@@ -35,11 +37,24 @@ public abstract class RecipeItemEvent extends Event {
     public static class DeductItem extends RecipeItemEvent {
         private final Item needItem;
         private final int[] needCount;
+        private final @Nullable ItemAccess itemAccess;
 
         public DeductItem(ItemStack stack, Item needItem, int[] needCount) {
+            this(stack, needItem, needCount, null);
+        }
+
+        public DeductItem(ItemStack stack, Item needItem, int[] needCount, @Nullable ItemAccess itemAccess) {
             super(stack);
             this.needItem = needItem;
             this.needCount = needCount;
+            this.itemAccess = itemAccess;
+        }
+
+        /**
+         * 用于写回扣料后更换的容器。直接传入物品栈构造事件时没有槽位访问。
+         */
+        public @Nullable ItemAccess getItemAccess() {
+            return itemAccess;
         }
 
         public Item getNeedItem() {

@@ -27,6 +27,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 import java.nio.ByteBuffer;
@@ -44,6 +46,23 @@ public class BambooTrayBlockEntity extends BaseBlockEntity implements WorldlyCon
     private final NonNullList<ItemStack> items = NonNullList.withSize(4, ItemStack.EMPTY);
     private final int[] processingProgress = new int[4];
     private final CompletionState[] completionStates = new CompletionState[4];
+    private final SnapshotJournal<ProcessingState> processingJournal = new SnapshotJournal<>() {
+        @Override
+        protected ProcessingState createSnapshot() {
+            return new ProcessingState(processingProgress.clone(), completionStates.clone());
+        }
+
+        @Override
+        protected void revertToSnapshot(ProcessingState snapshot) {
+            System.arraycopy(snapshot.progress(), 0, processingProgress, 0, processingProgress.length);
+            System.arraycopy(snapshot.completion(), 0, completionStates, 0, completionStates.length);
+        }
+
+        @Override
+        protected void onRootCommit(ProcessingState original) {
+            refresh();
+        }
+    };
 
     private final IItemHandlerModifiable[] handlers = Arrays.stream(Direction.values())
             .map(direction -> new SidedInvWrapper(this, direction))
@@ -307,6 +326,25 @@ public class BambooTrayBlockEntity extends BaseBlockEntity implements WorldlyCon
     }
 
     @Override
+    public void setItem(int slot, ItemStack stack, boolean insideTransaction) {
+        if (insideTransaction) {
+            this.items.set(slot, stack);
+        } else {
+            this.setItem(slot, stack);
+        }
+    }
+
+    @Override
+    public void onTransfer(int slot, int amountChange, TransactionContext transaction) {
+        this.processingJournal.updateSnapshots(transaction);
+        // 清空槽位或填入新物品时重置进度，回滚时连同物品一起还原。
+        ItemStack stored = this.items.get(slot);
+        if (stored.isEmpty() || stored.getCount() == amountChange) {
+            this.resetProcessing(slot);
+        }
+    }
+
+    @Override
     public boolean stillValid(Player player) {
         return Container.stillValidBlockEntity(this, player);
     }
@@ -322,6 +360,9 @@ public class BambooTrayBlockEntity extends BaseBlockEntity implements WorldlyCon
     @Nullable
     public IItemHandlerModifiable getItemHandler(@Nullable Direction side) {
         return side == null ? null : this.handlers[side.ordinal()];
+    }
+
+    private record ProcessingState(int[] progress, CompletionState[] completion) {
     }
 
     private enum CompletionState {
