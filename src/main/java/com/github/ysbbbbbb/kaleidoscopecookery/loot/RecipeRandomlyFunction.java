@@ -15,11 +15,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
-import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Arrays;
@@ -39,7 +39,7 @@ public class RecipeRandomlyFunction extends LootItemConditionalFunction {
     }
 
     @Override
-    public LootItemFunctionType<RecipeRandomlyFunction> getType() {
+    public MapCodec<? extends LootItemConditionalFunction> codec() {
         return ModLootModifier.RECIPE_RANDOMLY;
     }
 
@@ -61,9 +61,12 @@ public class RecipeRandomlyFunction extends LootItemConditionalFunction {
         }
         Identifier randomKey = keys.get(randomsource.nextInt(keys.size()));
         Item result = FoodBiteRegistry.getItem(randomKey);
+        var level = context.getLevel();
+        var recipes = level.recipeAccess().recipeMap();
+        var displayContext = SlotDisplayContext.fromLevel(level);
 
         // 炒锅配方
-        var potRecipes = context.getLevel().getRecipeManager().getAllRecipesFor(ModRecipes.POT_RECIPE);
+        var potRecipes = recipes.byType(ModRecipes.POT_RECIPE);
         for (var recipeHolder : potRecipes) {
             PotRecipe recipe = recipeHolder.value();
             ItemStack resultItem = recipe.result();
@@ -71,15 +74,17 @@ public class RecipeRandomlyFunction extends LootItemConditionalFunction {
                 continue;
             }
             List<ItemStack> inputs = recipe.getIngredients().stream()
-                    .filter(i -> !i.isEmpty())
-                    .map(i -> i.getItems()[0]).toList();
+                    .map(i -> i.display().resolveForFirstStack(displayContext)).toList();
+            if (inputs.stream().anyMatch(ItemStack::isEmpty)) {
+                return stack;
+            }
             record = new RecipeItem.RecipeRecord(inputs, resultItem, RecipeItem.POT, false);
             RecipeItem.setRecipe(stack, record);
             return stack;
         }
 
         // 汤锅配方
-        var stockpotRecipes = context.getLevel().getRecipeManager().getAllRecipesFor(ModRecipes.STOCKPOT_RECIPE);
+        var stockpotRecipes = recipes.byType(ModRecipes.STOCKPOT_RECIPE);
         for (var recipeHolder : stockpotRecipes) {
             StockpotRecipe recipe = recipeHolder.value();
             ItemStack resultItem = recipe.result();
@@ -87,8 +92,10 @@ public class RecipeRandomlyFunction extends LootItemConditionalFunction {
                 continue;
             }
             List<ItemStack> inputs = recipe.getIngredients().stream()
-                    .filter(i -> !i.isEmpty())
-                    .map(i -> i.getItems()[0]).toList();
+                    .map(i -> i.display().resolveForFirstStack(displayContext)).toList();
+            if (inputs.stream().anyMatch(ItemStack::isEmpty)) {
+                return stack;
+            }
             record = new RecipeItem.RecipeRecord(inputs, resultItem, RecipeItem.STOCKPOT, false);
             RecipeItem.setRecipe(stack, record);
             return stack;
