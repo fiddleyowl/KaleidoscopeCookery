@@ -2,6 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.effect;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModAttachmentType;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModTrigger;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
@@ -18,12 +19,12 @@ public class FlatulenceEffect extends BaseEffect {
         if (duration < 5) {
 
         }
-        // 每 10 秒检查一次距离
+        // 每 10 tick 检查一次距离
         return duration % 10 == 5;
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+    public boolean applyEffectTick(ServerLevel level, LivingEntity livingEntity, int amplifier) {
         if (livingEntity instanceof ServerPlayer serverPlayer) {
             if (!serverPlayer.hasData(ModAttachmentType.FLATULENCE_EFFECT_STARTING_POSITION)) {
                 serverPlayer.setData(ModAttachmentType.FLATULENCE_EFFECT_STARTING_POSITION, serverPlayer.position());

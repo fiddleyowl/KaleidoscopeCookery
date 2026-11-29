@@ -1,5 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.effect;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
@@ -14,9 +15,9 @@ public class VigorEffect extends BaseEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+    public boolean applyEffectTick(ServerLevel level, LivingEntity livingEntity, int amplifier) {
         if (livingEntity instanceof Player player && player.isSprinting()) {
-            player.getFoodData().setExhaustion(0);
+            player.getFoodData().exhaustionLevel = 0;
         }
         return true;
     }

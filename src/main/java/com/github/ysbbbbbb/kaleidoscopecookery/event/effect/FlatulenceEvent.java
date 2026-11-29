@@ -19,7 +19,7 @@ public class FlatulenceEvent {
     @SubscribeEvent
     public static void onShiftKeyPressed(InputEvent.Key event) {
         KeyMapping keyShift = Minecraft.getInstance().options.keyShift;
-        if (keyShift.matches(event.getKey(), event.getScanCode())) {
+        if (keyShift.matches(event.getKeyEvent())) {
             if (!isInGame()) {
                 return;
             }
