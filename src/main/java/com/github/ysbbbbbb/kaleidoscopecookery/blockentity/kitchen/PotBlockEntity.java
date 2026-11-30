@@ -62,6 +62,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
     private static final String CURRENT_TICK = "CurrentTick";
     private static final String STIR_FRY_COUNT = "StirFryCount";
     private static final String SEED = "Seed";
+    private static final String QUALITY = "Quality";
 
     /**
      * 用于渲染动画时数据
@@ -75,6 +76,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
     private int status = PUT_INGREDIENT;
     private int currentTick = 0;
     private int stirFryCount = 0;
+    private @Nullable Quality quality = null; // 仅用于提示玩家出锅时的品质等级
 
     public PotBlockEntity(BlockPos pPos, BlockState pBlockState) {
         super(ModBlocks.POT_BE.get(), pPos, pBlockState);
@@ -333,7 +335,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
         this.currentTick = value.time();
         this.stirFryCount = value.stirFryCount();
 
-        // 计算品质
+        // 计算评分并按倍率调整产出数量
         if (level instanceof ServerLevel serverLevel) {
             // 计算品质
             Quality quality = QualityEvaluator.evaluate(this.inputs, value.ingredients(),
@@ -362,14 +364,16 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
         if (this.status != FINISHED && this.status != BURNT) {
             return false;
         }
-        // 烧焦时取出的是黑暗料理
-        ItemStack finallyResult = this.status == FINISHED ? this.result : getItem(DARK_CUISINE).getDefaultInstance();
 
         if (this.hasCarrier()) {
             return this.takeOutWithCarrier(level, user, stack, finallyResult);
         } else {
-            return this.takeOutWithoutCarrier(level, user, stack, finallyResult);
+            taken = this.takeOutWithoutCarrier(level, user, stack, finallyResult);
         }
+        if (taken && finishedQuality != null) {
+            QualityUtils.sendFlexResultTip(user, finishedQuality, resultCount);
+        }
+        return taken;
     }
 
     private boolean takeOutWithoutCarrier(Level level, LivingEntity user, ItemStack stack, ItemStack finallyResult) {
@@ -526,6 +530,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
         this.status = PUT_INGREDIENT;
         this.currentTick = 0;
         this.stirFryCount = 0;
+        this.quality = null;
         this.setChanged();
         if (level != null) {
             BlockState state = level.getBlockState(worldPosition);

@@ -15,7 +15,6 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.inventory.tooltip.RecipeItemTooltip;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.Quality;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityEvaluator;
-import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityUtils;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils;
 import com.google.common.collect.Lists;
 import com.mojang.serialization.Codec;
@@ -343,8 +342,8 @@ public class RecipeItem extends BlockItem {
                             Identifier recipeId, ItemStack result, ItemStack recordStack) {
         if (level instanceof ServerLevel serverLevel) {
             Quality quality = QualityEvaluator.evaluate(inputs, ingredients, recipeId, serverLevel.getSeed());
-            QualityUtils.setQuality(result, quality);
-            QualityUtils.setQuality(recordStack, quality);
+            int count = Math.min(result.getCount() * quality.getOutputMultiplier(), maxCount);
+            result.setCount(count);
         }
     }
 
@@ -355,11 +354,7 @@ public class RecipeItem extends BlockItem {
             if (recipe == null) {
                 return Optional.empty();
             }
-            Quality quality = null;
-            if (QualityUtils.hasQuality(stack)) {
-                quality = QualityUtils.getQuality(stack);
-            }
-            return Optional.of(new RecipeItemTooltip(recipe, quality));
+            return Optional.of(new RecipeItemTooltip(recipe));
         }
         return Optional.empty();
     }
