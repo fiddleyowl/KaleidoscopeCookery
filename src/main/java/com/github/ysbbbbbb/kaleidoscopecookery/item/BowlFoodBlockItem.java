@@ -85,7 +85,7 @@ public class BowlFoodBlockItem extends BlockItem implements IHasContainer {
                 }
             }
         }
-        return QualityUtils.finishUsingFood(stack, level, entity);
+        return super.finishUsingItem(stack, level, entity);
     }
 
     private List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {

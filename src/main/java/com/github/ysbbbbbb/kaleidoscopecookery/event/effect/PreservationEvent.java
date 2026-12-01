@@ -2,7 +2,6 @@ package com.github.ysbbbbbb.kaleidoscopecookery.event.effect;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModEffects;
-import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffect;
@@ -25,7 +24,7 @@ public class PreservationEvent {
         ItemStack stack = event.getItem();
         LivingEntity entity = event.getEntity();
         if (stack.has(DataComponents.FOOD) && entity.hasEffect(ModEffects.PRESERVATION)) {
-            Consumable consumable = QualityUtils.getFoodConsumable(stack);
+            Consumable consumable = stack.get(DataComponents.CONSUMABLE);
             if (consumable == null) {
                 return;
             }
