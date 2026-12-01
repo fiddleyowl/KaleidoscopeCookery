@@ -1,8 +1,6 @@
 {
   "type": "kaleidoscope_cookery:millstone",
-  "ingredient": {
-    "tag": "c:seeds"
-  },
+  "ingredient": "#c:seeds",
   "result": {
     "id": "kaleidoscope_cookery:oil"
   }

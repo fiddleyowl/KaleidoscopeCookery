@@ -6,44 +6,34 @@
         "flex_recipe": false,
         "input": [
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:red_chili"
           },
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:red_chili"
           },
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:red_chili"
           },
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:red_chili"
           },
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:red_chili"
           },
           {
-            "count": 1,
             "id": "minecraft:chicken"
           },
           {
-            "count": 1,
             "id": "minecraft:chicken"
           },
           {
-            "count": 1,
             "id": "minecraft:chicken"
           },
           {
-            "count": 1,
             "id": "minecraft:chicken"
           }
         ],
         "output": {
-          "count": 1,
           "id": "kaleidoscope_cookery:spicy_chicken"
         }
       }

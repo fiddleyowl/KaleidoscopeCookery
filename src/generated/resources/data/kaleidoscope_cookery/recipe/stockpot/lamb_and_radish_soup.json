@@ -1,24 +1,13 @@
 {
   "type": "kaleidoscope_cookery:stockpot",
   "ingredients": [
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "tag": "c:foods/raw_mutton"
-    },
-    {
-      "tag": "c:foods/raw_mutton"
-    }
+    "minecraft:carrot",
+    "minecraft:carrot",
+    "minecraft:carrot",
+    "#c:foods/raw_mutton",
+    "#c:foods/raw_mutton"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:lamb_and_radish_soup"
   }
 }

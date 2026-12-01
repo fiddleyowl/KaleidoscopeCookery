@@ -1,15 +1,10 @@
 {
   "type": "kaleidoscope_cookery:flex_stockpot",
   "ingredients": [
-    {
-      "tag": "c:crops/lettuce"
-    },
-    {
-      "tag": "c:flours/wheat"
-    }
+    "#c:crops/lettuce",
+    "#c:flours/wheat"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:dough_drop_soup"
   }
 }

@@ -26,14 +26,13 @@
     }
   },
   "display": {
-    "background": "kaleidoscope_cookery:textures/advancement/background.png",
+    "background": "kaleidoscope_cookery:advancement/background",
     "description": {
       "translate": "advancements.kaleidoscope_cookery.dangerous_chef.description"
     },
     "frame": "challenge",
     "hidden": true,
     "icon": {
-      "count": 1,
       "id": "kaleidoscope_cookery:oil"
     },
     "title": {

@@ -1,12 +1,8 @@
 {
   "type": "kaleidoscope_cookery:pot",
   "ingredients": [
-    {
-      "item": "minecraft:cod"
-    },
-    {
-      "item": "minecraft:cod"
-    }
+    "minecraft:cod",
+    "minecraft:cod"
   ],
   "result": {
     "count": 2,

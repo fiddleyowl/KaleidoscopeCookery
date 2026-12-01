@@ -1,11 +1,8 @@
 {
   "type": "kaleidoscope_cookery:bamboo_tray",
   "duration": 1800,
-  "ingredient": {
-    "item": "minecraft:mud"
-  },
+  "ingredient": "minecraft:mud",
   "result": {
-    "count": 1,
     "id": "minecraft:clay"
   },
   "subtype": "drying"

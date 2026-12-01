@@ -2,24 +2,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "kaleidoscope_cookery:sticky_candy"
-    },
-    {
-      "item": "kaleidoscope_cookery:sticky_candy"
-    },
-    {
-      "item": "kaleidoscope_cookery:sticky_candy"
-    },
-    {
-      "item": "kaleidoscope_cookery:sticky_candy"
-    },
-    {
-      "item": "minecraft:bowl"
-    }
+    "kaleidoscope_cookery:sticky_candy",
+    "kaleidoscope_cookery:sticky_candy",
+    "kaleidoscope_cookery:sticky_candy",
+    "kaleidoscope_cookery:sticky_candy",
+    "minecraft:bowl"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:sticky_candy_plate"
   }
 }

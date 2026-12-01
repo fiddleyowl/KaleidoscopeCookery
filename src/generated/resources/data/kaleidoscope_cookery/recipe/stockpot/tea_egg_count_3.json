@@ -2,24 +2,12 @@
   "type": "kaleidoscope_cookery:stockpot",
   "carrier": [],
   "ingredients": [
-    {
-      "item": "kaleidoscope_cookery:dried_tea_leaves"
-    },
-    {
-      "item": "kaleidoscope_cookery:dried_tea_leaves"
-    },
-    {
-      "item": "kaleidoscope_cookery:dried_tea_leaves"
-    },
-    {
-      "item": "minecraft:egg"
-    },
-    {
-      "item": "minecraft:egg"
-    },
-    {
-      "item": "minecraft:egg"
-    }
+    "kaleidoscope_cookery:dried_tea_leaves",
+    "kaleidoscope_cookery:dried_tea_leaves",
+    "kaleidoscope_cookery:dried_tea_leaves",
+    "minecraft:egg",
+    "minecraft:egg",
+    "minecraft:egg"
   ],
   "result": {
     "count": 3,

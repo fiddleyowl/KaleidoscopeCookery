@@ -6,32 +6,25 @@
         "flex_recipe": false,
         "input": [
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:fried_egg"
           },
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:fried_egg"
           },
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:fried_egg"
           },
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:tomato"
           },
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:tomato"
           },
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:tomato"
           }
         ],
         "output": {
-          "count": 1,
           "id": "kaleidoscope_cookery:scramble_egg_with_tomatoes"
         }
       }

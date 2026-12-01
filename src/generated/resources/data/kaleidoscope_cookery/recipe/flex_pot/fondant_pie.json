@@ -1,18 +1,11 @@
 {
   "type": "kaleidoscope_cookery:flex_pot",
-  "carrier": {
-    "item": "minecraft:bowl"
-  },
+  "carrier": "minecraft:bowl",
   "ingredients": [
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:pumpkin_pie"
-    }
+    "minecraft:sugar",
+    "minecraft:pumpkin_pie"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:fondant_pie"
   }
 }

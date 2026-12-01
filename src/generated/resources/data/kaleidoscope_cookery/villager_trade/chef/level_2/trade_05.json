@@ -6,24 +6,19 @@
         "flex_recipe": false,
         "input": [
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:raw_cow_offal"
           },
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:raw_cow_offal"
           },
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:green_chili"
           },
           {
-            "count": 1,
             "id": "kaleidoscope_cookery:green_chili"
           }
         ],
         "output": {
-          "count": 1,
           "id": "kaleidoscope_cookery:braised_beef"
         }
       }

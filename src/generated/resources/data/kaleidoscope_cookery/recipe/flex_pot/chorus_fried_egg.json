@@ -1,18 +1,11 @@
 {
   "type": "kaleidoscope_cookery:flex_pot",
-  "carrier": {
-    "item": "minecraft:bowl"
-  },
+  "carrier": "minecraft:bowl",
   "ingredients": [
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:chorus_fruit"
-    }
+    "#c:eggs",
+    "minecraft:chorus_fruit"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:chorus_fried_egg"
   }
 }

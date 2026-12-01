@@ -43,12 +43,11 @@
     }
   },
   "display": {
-    "background": "kaleidoscope_cookery:textures/advancement/background.png",
+    "background": "kaleidoscope_cookery:advancement/background",
     "description": {
       "translate": "advancements.kaleidoscope_cookery.farmer_set.description"
     },
     "icon": {
-      "count": 1,
       "id": "kaleidoscope_cookery:farmer_chest_plate"
     },
     "title": {

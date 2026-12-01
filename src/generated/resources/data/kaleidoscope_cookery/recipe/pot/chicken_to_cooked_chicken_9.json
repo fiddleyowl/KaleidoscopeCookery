@@ -1,33 +1,15 @@
 {
   "type": "kaleidoscope_cookery:pot",
   "ingredients": [
-    {
-      "item": "minecraft:chicken"
-    },
-    {
-      "item": "minecraft:chicken"
-    },
-    {
-      "item": "minecraft:chicken"
-    },
-    {
-      "item": "minecraft:chicken"
-    },
-    {
-      "item": "minecraft:chicken"
-    },
-    {
-      "item": "minecraft:chicken"
-    },
-    {
-      "item": "minecraft:chicken"
-    },
-    {
-      "item": "minecraft:chicken"
-    },
-    {
-      "item": "minecraft:chicken"
-    }
+    "minecraft:chicken",
+    "minecraft:chicken",
+    "minecraft:chicken",
+    "minecraft:chicken",
+    "minecraft:chicken",
+    "minecraft:chicken",
+    "minecraft:chicken",
+    "minecraft:chicken",
+    "minecraft:chicken"
   ],
   "result": {
     "count": 9,

@@ -1,36 +1,17 @@
 {
   "type": "kaleidoscope_cookery:pot",
-  "carrier": {
-    "item": "minecraft:bowl"
-  },
+  "carrier": "minecraft:bowl",
   "ingredients": [
-    {
-      "tag": "c:foods/raw_chicken"
-    },
-    {
-      "tag": "c:foods/raw_chicken"
-    },
-    {
-      "tag": "c:foods/raw_chicken"
-    },
-    {
-      "tag": "c:foods/raw_chicken"
-    },
-    {
-      "tag": "c:crops/chilipepper"
-    },
-    {
-      "tag": "c:crops/chilipepper"
-    },
-    {
-      "tag": "c:crops/chilipepper"
-    },
-    {
-      "tag": "c:crops/chilipepper"
-    }
+    "#c:foods/raw_chicken",
+    "#c:foods/raw_chicken",
+    "#c:foods/raw_chicken",
+    "#c:foods/raw_chicken",
+    "#c:crops/chilipepper",
+    "#c:crops/chilipepper",
+    "#c:crops/chilipepper",
+    "#c:crops/chilipepper"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:spicy_chicken"
   }
 }

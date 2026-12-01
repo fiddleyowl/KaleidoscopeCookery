@@ -1,24 +1,12 @@
 {
   "type": "kaleidoscope_cookery:stockpot",
-  "carrier": {
-    "item": "minecraft:flower_pot"
-  },
+  "carrier": "minecraft:flower_pot",
   "ingredients": [
-    {
-      "tag": "kaleidoscope_cookery:tea_bags"
-    },
-    {
-      "tag": "kaleidoscope_cookery:tea_bags"
-    },
-    {
-      "tag": "kaleidoscope_cookery:tea_bags"
-    },
-    {
-      "tag": "kaleidoscope_cookery:tea_bags"
-    },
-    {
-      "tag": "kaleidoscope_cookery:tea_bags"
-    }
+    "#kaleidoscope_cookery:tea_bags",
+    "#kaleidoscope_cookery:tea_bags",
+    "#kaleidoscope_cookery:tea_bags",
+    "#kaleidoscope_cookery:tea_bags",
+    "#kaleidoscope_cookery:tea_bags"
   ],
   "result": {
     "count": 5,

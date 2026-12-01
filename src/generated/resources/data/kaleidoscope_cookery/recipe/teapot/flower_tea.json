@@ -1,11 +1,8 @@
 {
   "type": "kaleidoscope_cookery:teapot",
-  "ingredient": {
-    "tag": "kaleidoscope_cookery:flower_tea_ingredients"
-  },
+  "ingredient": "#kaleidoscope_cookery:flower_tea_ingredients",
   "ingredient_count": 1,
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:flower_tea"
   },
   "tea_fluid": "minecraft:water",

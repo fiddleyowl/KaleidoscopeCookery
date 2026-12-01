@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "A": {
-      "item": "minecraft:flint"
-    },
-    "B": {
-      "item": "minecraft:string"
-    },
-    "C": {
-      "item": "minecraft:stick"
-    }
+    "A": "minecraft:flint",
+    "B": "minecraft:string",
+    "C": "minecraft:stick"
   },
   "pattern": [
     "AAB",
@@ -18,7 +12,6 @@
     "C  "
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:sickle"
   }
 }

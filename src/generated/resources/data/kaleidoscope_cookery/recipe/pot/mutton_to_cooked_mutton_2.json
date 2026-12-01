@@ -1,12 +1,8 @@
 {
   "type": "kaleidoscope_cookery:pot",
   "ingredients": [
-    {
-      "item": "minecraft:mutton"
-    },
-    {
-      "item": "minecraft:mutton"
-    }
+    "minecraft:mutton",
+    "minecraft:mutton"
   ],
   "result": {
     "count": 2,

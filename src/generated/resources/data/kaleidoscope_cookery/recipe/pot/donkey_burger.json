@@ -1,27 +1,14 @@
 {
   "type": "kaleidoscope_cookery:pot",
   "ingredients": [
-    {
-      "tag": "c:crops/chilipepper"
-    },
-    {
-      "tag": "c:crops/chilipepper"
-    },
-    {
-      "tag": "c:dough"
-    },
-    {
-      "tag": "c:dough"
-    },
-    {
-      "item": "kaleidoscope_cookery:raw_cut_small_meats"
-    },
-    {
-      "item": "kaleidoscope_cookery:raw_cut_small_meats"
-    }
+    "#c:crops/chilipepper",
+    "#c:crops/chilipepper",
+    "#c:dough",
+    "#c:dough",
+    "kaleidoscope_cookery:raw_cut_small_meats",
+    "kaleidoscope_cookery:raw_cut_small_meats"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:donkey_burger"
   }
 }

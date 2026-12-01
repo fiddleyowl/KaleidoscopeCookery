@@ -1,12 +1,8 @@
 {
   "type": "kaleidoscope_cookery:pot",
   "ingredients": [
-    {
-      "item": "minecraft:salmon"
-    },
-    {
-      "item": "minecraft:salmon"
-    }
+    "minecraft:salmon",
+    "minecraft:salmon"
   ],
   "result": {
     "count": 2,

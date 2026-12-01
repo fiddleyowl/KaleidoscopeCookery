@@ -2,15 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "kaleidoscope_cookery:rice"
-    },
-    {
-      "item": "minecraft:lily_pad"
-    }
+    "kaleidoscope_cookery:rice",
+    "minecraft:lily_pad"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:raw_zongzi"
   }
 }

@@ -6,32 +6,25 @@
         "flex_recipe": false,
         "input": [
           {
-            "count": 1,
             "id": "minecraft:sugar"
           },
           {
-            "count": 1,
             "id": "minecraft:sugar"
           },
           {
-            "count": 1,
             "id": "minecraft:sugar"
           },
           {
-            "count": 1,
             "id": "minecraft:porkchop"
           },
           {
-            "count": 1,
             "id": "minecraft:porkchop"
           },
           {
-            "count": 1,
             "id": "minecraft:porkchop"
           }
         ],
         "output": {
-          "count": 1,
           "id": "kaleidoscope_cookery:sweet_and_sour_pork"
         }
       }

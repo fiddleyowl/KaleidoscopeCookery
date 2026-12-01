@@ -1,8 +1,6 @@
 {
   "type": "kaleidoscope_cookery:millstone",
-  "ingredient": {
-    "item": "minecraft:flint"
-  },
+  "ingredient": "minecraft:flint",
   "result": {
     "id": "minecraft:gunpowder"
   }

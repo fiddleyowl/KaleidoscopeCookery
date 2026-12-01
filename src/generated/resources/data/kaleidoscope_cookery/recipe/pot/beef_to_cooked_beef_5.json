@@ -1,21 +1,11 @@
 {
   "type": "kaleidoscope_cookery:pot",
   "ingredients": [
-    {
-      "item": "minecraft:beef"
-    },
-    {
-      "item": "minecraft:beef"
-    },
-    {
-      "item": "minecraft:beef"
-    },
-    {
-      "item": "minecraft:beef"
-    },
-    {
-      "item": "minecraft:beef"
-    }
+    "minecraft:beef",
+    "minecraft:beef",
+    "minecraft:beef",
+    "minecraft:beef",
+    "minecraft:beef"
   ],
   "result": {
     "count": 5,

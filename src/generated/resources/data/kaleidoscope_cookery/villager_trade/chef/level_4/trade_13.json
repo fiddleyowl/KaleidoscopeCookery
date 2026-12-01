@@ -6,24 +6,19 @@
         "flex_recipe": false,
         "input": [
           {
-            "count": 1,
             "id": "minecraft:slime_ball"
           },
           {
-            "count": 1,
             "id": "minecraft:slime_ball"
           },
           {
-            "count": 1,
             "id": "minecraft:slime_ball"
           },
           {
-            "count": 1,
             "id": "minecraft:slime_ball"
           }
         ],
         "output": {
-          "count": 1,
           "id": "kaleidoscope_cookery:slime_ball_meal"
         }
       }

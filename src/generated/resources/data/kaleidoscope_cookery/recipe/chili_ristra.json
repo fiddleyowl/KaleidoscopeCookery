@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "kaleidoscope_cookery:red_chili"
-    }
+    "C": "kaleidoscope_cookery:red_chili"
   },
   "pattern": [
     "CC",
@@ -12,7 +10,6 @@
     "CC"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:chili_ristra"
   }
 }

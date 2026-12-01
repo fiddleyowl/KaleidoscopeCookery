@@ -1,15 +1,10 @@
 {
   "type": "kaleidoscope_cookery:flex_stockpot",
   "ingredients": [
-    {
-      "tag": "c:foods/raw_beef"
-    },
-    {
-      "item": "kaleidoscope_cookery:raw_noodles"
-    }
+    "#c:foods/raw_beef",
+    "kaleidoscope_cookery:raw_noodles"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:beef_noodle"
   }
 }

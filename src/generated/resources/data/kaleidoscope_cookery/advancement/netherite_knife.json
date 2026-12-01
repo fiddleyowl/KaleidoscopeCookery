@@ -13,13 +13,12 @@
     }
   },
   "display": {
-    "background": "kaleidoscope_cookery:textures/advancement/background.png",
+    "background": "kaleidoscope_cookery:advancement/background",
     "description": {
       "translate": "advancements.kaleidoscope_cookery.netherite_knife.description"
     },
     "frame": "goal",
     "icon": {
-      "count": 1,
       "id": "kaleidoscope_cookery:netherite_kitchen_knife"
     },
     "title": {

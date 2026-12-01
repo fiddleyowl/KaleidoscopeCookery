@@ -6,28 +6,22 @@
         "flex_recipe": false,
         "input": [
           {
-            "count": 1,
             "id": "minecraft:pufferfish"
           },
           {
-            "count": 1,
             "id": "minecraft:pufferfish"
           },
           {
-            "count": 1,
             "id": "minecraft:pufferfish"
           },
           {
-            "count": 1,
             "id": "minecraft:seagrass"
           },
           {
-            "count": 1,
             "id": "minecraft:seagrass"
           }
         ],
         "output": {
-          "count": 1,
           "id": "kaleidoscope_cookery:pufferfish_soup"
         }
       }

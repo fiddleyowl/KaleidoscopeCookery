@@ -1,8 +1,6 @@
 {
   "type": "kaleidoscope_cookery:millstone",
-  "ingredient": {
-    "tag": "c:sands/colorless"
-  },
+  "ingredient": "#c:sands/colorless",
   "result": {
     "id": "minecraft:smooth_sandstone"
   }

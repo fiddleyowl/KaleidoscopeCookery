@@ -1,27 +1,14 @@
 {
   "type": "kaleidoscope_cookery:stockpot",
   "ingredients": [
-    {
-      "tag": "c:crops/lettuce"
-    },
-    {
-      "tag": "c:crops/lettuce"
-    },
-    {
-      "tag": "c:crops/lettuce"
-    },
-    {
-      "tag": "c:crops/lettuce"
-    },
-    {
-      "tag": "c:flours/wheat"
-    },
-    {
-      "tag": "c:flours/wheat"
-    }
+    "#c:crops/lettuce",
+    "#c:crops/lettuce",
+    "#c:crops/lettuce",
+    "#c:crops/lettuce",
+    "#c:flours/wheat",
+    "#c:flours/wheat"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:dough_drop_soup"
   }
 }

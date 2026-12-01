@@ -1,36 +1,17 @@
 {
   "type": "kaleidoscope_cookery:pot",
-  "carrier": {
-    "item": "minecraft:bowl"
-  },
+  "carrier": "minecraft:bowl",
   "ingredients": [
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:pumpkin_pie"
-    },
-    {
-      "item": "minecraft:pumpkin_pie"
-    },
-    {
-      "item": "minecraft:pumpkin_pie"
-    },
-    {
-      "item": "minecraft:pumpkin_pie"
-    }
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "minecraft:pumpkin_pie",
+    "minecraft:pumpkin_pie",
+    "minecraft:pumpkin_pie",
+    "minecraft:pumpkin_pie"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:fondant_pie"
   }
 }

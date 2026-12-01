@@ -1,33 +1,15 @@
 {
   "type": "kaleidoscope_cookery:pot",
   "ingredients": [
-    {
-      "item": "minecraft:rabbit"
-    },
-    {
-      "item": "minecraft:rabbit"
-    },
-    {
-      "item": "minecraft:rabbit"
-    },
-    {
-      "item": "minecraft:rabbit"
-    },
-    {
-      "item": "minecraft:rabbit"
-    },
-    {
-      "item": "minecraft:rabbit"
-    },
-    {
-      "item": "minecraft:rabbit"
-    },
-    {
-      "item": "minecraft:rabbit"
-    },
-    {
-      "item": "minecraft:rabbit"
-    }
+    "minecraft:rabbit",
+    "minecraft:rabbit",
+    "minecraft:rabbit",
+    "minecraft:rabbit",
+    "minecraft:rabbit",
+    "minecraft:rabbit",
+    "minecraft:rabbit",
+    "minecraft:rabbit",
+    "minecraft:rabbit"
   ],
   "result": {
     "count": 9,

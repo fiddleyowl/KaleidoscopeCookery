@@ -6,40 +6,31 @@
         "flex_recipe": false,
         "input": [
           {
-            "count": 1,
             "id": "minecraft:bamboo"
           },
           {
-            "count": 1,
             "id": "minecraft:bamboo"
           },
           {
-            "count": 1,
             "id": "minecraft:porkchop"
           },
           {
-            "count": 1,
             "id": "minecraft:porkchop"
           },
           {
-            "count": 1,
             "id": "minecraft:porkchop"
           },
           {
-            "count": 1,
             "id": "minecraft:porkchop"
           },
           {
-            "count": 1,
             "id": "minecraft:porkchop"
           },
           {
-            "count": 1,
             "id": "minecraft:porkchop"
           }
         ],
         "output": {
-          "count": 1,
           "id": "kaleidoscope_cookery:dongpo_pork"
         }
       }

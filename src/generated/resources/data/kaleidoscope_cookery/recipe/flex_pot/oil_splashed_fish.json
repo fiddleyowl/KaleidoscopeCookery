@@ -1,18 +1,11 @@
 {
   "type": "kaleidoscope_cookery:flex_pot",
-  "carrier": {
-    "item": "minecraft:bowl"
-  },
+  "carrier": "minecraft:bowl",
   "ingredients": [
-    {
-      "tag": "c:raw_fishes"
-    },
-    {
-      "tag": "c:crops/chilipepper"
-    }
+    "#c:raw_fishes",
+    "#c:crops/chilipepper"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:oil_splashed_fish"
   }
 }

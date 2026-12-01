@@ -1,18 +1,11 @@
 {
   "type": "kaleidoscope_cookery:flex_pot",
-  "carrier": {
-    "item": "minecraft:bowl"
-  },
+  "carrier": "minecraft:bowl",
   "ingredients": [
-    {
-      "item": "minecraft:rabbit"
-    },
-    {
-      "tag": "c:crops/chilipepper"
-    }
+    "minecraft:rabbit",
+    "#c:crops/chilipepper"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:spicy_rabbit_head"
   }
 }

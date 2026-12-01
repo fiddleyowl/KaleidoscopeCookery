@@ -1,18 +1,11 @@
 {
   "type": "kaleidoscope_cookery:flex_pot",
-  "carrier": {
-    "item": "minecraft:bowl"
-  },
+  "carrier": "minecraft:bowl",
   "ingredients": [
-    {
-      "item": "minecraft:bone"
-    },
-    {
-      "tag": "c:foods/raw_pork"
-    }
+    "minecraft:bone",
+    "#c:foods/raw_pork"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:braised_pork_ribs"
   }
 }

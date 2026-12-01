@@ -1,36 +1,17 @@
 {
   "type": "kaleidoscope_cookery:stockpot",
   "ingredients": [
-    {
-      "tag": "c:seeds"
-    },
-    {
-      "tag": "c:seeds"
-    },
-    {
-      "tag": "c:seeds"
-    },
-    {
-      "tag": "c:seeds"
-    },
-    {
-      "tag": "c:seeds"
-    },
-    {
-      "tag": "c:seeds"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:seeds",
+    "#c:seeds",
+    "#c:seeds",
+    "#c:seeds",
+    "#c:seeds",
+    "#c:seeds",
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "minecraft:sugar"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:laba_congee"
   }
 }

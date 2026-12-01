@@ -6,40 +6,31 @@
         "flex_recipe": false,
         "input": [
           {
-            "count": 1,
             "id": "minecraft:crimson_fungus"
           },
           {
-            "count": 1,
             "id": "minecraft:crimson_fungus"
           },
           {
-            "count": 1,
             "id": "minecraft:warped_fungus"
           },
           {
-            "count": 1,
             "id": "minecraft:warped_fungus"
           },
           {
-            "count": 1,
             "id": "minecraft:tropical_fish"
           },
           {
-            "count": 1,
             "id": "minecraft:tropical_fish"
           },
           {
-            "count": 1,
             "id": "minecraft:tropical_fish"
           },
           {
-            "count": 1,
             "id": "minecraft:tropical_fish"
           }
         ],
         "output": {
-          "count": 1,
           "id": "kaleidoscope_cookery:nether_style_sashimi"
         }
       }

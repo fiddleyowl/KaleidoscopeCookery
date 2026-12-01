@@ -6,32 +6,25 @@
         "flex_recipe": false,
         "input": [
           {
-            "count": 1,
             "id": "minecraft:cod"
           },
           {
-            "count": 1,
             "id": "minecraft:cod"
           },
           {
-            "count": 1,
             "id": "minecraft:cod"
           },
           {
-            "count": 1,
             "id": "minecraft:cod"
           },
           {
-            "count": 1,
             "id": "minecraft:cod"
           },
           {
-            "count": 1,
             "id": "minecraft:pumpkin_pie"
           }
         ],
         "output": {
-          "count": 1,
           "id": "kaleidoscope_cookery:stargazy_pie"
         }
       }

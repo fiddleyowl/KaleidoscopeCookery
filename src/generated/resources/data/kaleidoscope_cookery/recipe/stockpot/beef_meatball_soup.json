@@ -1,24 +1,13 @@
 {
   "type": "kaleidoscope_cookery:stockpot",
   "ingredients": [
-    {
-      "item": "kaleidoscope_cookery:raw_meatball"
-    },
-    {
-      "item": "kaleidoscope_cookery:raw_meatball"
-    },
-    {
-      "tag": "c:crops/lettuce"
-    },
-    {
-      "tag": "c:crops/lettuce"
-    },
-    {
-      "tag": "c:crops/lettuce"
-    }
+    "kaleidoscope_cookery:raw_meatball",
+    "kaleidoscope_cookery:raw_meatball",
+    "#c:crops/lettuce",
+    "#c:crops/lettuce",
+    "#c:crops/lettuce"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:beef_meatball_soup"
   }
 }

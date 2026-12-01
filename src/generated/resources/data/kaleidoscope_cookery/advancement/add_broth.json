@@ -9,12 +9,11 @@
     }
   },
   "display": {
-    "background": "kaleidoscope_cookery:textures/advancement/background.png",
+    "background": "kaleidoscope_cookery:advancement/background",
     "description": {
       "translate": "advancements.kaleidoscope_cookery.add_broth.description"
     },
     "icon": {
-      "count": 1,
       "id": "minecraft:lava_bucket"
     },
     "title": {

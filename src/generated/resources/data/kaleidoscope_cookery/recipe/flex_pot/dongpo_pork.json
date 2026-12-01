@@ -1,18 +1,11 @@
 {
   "type": "kaleidoscope_cookery:flex_pot",
-  "carrier": {
-    "item": "minecraft:bowl"
-  },
+  "carrier": "minecraft:bowl",
   "ingredients": [
-    {
-      "tag": "c:foods/raw_pork"
-    },
-    {
-      "item": "minecraft:bamboo"
-    }
+    "#c:foods/raw_pork",
+    "minecraft:bamboo"
   ],
   "result": {
-    "count": 1,
     "id": "kaleidoscope_cookery:dongpo_pork"
   }
 }
