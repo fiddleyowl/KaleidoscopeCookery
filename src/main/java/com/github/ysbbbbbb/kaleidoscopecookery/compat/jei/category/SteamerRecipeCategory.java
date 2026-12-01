@@ -49,7 +49,7 @@ public class SteamerRecipeCategory implements IRecipeCategory<RecipeHolder<Steam
             return List.of();
         }
         List<RecipeHolder<SteamerRecipe>> recipes = Lists.newArrayList();
-        recipes.addAll(level.getRecipeManager().getAllRecipesFor(ModRecipes.STEAMER_RECIPE));
+        recipes.addAll(ModRecipes.getRecipeMap(level).byType(ModRecipes.STEAMER_RECIPE));
         return recipes;
     }
 

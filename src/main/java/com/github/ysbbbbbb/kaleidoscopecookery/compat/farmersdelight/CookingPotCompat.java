@@ -1,3 +1,4 @@
+/*
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.farmersdelight;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.api.event.StockpotMatchRecipeEvent;
@@ -56,3 +57,4 @@ public class CookingPotCompat {
         });
     }
 }
+*/

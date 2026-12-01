@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -14,7 +15,7 @@ public class RiceBowlRecipeSerializer {
             instance.group(
                     CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(RiceBowlRecipe::category),
                     Ingredient.CODEC.fieldOf("ingredient").forGetter(RiceBowlRecipe::getIngredient),
-                    ItemStack.CODEC.fieldOf("result").forGetter(RiceBowlRecipe::getResult)
+                    ItemStackTemplate.CODEC.fieldOf("result").forGetter(RiceBowlRecipe::resultTemplate)
             ).apply(instance, RiceBowlRecipe::new)
     );
 

@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.rei.category;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ClientSetupEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.compat.rei.ReiUtil;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.FlexPotRecipe;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
@@ -15,8 +16,10 @@ import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
+import me.shedaniel.rei.api.common.display.DisplaySerializer;
 import me.shedaniel.rei.api.common.display.basic.BasicDisplay;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
+import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -27,6 +30,7 @@ import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.crafting.Ingredient;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -119,13 +123,13 @@ public class ReiFlexPotRecipeCategory implements DisplayCategory<ReiFlexPotRecip
         registry.add(new ReiFlexPotRecipeCategory());
         registry.addWorkstations(ReiFlexPotRecipeCategory.ID,
                 ReiUtil.ofItem(ModItems.POT.get()),
-                ReiUtil.ofIngredient(Ingredient.of(TagMod.KITCHEN_SHOVEL)),
+                EntryIngredients.ofItemTag(TagMod.KITCHEN_SHOVEL),
                 ReiUtil.ofItem(ModItems.OIL.get())
         );
     }
 
     public static void registerDisplays(DisplayRegistry registry) {
-        registry.getRecipeManager().getAllRecipesFor(ModRecipes.FLEX_POT_RECIPE)
+        ClientSetupEvent.getRecipeMap().byType(ModRecipes.FLEX_POT_RECIPE)
                 .forEach(holder -> {
                     FlexPotRecipe r = holder.value();
 
@@ -140,7 +144,7 @@ public class ReiFlexPotRecipeCategory implements DisplayCategory<ReiFlexPotRecip
                         }
                     }
 
-                    registry.add(new FlexPotRecipeDisplay(holder.id(), inputs, output, carrier, r.stirFryCount()));
+                    registry.add(new FlexPotRecipeDisplay(holder.id().identifier(), inputs, output, carrier, r.stirFryCount()));
                 });
     }
 
@@ -152,6 +156,11 @@ public class ReiFlexPotRecipeCategory implements DisplayCategory<ReiFlexPotRecip
             super(inputs, outputs, Optional.of(location));
             this.carrier = carrier;
             this.stirFryCount = stirFryCount;
+        }
+
+        @Override
+        public @Nullable DisplaySerializer<FlexPotRecipeDisplay> getSerializer() {
+            return null;
         }
 
         @Override

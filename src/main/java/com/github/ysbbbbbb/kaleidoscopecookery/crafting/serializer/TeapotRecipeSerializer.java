@@ -9,6 +9,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 
 public class TeapotRecipeSerializer {
@@ -22,7 +23,7 @@ public class TeapotRecipeSerializer {
             Ingredient.CODEC.fieldOf("ingredient").forGetter(TeapotRecipe::ingredient),
             Codec.INT.optionalFieldOf("ingredient_count", DEFAULT_INGREDIENT_COUNT).forGetter(TeapotRecipe::ingredientCount),
             Codec.INT.optionalFieldOf("time", DEFAULT_TIME).forGetter(TeapotRecipe::time),
-            ItemStack.CODEC.validate(ItemStack::validateStrict).fieldOf("result").forGetter(TeapotRecipe::result)
+            ItemStackTemplate.CODEC.fieldOf("result").forGetter(TeapotRecipe::resultTemplate)
     ).apply(inst, TeapotRecipe::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, TeapotRecipe> STREAM_CODEC = StreamCodec.composite(

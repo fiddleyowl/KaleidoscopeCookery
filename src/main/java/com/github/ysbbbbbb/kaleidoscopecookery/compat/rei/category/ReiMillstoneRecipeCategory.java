@@ -1,7 +1,8 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.rei.category;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
-// import com.github.ysbbbbbb.kaleidoscopecookery.compat.create.CreateCompat;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ClientSetupEvent;
+/* import com.github.ysbbbbbb.kaleidoscopecookery.compat.create.CreateCompat; */
 import com.github.ysbbbbbb.kaleidoscopecookery.compat.rei.ReiUtil;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.MillstoneRecipe;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
@@ -16,6 +17,7 @@ import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
+import me.shedaniel.rei.api.common.display.DisplaySerializer;
 import me.shedaniel.rei.api.common.display.basic.BasicDisplay;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryStacks;
@@ -25,6 +27,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -105,13 +108,15 @@ public class ReiMillstoneRecipeCategory implements DisplayCategory<ReiMillstoneR
 
     public static void registerDisplays(DisplayRegistry registry) {
         List<RecipeHolder<MillstoneRecipe>> millstoneRecipes = Lists.newArrayList();
-        millstoneRecipes.addAll(registry.getRecipeManager().getAllRecipesFor(ModRecipes.MILLSTONE_RECIPE));
+        millstoneRecipes.addAll(ClientSetupEvent.getRecipeMap().byType(ModRecipes.MILLSTONE_RECIPE));
 
         // 机械动力兼容
-        // ClientLevel level = Minecraft.getInstance().level;
-        // if (level != null) {
-        //     CreateCompat.getTransformRecipeForSearch(level, millstoneRecipes);
-        // }
+        /*
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level != null) {
+            CreateCompat.getTransformRecipeForSearch(level, millstoneRecipes);
+        }
+        */
 
         millstoneRecipes.forEach(r -> {
             List<EntryIngredient> input = ReiUtil.ofIngredients(r.value().getIngredients());
@@ -124,13 +129,18 @@ public class ReiMillstoneRecipeCategory implements DisplayCategory<ReiMillstoneR
                         outputs.add(entry);
                     });
 
-            registry.add(new MillstoneRecipeDisplay(r.id(), input, outputs));
+            registry.add(new MillstoneRecipeDisplay(r.id().identifier(), input, outputs));
         });
     }
 
     public static class MillstoneRecipeDisplay extends BasicDisplay {
         public MillstoneRecipeDisplay(Identifier location, List<EntryIngredient> inputs, List<EntryIngredient> outputs) {
             super(inputs, outputs, Optional.of(location));
+        }
+
+        @Override
+        public @Nullable DisplaySerializer<MillstoneRecipeDisplay> getSerializer() {
+            return null;
         }
 
         @Override

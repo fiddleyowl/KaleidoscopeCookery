@@ -1,3 +1,4 @@
+/*
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.create;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.api.event.MillstoneMatchRecipeEvent;
@@ -74,3 +75,4 @@ public class MillstoneCompat {
         recipe.ifPresent(millingRecipe -> event.setOutput(transformRecipe(millingRecipe)));
     }
 }
+*/

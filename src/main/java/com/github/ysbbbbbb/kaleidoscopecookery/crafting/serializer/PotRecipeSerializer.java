@@ -9,6 +9,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.List;
@@ -33,7 +34,8 @@ public class PotRecipeSerializer {
                     Codec.INT.optionalFieldOf("stir_fry_count", 3).forGetter(PotRecipe::stirFryCount),
                     CARRIER_CODEC.optionalFieldOf("carrier", Optional.empty()).forGetter(PotRecipe::carrier),
                     Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(PotRecipe::getIngredients),
-                    ItemStack.CODEC.fieldOf("result").forGetter(PotRecipe::result)
+                    ItemStackTemplate.CODEC.xmap(Optional::of, Optional::orElseThrow)
+                            .fieldOf("result").forGetter(PotRecipe::resultTemplate)
             ).apply(instance, PotRecipe::new)
     );
 

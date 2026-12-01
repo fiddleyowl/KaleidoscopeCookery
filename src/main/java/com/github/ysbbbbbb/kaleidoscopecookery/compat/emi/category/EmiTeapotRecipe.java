@@ -1,3 +1,4 @@
+/*
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.emi.category;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
@@ -75,3 +76,4 @@ public class EmiTeapotRecipe extends BasicEmiRecipe {
         widgets.addText(brewTimeText, x, 70, 0x555555, false);
     }
 }
+*/

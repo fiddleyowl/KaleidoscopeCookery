@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.datagen.tag;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import com.github.ysbbbbbb.kaleidoscopecookery.compat.everycomp.KaleidoscopeCookeryModule;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagCommon;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
@@ -259,7 +260,9 @@ public class TagItem extends ItemTagsProvider {
         TagAppender<Item, Item> modTags = tag(COOKERY_MOD_ITEMS);
         for (Item item : BuiltInRegistries.ITEM) {
             Identifier itemId = BuiltInRegistries.ITEM.getKey(item);
-            if (itemId.getNamespace().equals(KaleidoscopeCookery.MOD_ID)) {
+            // 联动家具由 Every Compat 按已加载的木种添加。
+            if (itemId.getNamespace().equals(KaleidoscopeCookery.MOD_ID)
+                    && !itemId.getPath().startsWith(KaleidoscopeCookeryModule.SHORT_ID + "/")) {
                 modTags.add(item);
             }
         }

@@ -62,7 +62,7 @@ public class PotRecipeCategory implements IRecipeCategory<RecipeHolder<PotRecipe
             return List.of();
         }
         List<RecipeHolder<PotRecipe>> potRecipes = Lists.newArrayList();
-        potRecipes.addAll(level.getRecipeManager().getAllRecipesFor(ModRecipes.POT_RECIPE));
+        potRecipes.addAll(ModRecipes.getRecipeMap(level).byType(ModRecipes.POT_RECIPE));
         return potRecipes;
     }
 

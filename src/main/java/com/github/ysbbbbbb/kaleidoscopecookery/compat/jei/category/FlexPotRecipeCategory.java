@@ -57,7 +57,7 @@ public class FlexPotRecipeCategory implements IRecipeCategory<RecipeHolder<FlexP
             return List.of();
         }
         List<RecipeHolder<FlexPotRecipe>> potRecipes = Lists.newArrayList();
-        potRecipes.addAll(level.getRecipeManager().getAllRecipesFor(ModRecipes.FLEX_POT_RECIPE));
+        potRecipes.addAll(ModRecipes.getRecipeMap(level).byType(ModRecipes.FLEX_POT_RECIPE));
         return potRecipes;
     }
 

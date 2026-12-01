@@ -28,7 +28,6 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.material.Fluid;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Arrays;
 import java.util.List;
 
 public class TeapotRecipeCategory implements IRecipeCategory<RecipeHolder<TeapotRecipe>> {
@@ -54,7 +53,7 @@ public class TeapotRecipeCategory implements IRecipeCategory<RecipeHolder<Teapot
             return List.of();
         }
         List<RecipeHolder<TeapotRecipe>> recipes = Lists.newArrayList();
-        recipes.addAll(level.getRecipeManager().getAllRecipesFor(ModRecipes.TEAPOT_RECIPE));
+        recipes.addAll(ModRecipes.getRecipeMap(level).byType(ModRecipes.TEAPOT_RECIPE));
         return recipes;
     }
 
@@ -74,16 +73,17 @@ public class TeapotRecipeCategory implements IRecipeCategory<RecipeHolder<Teapot
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<TeapotRecipe> holder, IFocusGroup focuses) {
         TeapotRecipe recipe = holder.value();
-        List<ItemStack> inputs = Arrays.stream(recipe.ingredient().getItems())
-                .map(stack -> stack.copyWithCount(recipe.ingredientCount()))
-                .toList();
         ItemStack output = recipe.result().copyWithCount(TeapotRecipe.OUTPUT_COUNT);
 
         Fluid fluid = BuiltInRegistries.FLUID.getValue(recipe.teaFluid());
         Item bucket = fluid.getBucket();
 
         builder.addSlot(RecipeIngredientRole.INPUT, 65, 0).setStandardSlotBackground().addItemLike(bucket);
-        builder.addSlot(RecipeIngredientRole.INPUT, 83, 0).setStandardSlotBackground().addItemStacks(inputs);
+        var inputSlot = builder.addSlot(RecipeIngredientRole.INPUT, 83, 0).setStandardSlotBackground();
+        List<ItemStack> inputs = recipe.ingredient().display().resolveForStacks(inputSlot.getContextMap()).stream()
+                .map(stack -> stack.copyWithCount(recipe.ingredientCount()))
+                .toList();
+        inputSlot.addItemStacks(inputs);
         builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 122, 0).addItemLike(ModItems.EMPTY_CUP.get());
         builder.addSlot(RecipeIngredientRole.OUTPUT, 128, 45).addItemStack(output);
     }

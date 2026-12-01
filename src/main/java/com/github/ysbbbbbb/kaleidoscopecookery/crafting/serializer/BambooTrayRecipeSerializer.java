@@ -8,6 +8,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 
 public class BambooTrayRecipeSerializer {
@@ -15,7 +16,7 @@ public class BambooTrayRecipeSerializer {
 
     public static final MapCodec<BambooTrayRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Ingredient.CODEC.fieldOf("ingredient").forGetter(BambooTrayRecipe::getIngredient),
-            ItemStack.CODEC.fieldOf("result").forGetter(BambooTrayRecipe::getResult),
+            ItemStackTemplate.MAP_CODEC.fieldOf("result").forGetter(BambooTrayRecipe::getResultTemplate),
             BambooTrayRecipe.Subtype.CODEC.fieldOf("subtype").forGetter(BambooTrayRecipe::getSubtype),
             Codec.INT.optionalFieldOf("duration", DEFAULT_DURATION).forGetter(BambooTrayRecipe::getDuration)
     ).apply(instance, BambooTrayRecipe::new));

@@ -1,3 +1,4 @@
+/*
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.emi;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.compat.emi.category.*;
@@ -40,3 +41,4 @@ public class ModEmiPlugin implements EmiPlugin {
         registerRecipesCategory(registry);
     }
 }
+*/

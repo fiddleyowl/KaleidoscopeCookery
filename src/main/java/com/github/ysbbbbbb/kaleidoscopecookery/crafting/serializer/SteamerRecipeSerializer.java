@@ -8,13 +8,14 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 
 public class SteamerRecipeSerializer {
     public static final MapCodec<SteamerRecipe> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     Ingredient.CODEC.fieldOf("ingredient").forGetter(SteamerRecipe::getIngredient),
-                    ItemStack.CODEC.fieldOf("result").forGetter(SteamerRecipe::getResult),
+                    ItemStackTemplate.CODEC.fieldOf("result").forGetter(SteamerRecipe::resultTemplate),
                     Codec.INT.optionalFieldOf("cook_tick", 60 * 20).forGetter(SteamerRecipe::getCookTick)
             ).apply(instance, SteamerRecipe::new)
     );

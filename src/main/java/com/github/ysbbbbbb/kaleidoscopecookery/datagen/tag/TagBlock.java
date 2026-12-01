@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.datagen.tag;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import com.github.ysbbbbbb.kaleidoscopecookery.compat.everycomp.KaleidoscopeCookeryModule;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagCommon;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import static com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagCommon.FD_HEAT_SOURCES;
@@ -146,8 +148,18 @@ public class TagBlock extends BlockTagsProvider {
 
         // carry on 模组黑名单
         TagAppender<Block, Block> carryOn = this.tag(TagCommon.CARRYON_BLOCK_BLACKLIST);
-        BuiltInRegistries.BLOCK.keySet().stream().filter(id -> id.getNamespace().equals(KaleidoscopeCookery.MOD_ID))
+        BuiltInRegistries.BLOCK.keySet().stream()
+                .filter(id -> id.getNamespace().equals(KaleidoscopeCookery.MOD_ID))
+                .filter(id -> !id.getPath().startsWith(KaleidoscopeCookeryModule.SHORT_ID + "/"))
                 .forEach(id -> carryOn.add(BuiltInRegistries.BLOCK.getValue(id)));
+        // 保留旧版夸克联动家具的搬运限制，未注册时跳过。
+        String quarkFurniturePath = KaleidoscopeCookeryModule.SHORT_ID + "/quark/";
+        for (String wood : List.of("azalea", "ancient", "blossom")) {
+            for (String furniture : List.of("cook_stool", "chair", "table")) {
+                carryOn.add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath(
+                        KaleidoscopeCookery.MOD_ID, quarkFurniturePath + furniture + "_" + wood)));
+            }
+        }
 
         // FTB 连锁模组黑名单
         this.tag(TagCommon.FTB_SINGLE_CROP_HARVESTING_BLACKLIST).add(ModBlocks.RICE_CROP.get());

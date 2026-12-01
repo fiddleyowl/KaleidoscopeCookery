@@ -15,13 +15,18 @@ public record ItemRenderReplacer(Map<Identifier, Identifier> pot,
                                  Map<Identifier, Identifier> stockpotFinished,
                                  Map<Identifier, Identifier> millstone,
                                  Map<Identifier, Identifier> steamer) {
-    public static final Codec<ItemRenderReplacer> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.unboundedMap(Identifier.CODEC, Identifier.CODEC).fieldOf("pot").forGetter(ItemRenderReplacer::pot),
-            Codec.unboundedMap(Identifier.CODEC, Identifier.CODEC).fieldOf("stockpot_cooking").forGetter(ItemRenderReplacer::stockpotCooking),
-            Codec.unboundedMap(Identifier.CODEC, Identifier.CODEC).fieldOf("stockpot_finished").forGetter(ItemRenderReplacer::stockpotFinished),
-            Codec.unboundedMap(Identifier.CODEC, Identifier.CODEC).fieldOf("millstone").forGetter(ItemRenderReplacer::millstone),
-            Codec.unboundedMap(Identifier.CODEC, Identifier.CODEC).fieldOf("steamer").forGetter(ItemRenderReplacer::steamer)
-    ).apply(instance, ItemRenderReplacer::new));
+    public static final Codec<ItemRenderReplacer> CODEC = codec(Identifier.CODEC);
+
+    static Codec<ItemRenderReplacer> codec(Codec<Identifier> modelCodec) {
+        Codec<Map<Identifier, Identifier>> mapCodec = Codec.unboundedMap(Identifier.CODEC, modelCodec);
+        return RecordCodecBuilder.create(instance -> instance.group(
+                mapCodec.fieldOf("pot").forGetter(ItemRenderReplacer::pot),
+                mapCodec.fieldOf("stockpot_cooking").forGetter(ItemRenderReplacer::stockpotCooking),
+                mapCodec.fieldOf("stockpot_finished").forGetter(ItemRenderReplacer::stockpotFinished),
+                mapCodec.fieldOf("millstone").forGetter(ItemRenderReplacer::millstone),
+                mapCodec.fieldOf("steamer").forGetter(ItemRenderReplacer::steamer)
+        ).apply(instance, ItemRenderReplacer::new));
+    }
 
     public ItemRenderReplacer() {
         this(Maps.newHashMap(), Maps.newHashMap(), Maps.newHashMap(), Maps.newHashMap(), Maps.newHashMap());
@@ -48,5 +53,13 @@ public record ItemRenderReplacer(Map<Identifier, Identifier> pot,
         this.stockpotFinished.putAll(other.stockpotFinished);
         this.millstone.putAll(other.millstone);
         this.steamer.putAll(other.steamer);
+    }
+
+    void clear() {
+        this.pot.clear();
+        this.stockpotCooking.clear();
+        this.stockpotFinished.clear();
+        this.millstone.clear();
+        this.steamer.clear();
     }
 }

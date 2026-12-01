@@ -1,3 +1,4 @@
+/*
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.create;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.MillstoneRecipe;
@@ -26,3 +27,4 @@ public class CreateCompat {
         }
     }
 }
+*/

@@ -13,7 +13,7 @@ public class CustomArmPose {
     /**
      * 玩家手持大盘菜时，举起的动画
      */
-    public static final EnumProxy<HumanoidModel.ArmPose> LIFT_POSE = new EnumProxy<>(HumanoidModel.ArmPose.class, false,
+    public static final EnumProxy<HumanoidModel.ArmPose> LIFT_POSE = new EnumProxy<>(HumanoidModel.ArmPose.class, false, false,
             (IArmPoseTransformer) (model, entity, arm) -> {
                 if (arm == HumanoidArm.RIGHT) {
                     model.rightArm.xRot = -Mth.PI;

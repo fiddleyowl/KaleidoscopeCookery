@@ -18,7 +18,11 @@ public class SteamerRecipe extends SingleItemRecipe {
     private final int cookTick;
 
     public SteamerRecipe(Ingredient ingredient, ItemStack result, int cookTick) {
-        super(new Recipe.CommonInfo(true), ingredient, ItemStackTemplate.fromNonEmptyStack(result));
+        this(ingredient, ItemStackTemplate.fromNonEmptyStack(result), cookTick);
+    }
+
+    public SteamerRecipe(Ingredient ingredient, ItemStackTemplate result, int cookTick) {
+        super(new Recipe.CommonInfo(true), ingredient, result);
         this.cookTick = Math.max(cookTick, 1);
     }
 
@@ -58,14 +62,21 @@ public class SteamerRecipe extends SingleItemRecipe {
     }
 
     public ItemStack getResult() {
-        ItemStackTemplate template = this.result();
-        // 蒸笼产物沿用配方 Codec 读取的数量。
-        return new ItemStack(template.item(), template.count(), template.components());
+        return createResult(this.result());
+    }
+
+    public ItemStackTemplate resultTemplate() {
+        return this.result();
     }
 
     @Override
     public ItemStack assemble(SingleRecipeInput input) {
-        return this.getResult();
+        return createResult(super.result());
+    }
+
+    private static ItemStack createResult(ItemStackTemplate template) {
+        // 蒸笼产物沿用配方 Codec 读取的数量。
+        return new ItemStack(template.item(), template.count(), template.components());
     }
 
     public int getCookTick() {

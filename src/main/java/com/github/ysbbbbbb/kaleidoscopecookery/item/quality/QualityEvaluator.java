@@ -19,25 +19,18 @@ public class QualityEvaluator {
 
     public static Quality evaluate(List<ItemStack> inputs, List<Ingredient> ingredients,
                                    Identifier recipeId, long worldSeed) {
-        // 先剔除空占位符
-        List<Ingredient> nonEmpty = Lists.newArrayList();
-        ingredients.forEach(ingredient -> {
-            if (!ingredient.isEmpty()) {
-                nonEmpty.add(ingredient);
-            }
-        });
-
+        // 空槽只在匹配时补齐，原料没有展示候选也仍参与品质计算。
         // 任意为空则直接返回 POOR 品质，避免除零和无意义的评估
-        if (inputs.isEmpty() || nonEmpty.isEmpty()) {
+        if (inputs.isEmpty() || ingredients.isEmpty()) {
             return Quality.POOR;
         }
 
         // 如果种类数量为 1，那么仅依据投料数量进行判断
-        if (nonEmpty.size() == 1) {
+        if (ingredients.size() == 1) {
             return oneInputQuality(inputs, recipeId, worldSeed);
         }
 
-        var recipeVector = randomVector(nonEmpty, recipeId, worldSeed);
+        var recipeVector = randomVector(ingredients, recipeId, worldSeed);
         return evalQuality(inputs, recipeVector);
     }
 

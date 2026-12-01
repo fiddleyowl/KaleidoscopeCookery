@@ -82,8 +82,10 @@ public class ModRecipes {
 
     @SubscribeEvent
     public static void onDatapackSync(OnDatapackSyncEvent event) {
+        // 配方查看器需要同步茶壶、竹筛和合成栏里的盖饭配方。
         event.sendRecipes(POT_RECIPE, FLEX_POT_RECIPE, STOCKPOT_RECIPE, FLEX_STOCKPOT_RECIPE,
-                CHOPPING_BOARD_RECIPE, MILLSTONE_RECIPE, STEAMER_RECIPE, RecipeType.CAMPFIRE_COOKING);
+                CHOPPING_BOARD_RECIPE, MILLSTONE_RECIPE, STEAMER_RECIPE, TEAPOT_RECIPE, BAMBOO_TRAY_RECIPE,
+                RecipeType.CAMPFIRE_COOKING, RecipeType.CRAFTING);
     }
 
     // 客户端查询使用服务器同步的配方，供交互判定和显示使用。

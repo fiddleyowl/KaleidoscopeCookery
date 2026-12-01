@@ -1,6 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery;
 
-import com.github.ysbbbbbb.kaleidoscopecookery.compat.everycomp.EveryCompatCompat;
+/* import com.github.ysbbbbbb.kaleidoscopecookery.compat.everycomp.EveryCompatCompat; */
 import com.github.ysbbbbbb.kaleidoscopecookery.config.ClientConfig;
 import com.github.ysbbbbbb.kaleidoscopecookery.config.GeneralConfig;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.*;
@@ -11,7 +11,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.network.NetworkHandler;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
+/* import net.neoforged.fml.ModList; */
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import org.slf4j.Logger;
@@ -46,9 +46,12 @@ public class KaleidoscopeCookery {
         ModDataComponents.DATA_COMPONENT_TYPES.register(modEventBus);
         ModAttachmentType.ATTACHMENT_TYPES.register(modEventBus);
 
+        // Every Compat 由 @ECPlugin 注册。
+        /*
         if (ModList.get().isLoaded("everycomp")) {
             EveryCompatCompat.init();
         }
+        */
 
         // 启用牛奶汤底
         NeoForgeMod.enableMilkFluid();

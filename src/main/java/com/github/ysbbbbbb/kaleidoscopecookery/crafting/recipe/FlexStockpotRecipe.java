@@ -7,6 +7,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -20,9 +21,15 @@ import java.util.Set;
 import static com.github.ysbbbbbb.kaleidoscopecookery.crafting.serializer.StockpotRecipeSerializer.DEFAULT_SOUP_BASE;
 
 public record FlexStockpotRecipe(NonNullList<Ingredient> ingredients,
-                                 Identifier soupBase, ItemStack result, int time,
+                                 Identifier soupBase, Optional<ItemStackTemplate> resultTemplate, int time,
                                  Optional<Ingredient> carrier, StockpotVisuals visuals,
                                  boolean fillEmptySlots) implements BaseRecipe<StockpotInput> {
+    public FlexStockpotRecipe(NonNullList<Ingredient> ingredients,
+                              Identifier soupBase, ItemStack result, int time,
+                              Optional<Ingredient> carrier, StockpotVisuals visuals, boolean fillEmptySlots) {
+        this(ingredients, soupBase, toTemplate(result), time, carrier, visuals, fillEmptySlots);
+    }
+
     public FlexStockpotRecipe(NonNullList<Ingredient> ingredients,
                               Identifier soupBase, ItemStack result,
                               int time, Optional<Ingredient> carrier, StockpotVisuals visuals) {
@@ -33,8 +40,14 @@ public record FlexStockpotRecipe(NonNullList<Ingredient> ingredients,
                               Identifier soupBase, ItemStack result,
                               int time, Optional<Ingredient> carrier, StockpotVisuals visuals
     ) {
+        this(ingredients, soupBase, toTemplate(result), time, carrier, visuals);
+    }
+
+    public FlexStockpotRecipe(List<Ingredient> ingredients,
+                              Identifier soupBase, Optional<ItemStackTemplate> resultTemplate, int time,
+                              Optional<Ingredient> carrier, StockpotVisuals visuals) {
         this(NonNullList.copyOf(ingredients.subList(0, Math.min(ingredients.size(), RECIPES_SIZE))),
-                soupBase, result, time, carrier, visuals, true);
+                soupBase, resultTemplate, time, carrier, visuals, true);
     }
 
     public FlexStockpotRecipe(NonNullList<Ingredient> ingredients,
@@ -84,6 +97,22 @@ public record FlexStockpotRecipe(NonNullList<Ingredient> ingredients,
             }
         }
         return RecipeMatcher.findMatches(merged, BaseRecipe.fillInputs(ingredients, fillEmptySlots)) != null;
+    }
+
+    @Override
+    public ItemStack result() {
+        if (resultTemplate.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStackTemplate template = resultTemplate.get();
+        return new ItemStack(template.item(), template.count(), template.components());
+    }
+
+    private static Optional<ItemStackTemplate> toTemplate(ItemStack result) {
+        if (result.isEmpty()) {
+            return Optional.empty();
+        }
+        return Optional.of(ItemStackTemplate.fromNonEmptyStack(result));
     }
 
     public NonNullList<Ingredient> getIngredients() {

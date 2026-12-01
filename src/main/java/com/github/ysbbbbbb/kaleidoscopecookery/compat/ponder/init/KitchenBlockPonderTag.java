@@ -12,7 +12,8 @@ public class KitchenBlockPonderTag {
 
     public static void register(PonderTagRegistrationHelper<Identifier> helper) {
         helper.registerTag(KITCHEN_BLOCKS).addToIndex()
-                .item(ModItems.KITCHEN_SHOVEL.get(), true, false)
+                // Ponder 注册标签时物品默认组件还没绑定，直接使用锅铲图标。
+                .icon("kitchen_shovel")
                 .title("")
                 .description("")
                 .register();

@@ -65,7 +65,7 @@ public class FlexStockpotRecipeCategory implements IRecipeCategory<RecipeHolder<
             return List.of();
         }
         List<RecipeHolder<FlexStockpotRecipe>> stockpotRecipes = Lists.newArrayList();
-        stockpotRecipes.addAll(level.getRecipeManager().getAllRecipesFor(ModRecipes.FLEX_STOCKPOT_RECIPE));
+        stockpotRecipes.addAll(ModRecipes.getRecipeMap(level).byType(ModRecipes.FLEX_STOCKPOT_RECIPE));
         return stockpotRecipes;
     }
 
@@ -117,7 +117,7 @@ public class FlexStockpotRecipeCategory implements IRecipeCategory<RecipeHolder<
         ItemStack displayStack = soupBase.getDisplayStack();
         if (!displayStack.isEmpty()) {
             builder.addSlot(RecipeIngredientRole.INPUT, 72, 61)
-                    .addIngredients(Ingredient.of(displayStack));
+                    .add(displayStack);
         }
         Optional<Ingredient> recipeCarrier = recipe.carrier();
         if (recipeCarrier.isPresent()) {

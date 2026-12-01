@@ -48,7 +48,7 @@ public class BambooTrayRecipeCategory implements IRecipeCategory<RecipeHolder<Ba
         if (level == null) {
             return List.of();
         }
-        return level.getRecipeManager().getAllRecipesFor(ModRecipes.BAMBOO_TRAY_RECIPE);
+        return List.copyOf(ModRecipes.getRecipeMap(level).byType(ModRecipes.BAMBOO_TRAY_RECIPE));
     }
 
     @Override

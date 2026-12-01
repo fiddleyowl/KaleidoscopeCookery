@@ -18,12 +18,14 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.BlockItem;
 
 public class KaleidoscopeCookeryModule extends EveryCompatModule {
+    public static final String SHORT_ID = "kalc";
+
     SimpleEntrySet<WoodType, CookStoolBlock> cookStools;
     SimpleEntrySet<WoodType, ChairBlock> chairs;
     SimpleEntrySet<WoodType, TableBlock> tables;
 
     public KaleidoscopeCookeryModule() {
-        super(KaleidoscopeCookery.MOD_ID, "kalc", KaleidoscopeCookery.MOD_ID);
+        super(KaleidoscopeCookery.MOD_ID, SHORT_ID, KaleidoscopeCookery.MOD_ID);
 
         cookStools = SimpleEntrySet.builder(WoodType.class, "", "cook_stool",
                         () -> (CookStoolBlock) ModBlocks.COOK_STOOL_OAK.get(), () -> VanillaWoodTypes.OAK,

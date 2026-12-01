@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.crafting;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.RiceBowlRecipe;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.ModRecipes;
 import com.google.common.collect.Lists;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -28,8 +29,7 @@ public class RiceBowlRecipeMaker {
             return List.of();
         }
 
-        level.getRecipeManager()
-                .byType(RecipeType.CRAFTING)
+        ModRecipes.getRecipeMap(level).byType(RecipeType.CRAFTING)
                 .forEach(holder ->
                         addRiceBowlRecipe(recipes, holder, level.registryAccess())
                 );

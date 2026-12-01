@@ -10,6 +10,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.Optional;
@@ -22,7 +23,8 @@ public class FlexStockpotRecipeSerializer {
     public static final MapCodec<FlexStockpotRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(FlexStockpotRecipe::getIngredients),
             Identifier.CODEC.optionalFieldOf("soup_base", DEFAULT_SOUP_BASE).forGetter(FlexStockpotRecipe::soupBase),
-            ItemStack.CODEC.fieldOf("result").forGetter(FlexStockpotRecipe::result),
+            ItemStackTemplate.CODEC.xmap(Optional::of, Optional::orElseThrow)
+                    .fieldOf("result").forGetter(FlexStockpotRecipe::resultTemplate),
             Codec.INT.optionalFieldOf("time", DEFAULT_TIME).forGetter(FlexStockpotRecipe::time),
             CARRIER_CODEC.optionalFieldOf("carrier", Optional.of(DEFAULT_CARRIER)).forGetter(FlexStockpotRecipe::carrier),
             StockpotVisuals.CODEC.forGetter(FlexStockpotRecipe::visuals)

@@ -32,6 +32,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -374,10 +375,13 @@ public class RecipeItem extends BlockItem {
     private record RecipeResult(ItemStack output, boolean flexRecipe) {
     }
 
-    public record RecipeRecord(List<ItemStack> input, ItemStack output, Identifier type, boolean flexRecipe) {
+    // 村民交易在物品默认组件初始化之前加载，菜谱中的物品要等到使用时才创建。
+    public record RecipeRecord(List<Optional<ItemStackTemplate>> inputTemplates, ItemStackTemplate outputTemplate,
+                               Identifier type, boolean flexRecipe) {
         public static final Codec<RecipeRecord> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                ItemStack.OPTIONAL_CODEC.listOf().fieldOf("input").forGetter(RecipeRecord::input),
-                ItemStack.CODEC.fieldOf("output").forGetter(RecipeRecord::output),
+                ExtraCodecs.optionalEmptyMap(ItemStackTemplate.CODEC).listOf()
+                        .fieldOf("input").forGetter(RecipeRecord::inputTemplates),
+                ItemStackTemplate.CODEC.fieldOf("output").forGetter(RecipeRecord::outputTemplate),
                 Identifier.CODEC.fieldOf("type").forGetter(RecipeRecord::type),
                 Codec.BOOL.fieldOf("flex_recipe").forGetter(RecipeRecord::flexRecipe)
         ).apply(instance, RecipeRecord::new));
@@ -398,8 +402,9 @@ public class RecipeItem extends BlockItem {
 
             @Override
             public void encode(RegistryFriendlyByteBuf buffer, RecipeRecord value) {
-                buffer.writeVarInt(value.input().size());
-                for (ItemStack s : value.input()) {
+                List<ItemStack> inputs = value.input();
+                buffer.writeVarInt(inputs.size());
+                for (ItemStack s : inputs) {
                     ItemStack.OPTIONAL_STREAM_CODEC.encode(buffer, s);
                 }
                 ItemStack.STREAM_CODEC.encode(buffer, value.output());
@@ -407,6 +412,44 @@ public class RecipeItem extends BlockItem {
                 buffer.writeBoolean(value.flexRecipe());
             }
         };
+
+        public RecipeRecord(List<ItemStack> input, ItemStack output, Identifier type, boolean flexRecipe) {
+            this(input.stream().map(RecipeRecord::toTemplate).toList(),
+                    ItemStackTemplate.fromNonEmptyStack(output), type, flexRecipe);
+        }
+
+        private static Optional<ItemStackTemplate> toTemplate(ItemStack stack) {
+            if (stack.isEmpty()) {
+                return Optional.empty();
+            }
+            return Optional.of(ItemStackTemplate.fromNonEmptyStack(stack));
+        }
+
+        public List<ItemStack> input() {
+            return inputTemplates.stream()
+                    .map(template -> template.map(RecipeRecord::createStack).orElse(ItemStack.EMPTY))
+                    .toList();
+        }
+
+        public ItemStack output() {
+            return createStack(outputTemplate);
+        }
+
+        // 独立记录的菜谱即使内容相同，也不能合并为一叠。
+        @Override
+        public boolean equals(Object object) {
+            return this == object;
+        }
+
+        @Override
+        public int hashCode() {
+            return System.identityHashCode(this);
+        }
+
+        private static ItemStack createStack(ItemStackTemplate template) {
+            return new ItemStack(template.item(), template.count(), template.components());
+        }
+
         public static RecipeRecord pot(ItemLike output, ItemLike... input) {
             List<ItemStack> inputList = Arrays.stream(input).map(ItemStack::new).toList();
             return new RecipeRecord(inputList, new ItemStack(output), POT, false);

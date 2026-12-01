@@ -8,6 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
@@ -18,9 +19,13 @@ import java.util.List;
 public class RiceBowlRecipe extends CustomRecipe {
     private final CraftingBookCategory category;
     private final Ingredient ingredient;
-    private final ItemStack result;
+    private final ItemStackTemplate result;
 
     public RiceBowlRecipe(CraftingBookCategory category, Ingredient ingredient, ItemStack result) {
+        this(category, ingredient, ItemStackTemplate.fromNonEmptyStack(result));
+    }
+
+    public RiceBowlRecipe(CraftingBookCategory category, Ingredient ingredient, ItemStackTemplate result) {
         this.category = category;
         this.ingredient = ingredient;
         this.result = result;
@@ -41,7 +46,7 @@ public class RiceBowlRecipe extends CustomRecipe {
 
     @Override
     public ItemStack assemble(CraftingInput container) {
-        ItemStack assembled = result.copy();
+        ItemStack assembled = createResult();
         copyBestQuality(container, assembled);
         return assembled;
     }
@@ -61,6 +66,14 @@ public class RiceBowlRecipe extends CustomRecipe {
     }
 
     public ItemStack getResult() {
+        return createResult();
+    }
+
+    private ItemStack createResult() {
+        return new ItemStack(result.item(), result.count(), result.components());
+    }
+
+    public ItemStackTemplate resultTemplate() {
         return result;
     }
 

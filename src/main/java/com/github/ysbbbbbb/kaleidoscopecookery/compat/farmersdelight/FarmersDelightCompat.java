@@ -1,3 +1,4 @@
+/*
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.farmersdelight;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.StockpotRecipe;
@@ -26,3 +27,4 @@ public class FarmersDelightCompat {
         }
     }
 }
+*/

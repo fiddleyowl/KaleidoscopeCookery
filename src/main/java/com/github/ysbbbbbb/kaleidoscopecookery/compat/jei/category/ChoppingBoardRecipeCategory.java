@@ -49,7 +49,7 @@ public class ChoppingBoardRecipeCategory implements IRecipeCategory<RecipeHolder
             return List.of();
         }
         List<RecipeHolder<ChoppingBoardRecipe>> choppingBoardRecipes = Lists.newArrayList();
-        choppingBoardRecipes.addAll(level.getRecipeManager().getAllRecipesFor(ModRecipes.CHOPPING_BOARD_RECIPE));
+        choppingBoardRecipes.addAll(ModRecipes.getRecipeMap(level).byType(ModRecipes.CHOPPING_BOARD_RECIPE));
         return choppingBoardRecipes;
     }
 

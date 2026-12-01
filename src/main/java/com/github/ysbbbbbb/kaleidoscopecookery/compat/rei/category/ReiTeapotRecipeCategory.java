@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.rei.category;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ClientSetupEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.compat.rei.ReiUtil;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.TeapotRecipe;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
@@ -14,6 +15,7 @@ import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
+import me.shedaniel.rei.api.common.display.DisplaySerializer;
 import me.shedaniel.rei.api.common.display.basic.BasicDisplay;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryStacks;
@@ -25,10 +27,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -104,17 +107,19 @@ public class ReiTeapotRecipeCategory implements DisplayCategory<ReiTeapotRecipeC
     }
 
     public static void registerDisplays(DisplayRegistry registry) {
-        registry.getRecipeManager().getAllRecipesFor(ModRecipes.TEAPOT_RECIPE)
+        ClientSetupEvent.getRecipeMap().byType(ModRecipes.TEAPOT_RECIPE)
                 .forEach(r -> {
                     Fluid fluid = BuiltInRegistries.FLUID.getValue(r.value().teaFluid());
                     Item bucket = fluid.getBucket();
                     List<EntryIngredient> fluidInput = ReiUtil.ofItems(bucket);
-                    List<EntryIngredient> inputs = List.of(EntryIngredient.of(Arrays.stream(r.value().ingredient().getItems())
-                            .map(stack -> EntryStacks.of(stack.copyWithCount(r.value().ingredientCount())))
-                            .toList()));
+                    EntryIngredient ingredient = ReiUtil.ofIngredient(r.value().ingredient()).map(entry -> {
+                        ItemStack stack = entry.castValue();
+                        return EntryStacks.of(stack.copyWithCount(r.value().ingredientCount()));
+                    });
+                    List<EntryIngredient> inputs = List.of(ingredient);
                     List<EntryIngredient> output = ReiUtil.ofItemStacks(r.value().result().copyWithCount(TeapotRecipe.OUTPUT_COUNT));
 
-                    registry.add(new TeapotRecipeDisplay(r.id(), fluidInput, inputs, output, r.value().time()));
+                    registry.add(new TeapotRecipeDisplay(r.id().identifier(), fluidInput, inputs, output, r.value().time()));
                 });
     }
 
@@ -126,6 +131,11 @@ public class ReiTeapotRecipeCategory implements DisplayCategory<ReiTeapotRecipeC
                                    List<EntryIngredient> outputs, int brewTime) {
             super(List.of(fluidInput.getFirst(), ingredientInput.getFirst()), outputs, Optional.of(location));
             this.brewTime = brewTime;
+        }
+
+        @Override
+        public @Nullable DisplaySerializer<TeapotRecipeDisplay> getSerializer() {
+            return null;
         }
 
         @Override

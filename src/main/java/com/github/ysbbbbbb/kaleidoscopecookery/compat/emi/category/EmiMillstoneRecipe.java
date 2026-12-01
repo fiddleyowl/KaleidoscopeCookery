@@ -1,3 +1,4 @@
+/*
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.emi.category;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
@@ -97,3 +98,4 @@ public class EmiMillstoneRecipe extends BasicEmiRecipe {
         }
     }
 }
+*/

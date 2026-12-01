@@ -11,23 +11,28 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.Items;
 
-public record RandomOutput(ItemStack stack, float chance) {
+import java.util.Optional;
+
+// 读取配方时物品的默认组件尚未绑定，产物使用模板保存。
+public record RandomOutput(Optional<ItemStackTemplate> resultTemplate, float chance) {
     public static final RandomOutput EMPTY = new RandomOutput(ItemStack.EMPTY, 1.0F);
 
     public static final Codec<RandomOutput> CODEC = Codec.lazyInitialized(
             () -> RecordCodecBuilder.create(instance -> instance.group(
                     Item.CODEC
                             .fieldOf("id")
-                            .forGetter(r -> r.stack.typeHolder()),
+                            .forGetter(r -> r.resultTemplate.orElseThrow().item()),
 
                     ExtraCodecs.intRange(1, 99)
                             .optionalFieldOf("count", 1)
-                            .forGetter(r -> r.stack.getCount()),
+                            .forGetter(r -> r.resultTemplate.orElseThrow().count()),
 
                     DataComponentPatch.CODEC
                             .optionalFieldOf("components", DataComponentPatch.EMPTY)
-                            .forGetter(r -> r.stack.getComponentsPatch()),
+                            .forGetter(r -> r.resultTemplate.orElseThrow().components()),
 
                     Codec.FLOAT
                             .optionalFieldOf("chance", 1.0F)
@@ -41,11 +46,30 @@ public record RandomOutput(ItemStack stack, float chance) {
             RandomOutput::new
     );
 
+    public RandomOutput(ItemStack stack, float chance) {
+        this(stack.isEmpty() ? Optional.empty() : Optional.of(ItemStackTemplate.fromNonEmptyStack(stack)), chance);
+    }
+
     public RandomOutput(Holder<Item> tag, int count, DataComponentPatch components, float chance) {
-        this(new ItemStack(tag, count, components), Mth.clamp(chance, 0.0F, 1.0F));
+        this(toTemplate(tag, count, components), Mth.clamp(chance, 0.0F, 1.0F));
+    }
+
+    private static Optional<ItemStackTemplate> toTemplate(Holder<Item> item, int count, DataComponentPatch components) {
+        if (count <= 0 || item.value() == Items.AIR) {
+            return Optional.empty();
+        }
+        return Optional.of(new ItemStackTemplate(item, count, components));
+    }
+
+    public ItemStack stack() {
+        if (this.resultTemplate.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStackTemplate template = this.resultTemplate.get();
+        return new ItemStack(template.item(), template.count(), template.components());
     }
 
     public boolean isEmpty() {
-        return stack.isEmpty();
+        return this.resultTemplate.isEmpty();
     }
 }

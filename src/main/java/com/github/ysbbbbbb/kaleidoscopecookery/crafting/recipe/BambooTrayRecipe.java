@@ -26,7 +26,11 @@ public class BambooTrayRecipe extends SingleItemRecipe {
     private final int duration;
 
     public BambooTrayRecipe(Ingredient ingredient, ItemStack result, Subtype subtype, int duration) {
-        super(new Recipe.CommonInfo(true), ingredient, ItemStackTemplate.fromNonEmptyStack(result));
+        this(ingredient, ItemStackTemplate.fromNonEmptyStack(result), subtype, duration);
+    }
+
+    public BambooTrayRecipe(Ingredient ingredient, ItemStackTemplate result, Subtype subtype, int duration) {
+        super(new Recipe.CommonInfo(true), ingredient, result);
         this.subtype = subtype;
         this.duration = Math.max(duration, 1);
     }
@@ -60,15 +64,22 @@ public class BambooTrayRecipe extends SingleItemRecipe {
         return this.input();
     }
 
+    public ItemStackTemplate getResultTemplate() {
+        return this.result();
+    }
+
     public ItemStack getResult() {
-        ItemStackTemplate template = this.result();
-        // 竹筛在计算实际产量后才限制堆叠数量。
-        return new ItemStack(template.item(), template.count(), template.components());
+        return createResult(this.result());
     }
 
     @Override
     public ItemStack assemble(SingleRecipeInput input) {
-        return this.getResult();
+        return createResult(super.result());
+    }
+
+    private static ItemStack createResult(ItemStackTemplate template) {
+        // 竹筛在计算实际产量后才限制堆叠数量。
+        return new ItemStack(template.item(), template.count(), template.components());
     }
 
     public Subtype getSubtype() {

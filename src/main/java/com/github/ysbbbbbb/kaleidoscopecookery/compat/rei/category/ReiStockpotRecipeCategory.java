@@ -1,8 +1,9 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.rei.category;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ClientSetupEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.api.recipe.soupbase.ISoupBase;
-// import com.github.ysbbbbbb.kaleidoscopecookery.compat.farmersdelight.FarmersDelightCompat;
+/* import com.github.ysbbbbbb.kaleidoscopecookery.compat.farmersdelight.FarmersDelightCompat; */
 import com.github.ysbbbbbb.kaleidoscopecookery.compat.rei.ReiUtil;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.StockpotRecipe;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.soupbase.SoupBaseManager;
@@ -17,6 +18,7 @@ import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
+import me.shedaniel.rei.api.common.display.DisplaySerializer;
 import me.shedaniel.rei.api.common.display.basic.BasicDisplay;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryStacks;
@@ -30,6 +32,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -126,8 +129,8 @@ public class ReiStockpotRecipeCategory implements DisplayCategory<ReiStockpotRec
     }
 
     public static void registerDisplays(DisplayRegistry registry) {
-        List<RecipeHolder<StockpotRecipe>> list = new ArrayList<>(registry.getRecipeManager().getAllRecipesFor(ModRecipes.STOCKPOT_RECIPE));
-        // FarmersDelightCompat.getTransformRecipeForJei(Minecraft.getInstance().level, list);
+        List<RecipeHolder<StockpotRecipe>> list = new ArrayList<>(ClientSetupEvent.getRecipeMap().byType(ModRecipes.STOCKPOT_RECIPE));
+        /* FarmersDelightCompat.getTransformRecipeForJei(Minecraft.getInstance().level, list); */
 
         list.forEach(r -> {
             List<EntryIngredient> inputs = ReiUtil.ofIngredients(r.value().getIngredients());
@@ -147,7 +150,7 @@ public class ReiStockpotRecipeCategory implements DisplayCategory<ReiStockpotRec
             }
             EntryIngredient soupBaseEntry = ReiUtil.ofItemStack(soupBase.getDisplayStack());
 
-            registry.add(new StockpotRecipeDisplay(r.id(), inputs, output, carrier, soupBaseEntry));
+            registry.add(new StockpotRecipeDisplay(r.id().identifier(), inputs, output, carrier, soupBaseEntry));
         });
     }
 
@@ -159,6 +162,11 @@ public class ReiStockpotRecipeCategory implements DisplayCategory<ReiStockpotRec
             super(inputs, outputs, Optional.of(location));
             this.carrier = carrier;
             this.soupBase = soupBase;
+        }
+
+        @Override
+        public @Nullable DisplaySerializer<StockpotRecipeDisplay> getSerializer() {
+            return null;
         }
 
         @Override

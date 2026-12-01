@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.rei;
 
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
+import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -11,7 +12,7 @@ import java.util.List;
 
 public class ReiUtil {
     public static EntryIngredient ofIngredient(Ingredient ingredient) {
-        return EntryIngredient.of(Arrays.stream(ingredient.getItems()).map(EntryStacks::of).toList());
+        return EntryIngredients.ofSlotDisplay(ingredient.display());
     }
 
     public static EntryIngredient ofItem(Item item) {

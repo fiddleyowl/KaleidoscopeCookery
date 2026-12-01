@@ -1,9 +1,14 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.everycomp;
 
-import net.mehvahdjukaar.every_compat.api.EveryCompatAPI;
+import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import net.mehvahdjukaar.every_compat.api.ECPlugin;
+import net.mehvahdjukaar.every_compat.api.EveryCompatPlugin;
+import net.mehvahdjukaar.every_compat.api.PluginEvent;
 
-public class EveryCompatCompat {
-    public static void init() {
-        EveryCompatAPI.registerModule(new KaleidoscopeCookeryModule());
+@ECPlugin
+public class EveryCompatCompat implements EveryCompatPlugin {
+    @Override
+    public void register(PluginEvent event) {
+        event.addModule(KaleidoscopeCookery.MOD_ID, () -> KaleidoscopeCookeryModule.class);
     }
 }

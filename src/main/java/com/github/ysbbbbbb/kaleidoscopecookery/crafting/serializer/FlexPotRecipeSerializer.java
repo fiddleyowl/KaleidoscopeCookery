@@ -8,6 +8,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.Optional;
@@ -21,7 +22,8 @@ public class FlexPotRecipeSerializer {
                     Codec.INT.optionalFieldOf("stir_fry_count", 3).forGetter(FlexPotRecipe::stirFryCount),
                     CARRIER_CODEC.optionalFieldOf("carrier", Optional.empty()).forGetter(FlexPotRecipe::carrier),
                     Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(FlexPotRecipe::getIngredients),
-                    ItemStack.CODEC.fieldOf("result").forGetter(FlexPotRecipe::result)
+                    ItemStackTemplate.CODEC.xmap(Optional::of, Optional::orElseThrow)
+                            .fieldOf("result").forGetter(FlexPotRecipe::resultTemplate)
             ).apply(instance, FlexPotRecipe::new)
     );
 

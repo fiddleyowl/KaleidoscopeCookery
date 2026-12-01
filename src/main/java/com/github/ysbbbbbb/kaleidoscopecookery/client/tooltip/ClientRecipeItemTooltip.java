@@ -43,7 +43,7 @@ public class ClientRecipeItemTooltip implements ClientTooltipComponent {
 
     @Override
     public int getWidth(Font font) {
-        int ingredientsSize = recipeRecord.input().size() * 12 + font.width(ingredientsText) + 2;
+        int ingredientsSize = recipeRecord.inputTemplates().size() * 12 + font.width(ingredientsText) + 2;
         int outputSize = font.width(outputText) + 20;
         return Math.max(font.width(recipeTypeText), Math.max(ingredientsSize, outputSize));
     }

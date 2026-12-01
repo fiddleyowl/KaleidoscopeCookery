@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.rei.category;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ClientSetupEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.compat.rei.ReiUtil;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.BambooTrayRecipe;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
@@ -14,6 +15,7 @@ import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
+import me.shedaniel.rei.api.common.display.DisplaySerializer;
 import me.shedaniel.rei.api.common.display.basic.BasicDisplay;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryStacks;
@@ -23,6 +25,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -97,11 +100,11 @@ public class ReiBambooTrayRecipeCategory implements DisplayCategory<ReiBambooTra
     }
 
     public static void registerDisplays(DisplayRegistry registry) {
-        registry.getRecipeManager().getAllRecipesFor(ModRecipes.BAMBOO_TRAY_RECIPE).forEach(recipeHolder -> {
+        ClientSetupEvent.getRecipeMap().byType(ModRecipes.BAMBOO_TRAY_RECIPE).forEach(recipeHolder -> {
             BambooTrayRecipe recipe = recipeHolder.value();
             List<EntryIngredient> inputs = ReiUtil.ofIngredients(recipe.getIngredient());
             List<EntryIngredient> outputs = ReiUtil.ofItemStacks(recipe.getResult());
-            registry.add(new BambooTrayRecipeDisplay(recipeHolder.id(), inputs, outputs,
+            registry.add(new BambooTrayRecipeDisplay(recipeHolder.id().identifier(), inputs, outputs,
                     recipe.getSubtype(), recipe.getDuration()));
         });
     }
@@ -115,6 +118,11 @@ public class ReiBambooTrayRecipeCategory implements DisplayCategory<ReiBambooTra
             super(inputs, outputs, Optional.of(location));
             this.subtype = subtype;
             this.duration = duration;
+        }
+
+        @Override
+        public @Nullable DisplaySerializer<BambooTrayRecipeDisplay> getSerializer() {
+            return null;
         }
 
         @Override

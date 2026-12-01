@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.rei.category;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ClientSetupEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.api.recipe.soupbase.ISoupBase;
 import com.github.ysbbbbbb.kaleidoscopecookery.compat.rei.ReiUtil;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.FlexStockpotRecipe;
@@ -16,6 +17,7 @@ import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
+import me.shedaniel.rei.api.common.display.DisplaySerializer;
 import me.shedaniel.rei.api.common.display.basic.BasicDisplay;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryStacks;
@@ -29,6 +31,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -130,7 +133,7 @@ public class ReiFlexStockpotRecipeCategory implements DisplayCategory<ReiFlexSto
     }
 
     public static void registerDisplays(DisplayRegistry registry) {
-        registry.getRecipeManager().getAllRecipesFor(ModRecipes.FLEX_STOCKPOT_RECIPE)
+        ClientSetupEvent.getRecipeMap().byType(ModRecipes.FLEX_STOCKPOT_RECIPE)
                 .forEach(holder -> {
                     FlexStockpotRecipe r = holder.value();
 
@@ -152,7 +155,7 @@ public class ReiFlexStockpotRecipeCategory implements DisplayCategory<ReiFlexSto
                     ItemStack displayStack = soupBase.getDisplayStack();
                     EntryIngredient soupBaseEntry = displayStack.isEmpty() ? EntryIngredient.empty() : ReiUtil.ofItemStack(displayStack);
 
-                    registry.add(new FlexStockpotRecipeDisplay(holder.id(), inputs, output, carrier, soupBaseEntry));
+                    registry.add(new FlexStockpotRecipeDisplay(holder.id().identifier(), inputs, output, carrier, soupBaseEntry));
                 });
     }
 
@@ -164,6 +167,11 @@ public class ReiFlexStockpotRecipeCategory implements DisplayCategory<ReiFlexSto
             super(inputs, outputs, Optional.of(location));
             this.carrier = carrier;
             this.soupBase = soupBase;
+        }
+
+        @Override
+        public @Nullable DisplaySerializer<FlexStockpotRecipeDisplay> getSerializer() {
+            return null;
         }
 
         @Override
