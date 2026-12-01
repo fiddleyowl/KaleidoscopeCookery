@@ -3,8 +3,6 @@ package com.github.ysbbbbbb.kaleidoscopecookery.client.particle;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.util.RandomSource;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import org.joml.Vector3fc;
 
 public class StockpotParticle extends SingleQuadParticle {
@@ -36,7 +34,6 @@ public class StockpotParticle extends SingleQuadParticle {
         this.setSpriteFromAge(this.spriteSet);
     }
 
-    @OnlyIn(Dist.CLIENT)
     public record Provider(SpriteSet spriteSet) implements ParticleProvider<StockpotParticleOptions> {
         @Override
         public Particle createParticle(StockpotParticleOptions options, ClientLevel level,

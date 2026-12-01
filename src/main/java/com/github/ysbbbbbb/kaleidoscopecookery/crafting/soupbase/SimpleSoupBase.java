@@ -7,8 +7,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import org.apache.commons.lang3.function.TriFunction;
 
 import java.util.function.Predicate;
@@ -82,7 +80,6 @@ public class SimpleSoupBase implements ISoupBase {
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
     public ISoupBaseRender getRender() {
         return new SimpleSoupBaseRender(soupBaseTexture);
     }

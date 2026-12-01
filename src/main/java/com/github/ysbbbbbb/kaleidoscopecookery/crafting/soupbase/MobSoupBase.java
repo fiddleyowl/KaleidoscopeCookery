@@ -6,8 +6,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.MobBucketItem;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public class MobSoupBase extends FluidSoupBase {
     private final EntityType<?> type;
@@ -26,7 +24,6 @@ public class MobSoupBase extends FluidSoupBase {
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
     public ISoupBaseRender getRender() {
         return new MobSoupBaseRender(this.fluid, this.type);
     }

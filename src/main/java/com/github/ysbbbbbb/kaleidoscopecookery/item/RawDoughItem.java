@@ -21,8 +21,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import org.jspecify.annotations.Nullable;
 import java.util.function.Consumer;
@@ -35,7 +33,6 @@ public class RawDoughItem extends Item {
         super(properties);
     }
 
-    @OnlyIn(Dist.CLIENT)
     public static float getTexture(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed) {
         if (entity == null) {
             return 0;

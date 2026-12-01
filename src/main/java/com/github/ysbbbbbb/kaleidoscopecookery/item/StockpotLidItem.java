@@ -16,8 +16,6 @@ import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import org.jspecify.annotations.Nullable;
 import java.util.List;
@@ -46,7 +44,6 @@ public class StockpotLidItem extends ShieldItem {
                 .component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK));
     }
 
-    @OnlyIn(Dist.CLIENT)
     public static float getTexture(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed) {
         if (entity != null && entity.isUsingItem() && entity.getUseItem() == stack) {
             return USING;

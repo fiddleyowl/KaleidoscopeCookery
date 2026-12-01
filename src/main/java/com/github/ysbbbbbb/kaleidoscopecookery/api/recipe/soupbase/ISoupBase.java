@@ -5,8 +5,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public interface ISoupBase {
     /**
@@ -69,6 +67,5 @@ public interface ISoupBase {
      *
      * @return 返回渲染器实例，用于渲染汤底
      */
-    @OnlyIn(Dist.CLIENT)
     ISoupBaseRender getRender();
 }

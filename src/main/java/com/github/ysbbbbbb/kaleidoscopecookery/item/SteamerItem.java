@@ -26,8 +26,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.TagValueInput;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 import org.jspecify.annotations.Nullable;
@@ -43,7 +41,6 @@ public class SteamerItem extends BlockItem {
         super(ModBlocks.STEAMER.get(), properties.overrideDescription(ModBlocks.STEAMER.get().getDescriptionId()));
     }
 
-    @OnlyIn(Dist.CLIENT)
     public static float getTexture(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed) {
         if (stack.has(DataComponents.BLOCK_ENTITY_DATA)) {
             return HAS;
@@ -70,7 +67,6 @@ public class SteamerItem extends BlockItem {
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
     public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
         var data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
         ClientLevel level = Minecraft.getInstance().level;

@@ -18,12 +18,9 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.resources.Identifier;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import org.jspecify.annotations.Nullable;
 import org.joml.Matrix4f;
 
-@OnlyIn(Dist.CLIENT)
 public interface ISoupBaseRender {
     RenderType SOUP_SURFACE = RenderType.create("kaleidoscope_cookery:soup_surface",
             RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT_CULL)

@@ -14,8 +14,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.SoundActions;
 
 public class FluidSoupBase implements ISoupBase {
@@ -94,7 +92,6 @@ public class FluidSoupBase implements ISoupBase {
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
     public ISoupBaseRender getRender() {
         return new FluidSoupBaseRender(this.fluid);
     }
