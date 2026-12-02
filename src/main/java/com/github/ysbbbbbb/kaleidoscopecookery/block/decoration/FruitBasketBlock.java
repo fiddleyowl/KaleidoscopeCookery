@@ -60,7 +60,8 @@ public class FruitBasketBlock extends HorizontalDirectionalBlock implements Enti
         super(properties
                 .mapColor(MapColor.WOOD)
                 .instrument(NoteBlockInstrument.BASS)
-                .sound(SoundType.BAMBOO));
+                .sound(SoundType.BAMBOO)
+                .pushReaction(PushReaction.DESTROY));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.SOUTH)
                 .setValue(WATERLOGGED, false));
@@ -87,13 +88,11 @@ public class FruitBasketBlock extends HorizontalDirectionalBlock implements Enti
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasket) {
-            if (player.isSecondaryUseActive()) {
-                fruitBasket.takeOut(player);
-                return InteractionResult.SUCCESS;
-            }
             ItemStack mainHandItem = player.getMainHandItem();
-            if (!mainHandItem.isEmpty() && !mainHandItem.is(ModItems.TRANSMUTATION_LUNCH_BAG.get())) {
-                fruitBasket.putOn(mainHandItem);
+            if (mainHandItem.isEmpty()) {
+                return fruitBasket.takeOut(player) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+            }
+            if (fruitBasket.putOn(mainHandItem)) {
                 return InteractionResult.SUCCESS;
             }
         }
