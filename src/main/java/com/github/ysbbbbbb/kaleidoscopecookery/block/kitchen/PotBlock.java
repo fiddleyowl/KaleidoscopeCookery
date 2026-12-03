@@ -21,6 +21,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -53,6 +54,7 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
     public static final BooleanProperty HAS_OIL = BooleanProperty.create("has_oil");
     public static final BooleanProperty SHOW_OIL = BooleanProperty.create("show_oil");
     public static final BooleanProperty HAS_BASE = BooleanProperty.create("has_base");
+    public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     private static final VoxelShape AABB = Block.box(2, 0, 2, 14, 4, 14);
     private static final double DURABILITY_COST_PROBABILITY = 0.25;
@@ -68,7 +70,8 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
                 .setValue(HAS_OIL, false)
                 .setValue(SHOW_OIL, false)
                 .setValue(WATERLOGGED, false)
-                .setValue(HAS_BASE, false));
+                .setValue(HAS_BASE, false)
+                .setValue(POWERED, false));
     }
 
     @Override
@@ -202,7 +205,29 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(HAS_OIL, SHOW_OIL, HAS_BASE, FACING, WATERLOGGED);
+        builder.add(HAS_OIL, SHOW_OIL, HAS_BASE, FACING, WATERLOGGED, POWERED);
+    }
+
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (!state.getValue(HAS_OIL)) {
+            return 0;
+        }
+        if (level.getBlockEntity(pos) instanceof PotBlockEntity pot) {
+            return switch (pot.getStatus()) {
+                case IPot.PUT_INGREDIENT -> 1 + pot.countIngredients();
+                case IPot.COOKING -> 12;
+                case IPot.BURNT -> 14;
+                case IPot.FINISHED -> 15;
+                default -> 0;
+            };
+        }
+        return 0;
     }
 
     @Override
