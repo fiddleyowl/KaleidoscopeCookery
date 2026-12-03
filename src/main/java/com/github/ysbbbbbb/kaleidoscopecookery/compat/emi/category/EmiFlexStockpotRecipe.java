@@ -44,7 +44,6 @@ public class EmiFlexStockpotRecipe extends BasicEmiRecipe {
     public static void register(EmiRegistry registry) {
         registry.addCategory(CATEGORY);
         registry.addWorkstation(CATEGORY, EmiStack.of(ModItems.STOCKPOT.get()));
-        registry.addWorkstation(CATEGORY, EmiStack.of(ModItems.STOCKPOT_LID.get()));
 
         registry.getRecipeManager().getAllRecipesFor(ModRecipes.FLEX_STOCKPOT_RECIPE).forEach(recipeHolder -> {
             FlexStockpotRecipe r = recipeHolder.value();
