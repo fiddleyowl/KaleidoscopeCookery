@@ -157,8 +157,8 @@ dependencies {
     runtimeOnly "maven.modrinth:sophisticated-core:26.1.2-1.5.40.2490"
     runtimeOnly "maven.modrinth:sophisticated-backpacks:26.1.2-3.26.22.2258"
 
-    // Farmer's Delight
-    // implementation "maven.modrinth:farmers-delight:1.21.1-1.2.8-neoforge"
+    // 农夫乐事社区版 1.3.3-fix8 提供汤锅联动的编译接口，游戏中按需安装。
+    compileOnly "curse.maven:farmers-delight-26-neo-ver-1699768:9236195"
 
     implementation "maven.modrinth:harvest-with-ease:syHrjDJ0" // 9.4.0
     runtimeOnly "maven.modrinth:cobweb:ZaMjT9X9" // 1.4.0
