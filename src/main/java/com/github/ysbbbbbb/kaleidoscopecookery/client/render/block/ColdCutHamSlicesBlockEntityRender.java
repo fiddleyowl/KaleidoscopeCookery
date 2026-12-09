@@ -1,9 +1,9 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.client.render.block;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
-import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteThreeByThreeBlock;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.food.ColdCutHamSlicesBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.MillstoneBlock;
-import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.food.FoodBiteThreeByThreeBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.food.ColdCutHamSlicesBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.model.ColdCutHamSlicesModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -27,7 +27,7 @@ public class FoodBiteThreeByThreeBlockEntityRender implements BlockEntityRendere
 
     private final ColdCutHamSlicesModel coldCutHamSlicesModel;
 
-    public FoodBiteThreeByThreeBlockEntityRender(BlockEntityRendererProvider.Context context) {
+    public ColdCutHamSlicesBlockEntityRender(BlockEntityRendererProvider.Context context) {
         this.coldCutHamSlicesModel = new ColdCutHamSlicesModel(context.bakeLayer(ColdCutHamSlicesModel.LAYER_LOCATION));
     }
 
@@ -41,7 +41,7 @@ public class FoodBiteThreeByThreeBlockEntityRender implements BlockEntityRendere
                                    Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(be, state, partialTick, cameraPosition, breakProgress);
         BlockState blockState = be.getBlockState();
-        if (!(blockState.getBlock() instanceof FoodBiteThreeByThreeBlock block)) {
+        if (!(blockState.getBlock() instanceof ColdCutHamSlicesBlock block)) {
             return;
         }
 

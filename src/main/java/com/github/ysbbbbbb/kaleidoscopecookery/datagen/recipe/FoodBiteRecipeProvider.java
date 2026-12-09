@@ -158,6 +158,14 @@ public class FoodBiteRecipeProvider extends ModRecipeProvider {
                 .setResult(FoodBiteRegistry.SLIME_BALL_MEAL)
                 .save(consumer);
 
+        PotRecipeBuilder.builder()
+                .addInput(Items.CHORUS_FRUIT,
+                        Items.ROTTEN_FLESH, Items.ROTTEN_FLESH, Items.ROTTEN_FLESH,
+                        Items.ROTTEN_FLESH, Items.ROTTEN_FLESH, Items.ROTTEN_FLESH)
+                .setBowlCarrier()
+                .setResult(FoodBiteRegistry.PAN_SEARED_MONSTER_MEAT)
+                .save(consumer);
+
         // 模糊配方
         FlexPotRecipeBuilder.builder(this.items)
                 .addInput(Items.SUGAR, Items.PUMPKIN_PIE)
@@ -270,6 +278,12 @@ public class FoodBiteRecipeProvider extends ModRecipeProvider {
                 .addInput(Items.SLIME_BALL)
                 .setBowlCarrier()
                 .setResult(FoodBiteRegistry.SLIME_BALL_MEAL)
+                .save(consumer);
+
+        FlexPotRecipeBuilder.builder()
+                .addInput(Items.CHORUS_FRUIT, Items.ROTTEN_FLESH)
+                .setBowlCarrier()
+                .setResult(FoodBiteRegistry.PAN_SEARED_MONSTER_MEAT)
                 .save(consumer);
     }
 }

@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_cooked_pork_belly": {
+    "has_cold_roasted_meat": {
       "conditions": {
         "items": [
           {

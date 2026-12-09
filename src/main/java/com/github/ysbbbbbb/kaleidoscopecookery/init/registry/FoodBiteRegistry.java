@@ -150,6 +150,9 @@ public class FoodBiteRegistry {
         FRIED_SPRING_ROLL = registry.registerFoodData("fried_spring_roll", FoodData
                 .create(3, FRIED_SPRING_ROLL_BLOCK, FRIED_SPRING_ROLL_ITEM));
 
+        PAN_SEARED_MONSTER_MEAT = registry.registerFoodData("pan_seared_monster_meat", FoodData
+                .create(3, PAN_SEARED_MONSTER_MEAT_BLOCK, PAN_SEARED_MONSTER_MEAT_ITEM));
+
         // ========================== 1x2 食物 ==========================
 
         BRAISED_PORK_RIBS = registry.registerFoodData("braised_pork_ribs", FoodData
