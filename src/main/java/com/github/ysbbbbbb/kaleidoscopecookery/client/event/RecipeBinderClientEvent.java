@@ -73,7 +73,7 @@ public class RecipeBinderClientEvent {
         if (player == null || mc.screen != null) {
             return;
         }
-        double delta = event.getScrollDeltaY();
+        int delta = event.getAccumulatedScrollY() == 0 ? -event.getAccumulatedScrollX() : event.getAccumulatedScrollY();
         if (delta > 0) {
             RecipeBinderOverlay.scroll(player, -1);
             event.setCanceled(true);
