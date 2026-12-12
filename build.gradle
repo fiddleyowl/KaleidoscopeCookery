@@ -179,7 +179,8 @@ dependencies {
 
     runtimeOnly "maven.modrinth:foodeffecttooltips:znxxRVTP" // 2.1.2+26.1
 
-    implementation "net.createmod.ponder:ponder-neoforge:1.0.52+mc26.1.2"
+    // Catnip 1.0.52 未注册命令参数类型，进世界时同步命令失败。保留 Ponder 联动的编译接口。
+    compileOnly "net.createmod.ponder:ponder-neoforge:1.0.52+mc26.1.2"
     // implementation "maven.modrinth:create:1.21.1-6.0.6"
 
     // runtimeOnly "maven.modrinth:item-banning:1.21.1-1.1.4-neoforge"
