@@ -13,6 +13,9 @@ import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
 public class CapabilitiesRegistry {
     @SubscribeEvent
     public static void registerGenericItemHandlers(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlocks.POT_BE.get(), (b, side) -> b.getInputResourceHandler());
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlocks.STOCKPOT_BE.get(), (b, side) -> b.getInputResourceHandler());
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlocks.FRUIT_BASKET_BE.get(), (b, side) -> b.getItemResourceHandler());
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlocks.OIL_POT_BE.get(), (b, side) -> b.getItemResourceHandler());
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlocks.TEAPOT_BE.get(), (b, side) -> b.getInputResourceHandler());
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlocks.KITCHEN_SHELF_BE.get(), (b, side) -> b.getItemResourceHandler());

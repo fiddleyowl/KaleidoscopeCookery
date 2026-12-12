@@ -5,25 +5,28 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.RedLantern
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
+import org.jspecify.annotations.Nullable;
 
 public class RedLanternStringItem extends Item {
     public static final double MAX_DISTANCE = 16.0;
@@ -34,11 +37,11 @@ public class RedLanternStringItem extends Item {
     private static final String FACING_TAG = "Facing";
     private static final String DIMENSION_TAG = "Dimension";
 
-    private static final DustParticleOptions RED_MARKER_DUST = new DustParticleOptions(new Vector3f(1.0F, 0.25F, 0.15F), 1.1F);
-    private static final DustParticleOptions GOLD_MARKER_DUST = new DustParticleOptions(new Vector3f(1.0F, 0.82F, 0.25F), 0.9F);
+    private static final DustParticleOptions RED_MARKER_DUST = new DustParticleOptions(0xFF4026, 1.1F);
+    private static final DustParticleOptions GOLD_MARKER_DUST = new DustParticleOptions(0xFFD140, 0.9F);
 
-    public RedLanternStringItem() {
-        super(new Item.Properties());
+    public RedLanternStringItem(Properties properties) {
+        super(properties);
     }
 
     @Override
@@ -65,38 +68,38 @@ public class RedLanternStringItem extends Item {
             targetFacing = clickedFace;
 
             if (!canPlaceAnchorAt(level, targetAnchorPos, targetFacing)) {
-                if (!level.isClientSide) {
-                    player.displayClientMessage(Component.translatable("message.kaleidoscope_cookery.lantern_string.cannot_place"), true);
+                if (!level.isClientSide()) {
+                    player.sendOverlayMessage(Component.translatable("message.kaleidoscope_cookery.lantern_string.cannot_place"));
                 }
                 return InteractionResult.FAIL;
             }
         }
 
-        String currentDim = level.dimension().location().toString();
+        String currentDim = level.dimension().identifier().toString();
         CompoundTag marker = getMarkerTag(stack);
 
         // 第一次点击：记录标记点
-        if (marker == null || !currentDim.equals(marker.getString(DIMENSION_TAG))) {
-            if (!level.isClientSide) {
+        if (marker == null || !currentDim.equals(marker.getStringOr(DIMENSION_TAG, ""))) {
+            if (!level.isClientSide()) {
                 setMarker(stack, targetAnchorPos, clickedPos, targetFacing, currentDim);
-                player.displayClientMessage(Component.translatable("message.kaleidoscope_cookery.lantern_string.click_other"), true);
-                level.playSound(null, targetAnchorPos, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 0.8F, 1.1F);
+                player.sendOverlayMessage(Component.translatable("message.kaleidoscope_cookery.lantern_string.click_other"));
+                level.playSound(null, targetAnchorPos, SoundEvents.LEAD_TIED, SoundSource.BLOCKS, 0.8F, 1.1F);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS;
         }
 
         // 第二次点击：校验距离并连接
-        BlockPos firstAnchorPos = NbtUtils.readBlockPos(marker.getCompound(ANCHOR_POS_TAG));
-        BlockPos firstClickedPos = NbtUtils.readBlockPos(marker.getCompound(CLICKED_POS_TAG));
-        Direction firstFacing = Direction.from3DDataValue(marker.getInt(FACING_TAG));
+        BlockPos firstAnchorPos = marker.read(ANCHOR_POS_TAG, BlockPos.CODEC).orElse(BlockPos.ZERO);
+        BlockPos firstClickedPos = marker.read(CLICKED_POS_TAG, BlockPos.CODEC).orElse(BlockPos.ZERO);
+        Direction firstFacing = Direction.from3DDataValue(marker.getIntOr(FACING_TAG, 0));
 
         // 点击同一个方块位置或距离过近
         if (clickedPos.equals(firstClickedPos)
             || targetAnchorPos.equals(firstAnchorPos)
             || firstAnchorPos.distSqr(targetAnchorPos) < 1.0
         ) {
-            if (!level.isClientSide) {
-                player.displayClientMessage(Component.translatable("message.kaleidoscope_cookery.lantern_string.too_close"), true);
+            if (!level.isClientSide()) {
+                player.sendOverlayMessage(Component.translatable("message.kaleidoscope_cookery.lantern_string.too_close"));
             }
             return InteractionResult.FAIL;
         }
@@ -104,20 +107,20 @@ public class RedLanternStringItem extends Item {
         // 超过最大连接距离
         double dist = Math.sqrt(firstAnchorPos.distSqr(targetAnchorPos));
         if (dist > MAX_DISTANCE) {
-            if (!level.isClientSide) {
-                player.displayClientMessage(Component.translatable("message.kaleidoscope_cookery.lantern_string.too_far"), true);
+            if (!level.isClientSide()) {
+                player.sendOverlayMessage(Component.translatable("message.kaleidoscope_cookery.lantern_string.too_far"));
             }
             return InteractionResult.FAIL;
         }
 
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             // 校验第一个点现在依然有效
             boolean firstExists = level.getBlockState(firstAnchorPos).is(ModBlocks.RED_LANTERN_STRING_ANCHOR.get());
 
             // 首次放置，但是位置不可用
             if (!firstExists && !canPlaceAnchorAt(level, firstAnchorPos, firstFacing)) {
                 clearMarker(stack);
-                player.displayClientMessage(Component.translatable("message.kaleidoscope_cookery.lantern_string.cannot_place"), true);
+                player.sendOverlayMessage(Component.translatable("message.kaleidoscope_cookery.lantern_string.cannot_place"));
                 return InteractionResult.FAIL;
             }
 
@@ -144,7 +147,7 @@ public class RedLanternStringItem extends Item {
                 // 距离过近
                 if (firstBe.hasConnectionWith(targetAnchorPos)) {
                     clearMarker(stack);
-                    player.displayClientMessage(Component.translatable("message.kaleidoscope_cookery.lantern_string.too_close"), true);
+                    player.sendOverlayMessage(Component.translatable("message.kaleidoscope_cookery.lantern_string.too_close"));
                     return InteractionResult.FAIL;
                 }
 
@@ -155,15 +158,15 @@ public class RedLanternStringItem extends Item {
                 if (!player.getAbilities().instabuild) {
                     stack.shrink(1);
                 }
-                level.playSound(null, targetAnchorPos, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, targetAnchorPos, SoundEvents.LEAD_TIED, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        if (!(entity instanceof Player player)) {
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable EquipmentSlot slot) {
+        if (!(entity instanceof ServerPlayer player)) {
             return;
         }
         CompoundTag marker = getMarkerTag(stack);
@@ -171,27 +174,25 @@ public class RedLanternStringItem extends Item {
             return;
         }
 
-        boolean holding = isSelected || player.getOffhandItem() == stack;
-        String currentDim = level.dimension().location().toString();
-        if (!holding || !currentDim.equals(marker.getString(DIMENSION_TAG))) {
+        boolean holding = slot == EquipmentSlot.MAINHAND || slot == EquipmentSlot.OFFHAND;
+        String currentDim = level.dimension().identifier().toString();
+        if (!holding || !currentDim.equals(marker.getStringOr(DIMENSION_TAG, ""))) {
             clearMarker(stack);
             return;
         }
 
-        BlockPos anchorPos = NbtUtils.readBlockPos(marker.getCompound(ANCHOR_POS_TAG));
-        Direction facing = Direction.from3DDataValue(marker.getInt(FACING_TAG));
+        BlockPos anchorPos = marker.read(ANCHOR_POS_TAG, BlockPos.CODEC).orElse(BlockPos.ZERO);
+        Direction facing = Direction.from3DDataValue(marker.getIntOr(FACING_TAG, 0));
 
         // 如果标记点太远或所附着方块已失效，自动清除
-        if (!level.isClientSide) {
-            if (player.distanceToSqr(Vec3.atCenterOf(anchorPos)) > (MAX_DISTANCE + 8.0) * (MAX_DISTANCE + 8.0)) {
-                clearMarker(stack);
-                return;
-            }
-            boolean validAnchor = level.getBlockState(anchorPos).is(ModBlocks.RED_LANTERN_STRING_ANCHOR.get())
-                                  || canPlaceAnchorAt(level, anchorPos, facing);
-            if (!validAnchor) {
-                clearMarker(stack);
-            }
+        if (player.distanceToSqr(Vec3.atCenterOf(anchorPos)) > (MAX_DISTANCE + 8.0) * (MAX_DISTANCE + 8.0)) {
+            clearMarker(stack);
+            return;
+        }
+        boolean validAnchor = level.getBlockState(anchorPos).is(ModBlocks.RED_LANTERN_STRING_ANCHOR.get())
+                              || canPlaceAnchorAt(level, anchorPos, facing);
+        if (!validAnchor) {
+            clearMarker(stack);
             return;
         }
 
@@ -202,7 +203,7 @@ public class RedLanternStringItem extends Item {
         double oy = (random.nextDouble() - 0.5) * 1.5;
         double oz = (random.nextDouble() - 0.5) * 1.5;
         DustParticleOptions dust = random.nextBoolean() ? RED_MARKER_DUST : GOLD_MARKER_DUST;
-        level.addParticle(dust, center.x + ox, center.y + oy, center.z + oz, 0.0, 0.01, 0.0);
+        level.sendParticles(player, dust, false, false, center.x + ox, center.y + oy, center.z + oz, 0, 0.0, 0.01, 0.0, 1.0);
     }
 
     @Override
@@ -223,19 +224,20 @@ public class RedLanternStringItem extends Item {
 
     @Nullable
     private static CompoundTag getMarkerTag(ItemStack stack) {
-        return stack.getTagElement(MARKER_TAG);
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        return data == null ? null : data.copyTag().getCompound(MARKER_TAG).orElse(null);
     }
 
     private static void setMarker(ItemStack stack, BlockPos anchorPos, BlockPos clickedPos, Direction facing, String dimension) {
         CompoundTag marker = new CompoundTag();
-        marker.put(ANCHOR_POS_TAG, NbtUtils.writeBlockPos(anchorPos));
-        marker.put(CLICKED_POS_TAG, NbtUtils.writeBlockPos(clickedPos));
+        marker.store(ANCHOR_POS_TAG, BlockPos.CODEC, anchorPos);
+        marker.store(CLICKED_POS_TAG, BlockPos.CODEC, clickedPos);
         marker.putInt(FACING_TAG, facing.get3DDataValue());
         marker.putString(DIMENSION_TAG, dimension);
-        stack.getOrCreateTag().put(MARKER_TAG, marker);
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.put(MARKER_TAG, marker));
     }
 
     private static void clearMarker(ItemStack stack) {
-        stack.removeTagKey(MARKER_TAG);
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.remove(MARKER_TAG));
     }
 }

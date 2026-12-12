@@ -2,28 +2,23 @@ package com.github.ysbbbbbb.kaleidoscopecookery.event;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.advancements.critereon.ModEventTriggerType;
-import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.FruitBasketBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.api.blockentity.IStockpot;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.KitchenShelfBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModTrigger;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.TriState;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -38,23 +33,11 @@ public class RightClickEvent {
         Player player = event.getEntity();
         InteractionHand hand = event.getHand();
         ItemStack itemInHand = player.getItemInHand(hand);
-        Item item = itemInHand.getItem();
 
-        // 兼容女仆模组的魂符和果篮
-        Item maidItem = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("touhou_little_maid", "smart_slab_has_maid"));
         if (player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND
-            && !itemInHand.is(Items.DEBUG_STICK)
-            && !itemInHand.is(Items.FIREWORK_ROCKET)
-            && (maidItem == null || !itemInHand.is(maidItem))
-            && level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasketBlock) {
-            if (item instanceof BlockItem) {
-                Direction clickedFace = event.getFace();
-                if (!(clickedFace == Direction.UP)) {
-                    return;
-                }
-            }
-            fruitBasketBlock.takeOut(player);
-            event.setCanceled(true);
+            && (itemInHand.isEmpty() || itemInHand.is(TagMod.INGREDIENT_CONTAINER))
+            && level.getBlockEntity(pos) instanceof IStockpot) {
+            event.setUseBlock(TriState.TRUE);
         }
 
         // 厨架潜行存入物品

@@ -6,13 +6,10 @@
         "flex_recipe": false,
         "input": [
           {
-            "id": "minecraft:sugar"
+            "id": "minecraft:brown_mushroom"
           },
           {
-            "id": "minecraft:sugar"
-          },
-          {
-            "id": "minecraft:sugar"
+            "id": "minecraft:brown_mushroom"
           },
           {
             "id": "minecraft:porkchop"
@@ -22,10 +19,13 @@
           },
           {
             "id": "minecraft:porkchop"
+          },
+          {
+            "id": "kaleidoscope_cookery:green_chili"
           }
         ],
         "output": {
-          "id": "kaleidoscope_cookery:sweet_and_sour_pork"
+          "id": "kaleidoscope_cookery:fish_flavored_shredded_pork"
         }
       }
     },

@@ -51,6 +51,7 @@ public class FoodBiteRegistry {
     public static Identifier NUMBING_SPICY_CHICKEN;
     public static Identifier FRIED_CATERPILLAR;
     public static Identifier FRIED_SPRING_ROLL;
+    public static Identifier PAN_SEARED_MONSTER_MEAT;
     public static Identifier SPICY_BLOOD_STEW;
 
     public static Identifier BRAISED_PORK_RIBS;

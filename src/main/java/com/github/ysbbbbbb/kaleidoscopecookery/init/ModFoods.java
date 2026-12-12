@@ -846,4 +846,18 @@ public interface ModFoods {
     Food COLD_CUT_HAM_SLICES_BLOCK = (new Builder())
             .nutrition(4).saturationModifier(0.8f)
             .alwaysEdible().build();
+
+    // 香煎怪物肉
+    Food PAN_SEARED_MONSTER_MEAT_BLOCK = (new Builder())
+            .nutrition(2).saturationModifier(0)
+            .alwaysEdible().build();
+
+    Food PAN_SEARED_MONSTER_MEAT_ITEM = (new Builder())
+            .nutrition(6).saturationModifier(0)
+            .alwaysEdible().build();
+
+    // 大力神火腿棒，只有方块形态才能进食
+    Food HERCULES_HAM_BAT_BLOCK = (new Builder())
+            .nutrition(6).saturationModifier(0)
+            .alwaysEdible().build();
 }

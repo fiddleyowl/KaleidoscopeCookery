@@ -18,7 +18,6 @@ public final class ModItems {
             properties -> new WithTooltipsBlockItem(ModBlocks.POT.get(), properties.useBlockDescriptionPrefix(), "pot", "pot.fail"));
     public static DeferredItem<Item> STOCKPOT = ITEMS.registerItem("stockpot",
             properties -> new WithTooltipsBlockItem(ModBlocks.STOCKPOT.get(), properties.useBlockDescriptionPrefix(), "stockpot", "stockpot.fail"));
-    public static DeferredItem<Item> STOCKPOT_LID = ITEMS.registerItem("stockpot_lid", StockpotLidItem::new);
     public static DeferredItem<Item> CHOPPING_BOARD = ITEMS.registerItem("chopping_board",
             properties -> new WithTooltipsBlockItem(ModBlocks.CHOPPING_BOARD.get(), properties.useBlockDescriptionPrefix(), "chopping_board"));
     public static DeferredItem<Item> KITCHENWARE_RACKS = ITEMS.registerItem("kitchenware_racks",
@@ -68,6 +67,7 @@ public final class ModItems {
             properties -> new FruitBasketItem(properties.useBlockDescriptionPrefix()));
     public static DeferredItem<Item> SCARECROW = ITEMS.registerItem("scarecrow", ScarecrowItem::new);
     public static DeferredItem<Item> RECIPE_ITEM = ITEMS.registerItem("recipe_item", RecipeItem::new);
+    public static DeferredItem<Item> RECIPE_BINDER = ITEMS.registerItem("recipe_binder", RecipeBinderItem::new);
     public static DeferredItem<Item> TRANSMUTATION_LUNCH_BAG = ITEMS.registerItem("transmutation_lunch_bag", TransmutationLunchBagItem::new);
     public static DeferredItem<Item> TEA_BANNER = ITEMS.registerItem("tea_banner", TeaBannerItem::new);
 
@@ -181,6 +181,7 @@ public final class ModItems {
             properties -> new BlockItem(ModBlocks.LONG_BENCH.get(), properties.useBlockDescriptionPrefix()));
     public static DeferredItem<Item> RED_LANTERN = ITEMS.registerItem("red_lantern",
             properties -> new BlockItem(ModBlocks.RED_LANTERN.get(), properties.useBlockDescriptionPrefix()));
+    public static DeferredItem<Item> RED_LANTERN_STRING = ITEMS.registerItem("red_lantern_string", RedLanternStringItem::new);
     public static DeferredItem<Item> EIGHT_IMMORTALS_TABLE = ITEMS.registerItem("eight_immortals_table",
             properties -> new BlockItem(ModBlocks.EIGHT_IMMORTALS_TABLE.get(), properties.useBlockDescriptionPrefix()));
 
@@ -295,4 +296,6 @@ public final class ModItems {
     // 特殊
     public static DeferredItem<Item> COLD_CUT_HAM_SLICES = ITEMS.registerItem("cold_cut_ham_slices",
             properties -> new LiftBlockItem(ModBlocks.COLD_CUT_HAM_SLICES.get(), properties.useBlockDescriptionPrefix(), "cold_cut_ham_slices"));
+    public static DeferredItem<Item> HERCULES_HAM_BAT = ITEMS.registerItem("hercules_ham_bat",
+            properties -> new HerculesHamBatItem(ModBlocks.HERCULES_HAM_BAT.get(), properties.useBlockDescriptionPrefix(), "hercules_ham_bat"));
 }

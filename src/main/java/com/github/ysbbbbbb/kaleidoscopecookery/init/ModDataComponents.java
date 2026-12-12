@@ -40,6 +40,12 @@ public class ModDataComponents {
                     .networkSynchronized(RecipeItem.RecipeRecord.STREAM_CODEC)
                     .build());
 
+    public static final Supplier<DataComponentType<Integer>> RECIPE_BINDER_SELECTED = DATA_COMPONENT_TYPES.register("recipe_binder_selected", () ->
+            DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build());
+
     public static final Supplier<DataComponentType<Integer>> OIL_POT_OIL_COUNT = DATA_COMPONENT_TYPES.register("oil_pot_oil_count", () ->
             DataComponentType.<Integer>builder()
                     .persistent(Codec.INT)

@@ -15,8 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.SoundActions;
-
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class FluidSoupBase implements ISoupBase {
     protected final Identifier name;
@@ -64,8 +63,8 @@ public class FluidSoupBase implements ISoupBase {
 
     @Override
     public ItemStack getReturnContainer(Level level, @Nullable LivingEntity user, ItemStack soupBase) {
-        SoundEvent sound = fluid.getFluidType().getSound(user, SoundActions.BUCKET_EMPTY);
-        if (sound != null && user != null) {
+        SoundEvent sound = user == null ? null : fluid.getFluidType().getSound(user, SoundActions.BUCKET_EMPTY);
+        if (sound != null) {
             Vec3 position = user.position();
             level.playSound(null, position.x(), position.y() + 0.5, position.z(),
                     sound, SoundSource.BLOCKS, 1, 1);
@@ -80,8 +79,8 @@ public class FluidSoupBase implements ISoupBase {
 
     @Override
     public ItemStack getReturnSoupBase(Level level, @Nullable LivingEntity user, ItemStack container) {
-        SoundEvent sound = fluid.getFluidType().getSound(user, SoundActions.BUCKET_FILL);
-        if (sound != null && user != null) {
+        SoundEvent sound = user == null ? null : fluid.getFluidType().getSound(user, SoundActions.BUCKET_FILL);
+        if (sound != null) {
             Vec3 position = user.position();
             level.playSound(null, position.x(), position.y() + 0.5, position.z(),
                     sound, SoundSource.BLOCKS, 1, 1);

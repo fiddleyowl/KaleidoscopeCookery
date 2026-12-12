@@ -3,60 +3,64 @@ package com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.StockpotBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.StockpotRecipe;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.items.IItemHandler;
-import org.jetbrains.annotations.NotNull;
+import net.neoforged.neoforge.transfer.TransferPreconditions;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-public class StockpotInputHandler implements IItemHandler {
+public class StockpotInputHandler extends ItemStacksResourceHandler {
     private final StockpotBlockEntity stockpot;
 
     public StockpotInputHandler(StockpotBlockEntity stockpot) {
+        super(StockpotRecipe.RECIPES_SIZE);
         this.stockpot = stockpot;
     }
 
-    @Override
-    public int getSlots() {
-        return StockpotRecipe.RECIPES_SIZE;
+    // 事务提交前，新增的物品暂存在 stacks 中，避免模拟投料时返还容器。
+    private ItemStack getStackInSlot(int slot) {
+        ItemStack pending = this.stacks.get(slot);
+        return pending.isEmpty() ? this.stockpot.getInputs().get(slot) : pending;
     }
 
     @Override
-    public @NotNull ItemStack getStackInSlot(int slot) {
-        if (slot < 0 || slot >= this.stockpot.getInputs().size()) {
-            return ItemStack.EMPTY;
-        }
-        return this.stockpot.getInputs().get(slot);
+    public ItemResource getResource(int slot) {
+        return ItemResource.of(this.getStackInSlot(slot));
     }
 
     @Override
-    public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
-        if (stack.isEmpty() || slot < 0 || slot >= this.stockpot.getInputs().size()) {
-            return stack;
-        }
-        if (!this.stockpot.canInsertIngredient(stack)) {
-            return stack;
-        }
-        if (!this.stockpot.getInputs().get(slot).isEmpty()) {
-            return stack;
-        }
-        if (!simulate) {
-            this.stockpot.insertIngredient(slot, stack);
-        }
-        ItemStack remainder = stack.copy();
-        remainder.shrink(1);
-        return remainder.isEmpty() ? ItemStack.EMPTY : remainder;
+    public long getAmountAsLong(int slot) {
+        return this.getStackInSlot(slot).getCount();
     }
 
     @Override
-    public @NotNull ItemStack extractItem(int slot, int amount, boolean simulate) {
-        return ItemStack.EMPTY;
-    }
-
-    @Override
-    public int getSlotLimit(int slot) {
+    protected int getCapacity(int slot, ItemResource resource) {
         return 1;
     }
 
     @Override
-    public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-        return slot >= 0 && slot < this.stockpot.getInputs().size() && this.stockpot.canInsertIngredient(stack);
+    public boolean isValid(int slot, ItemResource resource) {
+        ItemStack stack = resource.toStack();
+        return this.stockpot.canInsertIngredient(stack);
+    }
+
+    @Override
+    public int insert(int slot, ItemResource resource, int amount, TransactionContext transaction) {
+        TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
+        if (!this.stockpot.getInputs().get(slot).isEmpty()) {
+            return 0;
+        }
+        return super.insert(slot, resource, amount, transaction);
+    }
+
+    @Override
+    public int extract(int slot, ItemResource resource, int amount, TransactionContext transaction) {
+        TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
+        return 0;
+    }
+
+    @Override
+    protected void onContentsChanged(int slot, ItemStack previousContents) {
+        ItemStack stack = this.stacks.set(slot, ItemStack.EMPTY);
+        this.stockpot.insertIngredient(slot, stack);
     }
 }

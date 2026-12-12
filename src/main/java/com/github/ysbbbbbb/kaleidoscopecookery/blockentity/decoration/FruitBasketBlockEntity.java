@@ -4,6 +4,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.BaseBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.FruitBasketHandler;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitBasketItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.sounds.SoundEvents;
@@ -18,18 +19,19 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 
 public class FruitBasketBlockEntity extends BaseBlockEntity {
     public static final String ITEMS = "BasketItems";
-    private final ItemStackHandler items = new FruitBasketHandler(this);
-    private LazyOptional<IItemHandler> itemHandler = LazyOptional.of(() -> items);
+    private final FruitBasketHandler items = new FruitBasketHandler(this);
 
     public FruitBasketBlockEntity(BlockPos pPos, BlockState pBlockState) {
         super(ModBlocks.FRUIT_BASKET_BE.get(), pPos, pBlockState);
     }
 
     public boolean putOn(ItemStack stack) {
-        if (stack.isEmpty() || !stack.getItem().canFitInsideContainerItems() || stack.is(ModItems.TRANSMUTATION_LUNCH_BAG.get())) {
+        if (stack.isEmpty() || !stack.canFitInsideContainerItems() || stack.is(ModItems.TRANSMUTATION_LUNCH_BAG.get())) {
             return false;
         }
         ItemStack reminder = ItemHandlerHelper.insertItemStacked(this.items, stack.copy(), false);
@@ -72,6 +74,19 @@ public class FruitBasketBlockEntity extends BaseBlockEntity {
 
     public ItemStackHandler getItems() {
         return items;
+    }
+
+    public ResourceHandler<ItemResource> getItemResourceHandler() {
+        return items.getResourceHandler();
+    }
+
+    public void saveItemsTo(ItemStack stack) {
+        // 掉落物只保存内容，不能持有引用方块实体的 FruitBasketHandler。
+        ItemStackHandler copy = new ItemStackHandler(items.getSlots());
+        for (int slot = 0; slot < items.getSlots(); slot++) {
+            copy.setStackInSlot(slot, items.getStackInSlot(slot).copy());
+        }
+        FruitBasketItem.saveItems(stack, copy);
     }
 
     public void setItems(ItemStackHandler items, RegistryAccess access) {

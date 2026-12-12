@@ -2,14 +2,15 @@ package com.github.ysbbbbbb.kaleidoscopecookery.item;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.gui.overlay.RecipeBinderOverlay;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.ModDataComponents;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.inventory.tooltip.RecipeBinderTooltip;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -22,32 +23,31 @@ import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.items.ItemHandlerHelper;
-import net.minecraftforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 public class RecipeBinderItem extends Item {
-    public static final ResourceLocation RECIPE_BINDER_STATE_PROPERTY = new ResourceLocation(KaleidoscopeCookery.MOD_ID, "recipe_binder_state");
+    public static final Identifier RECIPE_BINDER_STATE_PROPERTY = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "recipe_binder_state");
     public static final int NORMAL = 0;
     public static final int OPEN = 1;
     public static final int SELECTED = 2;
 
-    private static final String TAG_RECIPES = "Recipes";
-    private static final String TAG_SELECTED = "Selected";
     private static final int MAX_SIZE = 32;
 
-    public RecipeBinderItem() {
-        super(new Item.Properties().stacksTo(1));
+    public RecipeBinderItem(Properties properties) {
+        super(properties.stacksTo(1).component(DataComponents.TOOLTIP_DISPLAY,
+                TooltipDisplay.DEFAULT.withHidden(DataComponents.CONTAINER, true)));
     }
 
-    @OnlyIn(Dist.CLIENT)
     public static float getTexture(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed) {
         if (RecipeBinderOverlay.isOpenFor(stack, entity)) {
             return OPEN;
@@ -59,75 +59,55 @@ public class RecipeBinderItem extends Item {
     }
 
     public static boolean hasRecipes(ItemStack binder) {
-        CompoundTag tag = binder.getTag();
-        return tag != null && tag.contains(TAG_RECIPES, Tag.TAG_COMPOUND);
+        return binder.has(DataComponents.CONTAINER);
     }
 
     public static ItemStackHandler getRecipes(ItemStack binder) {
-        ItemStackHandler handler = new ItemStackHandler(MAX_SIZE);
-        CompoundTag tag = binder.getTag();
-        if (tag != null && tag.contains(TAG_RECIPES, Tag.TAG_COMPOUND)) {
-            CompoundTag itemsTag = tag.getCompound(TAG_RECIPES);
-            handler.deserializeNBT(itemsTag);
-        }
-        return handler;
+        NonNullList<ItemStack> items = NonNullList.withSize(MAX_SIZE, ItemStack.EMPTY);
+        binder.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(items);
+        return new ItemStackHandler(items);
     }
 
     public static void setRecipes(ItemStack binder, ItemStackHandler items) {
-        boolean allEmpty = true;
+        List<ItemStack> stacks = new ArrayList<>(items.getSlots());
         for (int i = 0; i < items.getSlots(); i++) {
-            if (!items.getStackInSlot(i).isEmpty()) {
-                allEmpty = false;
-                break;
-            }
+            stacks.add(items.getStackInSlot(i));
         }
-        if (allEmpty) {
-            binder.removeTagKey(TAG_RECIPES);
-            binder.removeTagKey(TAG_SELECTED);
+        ItemContainerContents contents = ItemContainerContents.fromItems(stacks);
+        if (contents.getSlots() == 0) {
+            binder.remove(DataComponents.CONTAINER);
         } else {
-            CompoundTag tag = binder.getOrCreateTag();
-            tag.put(TAG_RECIPES, items.serializeNBT());
-            if (tag.contains(TAG_SELECTED, Tag.TAG_INT)) {
-                int selected = tag.getInt(TAG_SELECTED);
-                if (selected < 0 || selected >= items.getSlots() || !canAdd(items.getStackInSlot(selected))) {
-                    binder.removeTagKey(TAG_SELECTED);
-                }
-            }
+            binder.set(DataComponents.CONTAINER, contents);
         }
+        if (getSelectedIndex(binder) < 0) {
+            binder.remove(ModDataComponents.RECIPE_BINDER_SELECTED);
+        }
+    }
+
+    private static ItemStack getRecipeAt(ItemStack binder, int index) {
+        ItemContainerContents items = binder.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
+        if (index < 0 || index >= MAX_SIZE || index >= items.getSlots()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack recipe = items.getStackInSlot(index);
+        return canAdd(recipe) ? recipe : ItemStack.EMPTY;
     }
 
     public static int getSelectedIndex(ItemStack binder) {
-        CompoundTag tag = binder.getTag();
-        if (tag == null || !tag.contains(TAG_SELECTED, Tag.TAG_INT)) {
-            return -1;
-        }
-        int index = tag.getInt(TAG_SELECTED);
-        if (index < 0 || index >= MAX_SIZE) {
-            return -1;
-        }
-        ItemStackHandler items = getRecipes(binder);
-        return canAdd(items.getStackInSlot(index)) ? index : -1;
+        int index = binder.getOrDefault(ModDataComponents.RECIPE_BINDER_SELECTED, -1);
+        return getRecipeAt(binder, index).isEmpty() ? -1 : index;
     }
 
     public static void setSelectedIndex(ItemStack binder, int index) {
-        if (index < 0 || index >= MAX_SIZE) {
-            binder.removeTagKey(TAG_SELECTED);
-            return;
-        }
-        ItemStackHandler items = getRecipes(binder);
-        if (canAdd(items.getStackInSlot(index))) {
-            binder.getOrCreateTag().putInt(TAG_SELECTED, index);
+        if (!getRecipeAt(binder, index).isEmpty()) {
+            binder.set(ModDataComponents.RECIPE_BINDER_SELECTED, index);
         } else {
-            binder.removeTagKey(TAG_SELECTED);
+            binder.remove(ModDataComponents.RECIPE_BINDER_SELECTED);
         }
     }
 
     public static ItemStack getSelectedRecipeStack(ItemStack binder) {
-        int index = getSelectedIndex(binder);
-        if (index < 0) {
-            return ItemStack.EMPTY;
-        }
-        return getRecipes(binder).getStackInSlot(index);
+        return getRecipeAt(binder, binder.getOrDefault(ModDataComponents.RECIPE_BINDER_SELECTED, -1));
     }
 
     @Override
@@ -155,7 +135,7 @@ public class RecipeBinderItem extends Item {
                 this.playRemoveOneSound(player);
                 add(binder, slot.safeInsert(stack));
             });
-        } else if (clickItem.getItem().canFitInsideContainerItems() && canAdd(clickItem)) {
+        } else if (clickItem.canFitInsideContainerItems() && canAdd(clickItem)) {
             // 否则，放入菜谱
             int addCount = add(binder, clickItem, true);
             if (addCount > 0) {
@@ -223,7 +203,7 @@ public class RecipeBinderItem extends Item {
     }
 
     private static int add(ItemStack binder, ItemStack recipe, boolean simulate) {
-        if (recipe.isEmpty() || !recipe.getItem().canFitInsideContainerItems() || !canAdd(recipe)) {
+        if (recipe.isEmpty() || !recipe.canFitInsideContainerItems() || !canAdd(recipe)) {
             return 0;
         }
         int totalCount = recipe.getCount();
@@ -256,13 +236,13 @@ public class RecipeBinderItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         ItemStack selected = getSelectedRecipeStack(stack);
         if (!selected.isEmpty()) {
-            tooltip.add(Component.translatable("tooltip.kaleidoscope_cookery.recipe_binder.selected", selected.getHoverName())
+            tooltip.accept(Component.translatable("tooltip.kaleidoscope_cookery.recipe_binder.selected", selected.getHoverName())
                     .withStyle(ChatFormatting.GOLD));
         }
-        tooltip.add(Component.translatable("tooltip.kaleidoscope_cookery.recipe_binder")
+        tooltip.accept(Component.translatable("tooltip.kaleidoscope_cookery.recipe_binder")
                 .withStyle(ChatFormatting.GRAY));
     }
 }

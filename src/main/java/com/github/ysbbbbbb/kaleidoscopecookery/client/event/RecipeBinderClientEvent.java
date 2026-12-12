@@ -10,14 +10,14 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.HitResult;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.client.event.ScreenEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 
-@Mod.EventBusSubscriber(value = Dist.CLIENT, modid = KaleidoscopeCookery.MOD_ID)
+@EventBusSubscriber(value = Dist.CLIENT, modid = KaleidoscopeCookery.MOD_ID)
 public class RecipeBinderClientEvent {
     @SubscribeEvent
     public static void onInteractionKeyMappingTriggered(InputEvent.InteractionKeyMappingTriggered event) {
@@ -73,7 +73,7 @@ public class RecipeBinderClientEvent {
         if (player == null || mc.screen != null) {
             return;
         }
-        double delta = event.getScrollDelta();
+        double delta = event.getScrollDeltaY();
         if (delta > 0) {
             RecipeBinderOverlay.scroll(player, -1);
             event.setCanceled(true);
@@ -84,16 +84,14 @@ public class RecipeBinderClientEvent {
     }
 
     @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase == TickEvent.Phase.END) {
-            RecipeBinderOverlay.tick();
-        }
+    public static void onClientTick(ClientTickEvent.Post event) {
+        RecipeBinderOverlay.tick();
     }
 
     @SubscribeEvent
     public static void onScreenOpening(ScreenEvent.Opening event) {
         // 打开选取界面后，ESC 退出
-        if (RecipeBinderOverlay.isOpen() && event.getScreen() instanceof PauseScreen) {
+        if (RecipeBinderOverlay.isOpen() && event.getNewScreen() instanceof PauseScreen) {
             RecipeBinderOverlay.close(Minecraft.getInstance().player, true);
             event.setCanceled(true);
         }

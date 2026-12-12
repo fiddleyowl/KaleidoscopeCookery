@@ -3,8 +3,8 @@ package com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser;
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockSource;
 import net.minecraft.core.Direction;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.BlockItem;
@@ -17,9 +17,9 @@ public class FruitBasketDispenseBehavior extends OptionalDispenseItemBehavior {
     @Override
     protected @NotNull ItemStack execute(BlockSource source, ItemStack stack) {
         this.setSuccess(false);
-        ServerLevel level = source.getLevel();
-        Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);
-        BlockPos placePos = source.getPos().relative(facing);
+        ServerLevel level = source.level();
+        Direction facing = source.state().getValue(DispenserBlock.FACING);
+        BlockPos placePos = source.pos().relative(facing);
         if (stack.is(ModItems.FRUIT_BASKET.get()) && stack.getItem() instanceof BlockItem blockItem) {
             try {
                 Direction placeDirection = facing.getAxis() == Direction.Axis.Y ? Direction.NORTH : facing;

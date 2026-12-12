@@ -8,23 +8,30 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Unit;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.List;
 
-public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRenderer<RedLanternStringAnchorBlockEntity> {
-    private static final ResourceLocation LANTERN_TEXTURE = new ResourceLocation(KaleidoscopeCookery.MOD_ID, "textures/entity/red_lantern.png");
+public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRenderer<RedLanternStringAnchorBlockEntity, RedLanternStringAnchorBlockEntityRenderer.State> {
+    private static final Identifier LANTERN_TEXTURE = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "textures/entity/red_lantern.png");
 
     private static final float ROPE_HALF_WIDTH = 0.05F;
     private static final float LANTERN_SCALE = 1F;
@@ -36,7 +43,12 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
     }
 
     @Override
-    public boolean shouldRenderOffScreen(RedLanternStringAnchorBlockEntity blockEntity) {
+    public AABB getRenderBoundingBox(RedLanternStringAnchorBlockEntity blockEntity) {
+        return blockEntity.getRenderBoundingBox();
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen() {
         return true;
     }
 
@@ -46,46 +58,60 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
     }
 
     @Override
-    public void render(RedLanternStringAnchorBlockEntity anchor, float partialTick, PoseStack poseStack,
-                       MultiBufferSource buffer, int packedLight, int packedOverlay) {
+    public State createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public void extractRenderState(RedLanternStringAnchorBlockEntity anchor, State state, float partialTick,
+                                   Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(anchor, state, partialTick, cameraPosition, breakProgress);
         Level level = anchor.getLevel();
         if (level == null || anchor.getOutgoing().isEmpty()) {
             return;
         }
 
-        Vec3 offset = anchor.getAttachOffset();
+        state.offset = anchor.getAttachOffset();
         Vec3 startWorld = anchor.getWorldAttachPoint();
-        float time = level.getGameTime() + partialTick;
-
-        poseStack.pushPose();
-        poseStack.translate(offset.x, offset.y, offset.z);
+        state.time = level.getGameTime() + partialTick;
 
         for (RedLanternStringAnchorBlockEntity.OutgoingConnection conn : anchor.getOutgoing()) {
             LanternStringCurve curve = conn.getOrComputeCurve(level, startWorld);
-            this.renderLeashRope(level, startWorld, curve.getPoints(), poseStack, buffer);
-            this.renderLanterns(curve.getLanternPositions(), time, poseStack, buffer, packedOverlay);
+            Vec3[] points = curve.getPoints();
+            int[] lights = new int[points.length];
+            for (int i = 0; i < points.length; i++) {
+                lights[i] = LevelRenderer.getLightCoords(level, BlockPos.containing(startWorld.add(points[i])));
+            }
+            state.connections.add(new Connection(curve, lights));
+        }
+    }
+
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        poseStack.pushPose();
+        poseStack.translate(state.offset.x, state.offset.y, state.offset.z);
+
+        for (Connection conn : state.connections) {
+            collector.submitCustomGeometry(poseStack, RenderTypes.leash(), (pose, consumer) ->
+                    renderLeashRope(conn.curve.getPoints(), conn.lights, pose.pose(), consumer));
+            this.renderLanterns(conn.curve.getLanternPositions(), state.time, poseStack, collector);
         }
 
         poseStack.popPose();
     }
 
     /**
-     * 用原版拴绳 RenderType.leash()（TRIANGLE_STRIP）绘制交叉双面悬链绳索。
+     * 用原版拴绳 RenderTypes.leash()（TRIANGLE_STRIP）绘制交叉双面悬链绳索。
      * 每条带首尾加退化顶点，保证多条连接共用同一个 buffer 时绝不互相拉丝。
      */
-    private void renderLeashRope(Level level, Vec3 startWorld, Vec3[] points, PoseStack poseStack, MultiBufferSource buffer) {
+    private static void renderLeashRope(Vec3[] points, int[] lights, Matrix4f matrix, VertexConsumer consumer) {
         if (points.length < 2) {
             return;
         }
-        VertexConsumer consumer = buffer.getBuffer(RenderType.leash());
-        Matrix4f matrix = poseStack.last().pose();
-
-        int[] lights = new int[points.length];
         float[] sideXs = new float[points.length];
         float[] sideZs = new float[points.length];
 
         for (int i = 0; i < points.length; i++) {
-            lights[i] = LevelRenderer.getLightColor(level, BlockPos.containing(startWorld.add(points[i])));
             Vec3 pPrev = points[Math.max(0, i - 1)];
             Vec3 pNext = points[Math.min(points.length - 1, i + 1)];
             float dx = (float) (pNext.x - pPrev.x);
@@ -131,22 +157,21 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
 
             if (i == 0) {
                 // 开头退化顶点，断开与上一条 strip 的连接
-                consumer.vertex(matrix, px - ox, py - oy, pz - oz).color(r, g, b, 1.0F).uv2(light).endVertex();
+                consumer.addVertex(matrix, px - ox, py - oy, pz - oz).setColor(r, g, b, 1.0F).setLight(light);
             }
-            consumer.vertex(matrix, px - ox, py - oy, pz - oz).color(r, g, b, 1.0F).uv2(light).endVertex();
-            consumer.vertex(matrix, px + ox, py + oy, pz + oz).color(r, g, b, 1.0F).uv2(light).endVertex();
+            consumer.addVertex(matrix, px - ox, py - oy, pz - oz).setColor(r, g, b, 1.0F).setLight(light);
+            consumer.addVertex(matrix, px + ox, py + oy, pz + oz).setColor(r, g, b, 1.0F).setLight(light);
             if (i == points.length - 1) {
                 // 结尾退化顶点，断开与下一条 strip 的连接
-                consumer.vertex(matrix, px + ox, py + oy, pz + oz).color(r, g, b, 1.0F).uv2(light).endVertex();
+                consumer.addVertex(matrix, px + ox, py + oy, pz + oz).setColor(r, g, b, 1.0F).setLight(light);
             }
         }
     }
 
-    private void renderLanterns(List<Vec3> positions, float time, PoseStack poseStack, MultiBufferSource buffer, int packedOverlay) {
+    private void renderLanterns(List<Vec3> positions, float time, PoseStack poseStack, SubmitNodeCollector collector) {
         if (positions.isEmpty()) {
             return;
         }
-        VertexConsumer consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(LANTERN_TEXTURE));
         for (int i = 0; i < positions.size(); i++) {
             Vec3 pos = positions.get(i);
             float sway = Mth.sin(time * 0.06F + i * 1.3F) * 2.5F;
@@ -160,8 +185,18 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
             poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
             poseStack.translate(0.0, -8.5 / 16.0, 0.0);
 
-            this.lanternModel.renderToBuffer(poseStack, consumer, LightTexture.FULL_BRIGHT, packedOverlay, 1.0F, 1.0F, 1.0F, 1.0F);
+            collector.submitModel(this.lanternModel, Unit.INSTANCE, poseStack, LANTERN_TEXTURE,
+                    LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0, null);
             poseStack.popPose();
         }
+    }
+
+    private record Connection(LanternStringCurve curve, int[] lights) {
+    }
+
+    public static final class State extends BlockEntityRenderState {
+        private final List<Connection> connections = new ArrayList<>();
+        private Vec3 offset = Vec3.ZERO;
+        private float time;
     }
 }

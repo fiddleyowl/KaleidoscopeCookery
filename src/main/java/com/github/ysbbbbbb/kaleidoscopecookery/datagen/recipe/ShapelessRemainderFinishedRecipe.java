@@ -1,49 +1,35 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.datagen.recipe;
 
-import com.github.ysbbbbbb.kaleidoscopecookery.init.ModRecipes;
-import com.google.gson.JsonObject;
-import net.minecraft.data.recipes.FinishedRecipe;
-import net.minecraft.resources.ResourceLocation;
+import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.ShapelessRemainderRecipe;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraftforge.registries.ForgeRegistries;
-
-import javax.annotation.Nullable;
-import java.util.Objects;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import org.jspecify.annotations.Nullable;
 
 public record ShapelessRemainderFinishedRecipe(
-        FinishedRecipe delegate,
+        RecipeOutput delegate,
         Item remainder,
         int remainderCount
-) implements FinishedRecipe {
+) implements RecipeOutput {
     @Override
-    public void serializeRecipeData(JsonObject json) {
-        delegate.serializeRecipeData(json);
-        JsonObject remainderJson = new JsonObject();
-        remainderJson.addProperty("item", Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(remainder)).toString());
-        json.add("remainder", remainderJson);
-        json.addProperty("remainder_count", remainderCount);
+    public void accept(ResourceKey<Recipe<?>> id, Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition... conditions) {
+        delegate.accept(id, new ShapelessRemainderRecipe((ShapelessRecipe) recipe, new ItemStackTemplate(remainder), remainderCount),
+                advancement, conditions);
     }
 
     @Override
-    public ResourceLocation getId() {
-        return delegate.getId();
+    public Advancement.Builder advancement() {
+        return delegate.advancement();
     }
 
     @Override
-    public RecipeSerializer<?> getType() {
-        return ModRecipes.SHAPELESS_REMAINDER_SERIALIZER.get();
-    }
-
-    @Override
-    @Nullable
-    public JsonObject serializeAdvancement() {
-        return delegate.serializeAdvancement();
-    }
-
-    @Override
-    @Nullable
-    public ResourceLocation getAdvancementId() {
-        return delegate.getAdvancementId();
+    public void includeRootAdvancement() {
+        delegate.includeRootAdvancement();
     }
 }

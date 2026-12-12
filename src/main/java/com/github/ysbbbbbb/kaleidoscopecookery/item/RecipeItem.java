@@ -131,8 +131,7 @@ public class RecipeItem extends BlockItem {
         if (hasRecipe(itemInHand)) {
             return useRecipeOn(context, itemInHand);
         } else {
-            RecipeManager recipeManager = level.getRecipeManager();
-            return this.onRecordRecipe(level, player, blockEntity, recipeManager, itemInHand);
+            return this.onRecordRecipe(level, player, blockEntity, ModRecipes.getRecipeMap(level), itemInHand);
         }
     }
 
@@ -149,6 +148,7 @@ public class RecipeItem extends BlockItem {
             return InteractionResult.PASS;
         }
 
+        // 点击厨架时，触发掉落物品
         if (blockEntity instanceof KitchenShelfBlockEntity shelf) {
             RecipeRecord record = getRecipe(recipeStack);
             if (record != null && shelf.dispenseMatching(record.input())) {
@@ -162,13 +162,7 @@ public class RecipeItem extends BlockItem {
 
         Player player = context.getPlayer();
         if (player == null) {
-            return super.useOn(context);
-        }
-
-        if (hasRecipe(itemInHand)) {
-            return this.onPutRecipe(blockEntity, player, itemInHand);
-        } else {
-            return this.onRecordRecipe(level, player, blockEntity, ModRecipes.getRecipeMap(level), itemInHand);
+            return InteractionResult.PASS;
         }
         return onPutRecipe(blockEntity, player, recipeStack);
     }
@@ -300,7 +294,7 @@ public class RecipeItem extends BlockItem {
                 return InteractionResult.PASS;
             }
             ItemStack recordStack = itemInHand.split(1);
-            RecipeResult recipeResult = getPotRecipeResult(level, recipes, pot, inputs, recordStack);
+            RecipeResult recipeResult = getPotRecipeResult(level, recipes, pot, inputs);
             setRecipe(recordStack, new RecipeRecord(inputs, recipeResult.output(), POT, recipeResult.flexRecipe()));
             ItemUtils.getItemToLivingEntity(player, recordStack);
             return InteractionResult.SUCCESS;
@@ -312,7 +306,7 @@ public class RecipeItem extends BlockItem {
                 return InteractionResult.PASS;
             }
             ItemStack recordStack = itemInHand.split(1);
-            RecipeResult recipeResult = getStockpotRecipeResult(level, recipes, stockpot, inputs, recordStack);
+            RecipeResult recipeResult = getStockpotRecipeResult(level, recipes, stockpot, inputs);
             setRecipe(recordStack, new RecipeRecord(inputs, recipeResult.output(), STOCKPOT, recipeResult.flexRecipe()));
             ItemUtils.getItemToLivingEntity(player, recordStack);
             return InteractionResult.SUCCESS;
@@ -322,7 +316,7 @@ public class RecipeItem extends BlockItem {
     }
 
     private RecipeResult getPotRecipeResult(Level level, RecipeMap recipes, PotBlockEntity pot,
-                                            List<ItemStack> inputs, ItemStack recordStack) {
+                                            List<ItemStack> inputs) {
         var container = pot.getContainer();
         var potRecipe = recipes.getRecipesFor(ModRecipes.POT_RECIPE, container, level).findFirst();
         if (potRecipe.isPresent()) {
@@ -335,7 +329,7 @@ public class RecipeItem extends BlockItem {
         if (flexPotRecipe.isPresent()) {
             var recipe = flexPotRecipe.get();
             ItemStack result = recipe.value().assemble(container);
-            setQuality(level, inputs, recipe.value().ingredients(), recipe.id().identifier(), result, recordStack);
+            applyFlexOutputCount(level, inputs, recipe.value().ingredients(), recipe.id().identifier(), result, result.getMaxStackSize());
             return new RecipeResult(result, true);
         }
 
@@ -344,7 +338,7 @@ public class RecipeItem extends BlockItem {
     }
 
     private RecipeResult getStockpotRecipeResult(Level level, RecipeMap recipes, StockpotBlockEntity stockpot,
-                                                 List<ItemStack> inputs, ItemStack recordStack) {
+                                                 List<ItemStack> inputs) {
         var container = stockpot.getInput();
         var stockpotRecipe = recipes.getRecipesFor(ModRecipes.STOCKPOT_RECIPE, container, level).findFirst();
         if (stockpotRecipe.isPresent()) {
@@ -357,15 +351,15 @@ public class RecipeItem extends BlockItem {
         if (flexStockpotRecipe.isPresent()) {
             var recipe = flexStockpotRecipe.get();
             ItemStack result = recipe.value().assemble(container);
-            setQuality(level, inputs, recipe.value().ingredients(), recipe.id().identifier(), result, recordStack);
+            applyFlexOutputCount(level, inputs, recipe.value().ingredients(), recipe.id().identifier(), result, StockpotBlockEntity.MAX_TAKEOUT_COUNT);
             return new RecipeResult(result, true);
         }
 
         return new RecipeResult(Items.SUSPICIOUS_STEW.getDefaultInstance(), false);
     }
 
-    private void setQuality(Level level, List<ItemStack> inputs, List<Ingredient> ingredients,
-                            Identifier recipeId, ItemStack result, ItemStack recordStack) {
+    private void applyFlexOutputCount(Level level, List<ItemStack> inputs, List<Ingredient> ingredients,
+                                      Identifier recipeId, ItemStack result, int maxCount) {
         if (level instanceof ServerLevel serverLevel) {
             Quality quality = QualityEvaluator.evaluate(inputs, ingredients, recipeId, serverLevel.getSeed());
             int count = Math.min(result.getCount() * quality.getOutputMultiplier(), maxCount);

@@ -150,14 +150,6 @@ public class ShapedRecipeProvider extends ModRecipeProvider {
                 .unlockedBy("has_ingot_iron", has(Items.IRON_INGOT))
                 .save(consumer);
 
-        shaped(RecipeCategory.DECORATIONS, ModItems.STOCKPOT_LID.get())
-                .pattern(" B ")
-                .pattern("III")
-                .define('B', Items.BRICK)
-                .define('I', Tags.Items.INGOTS_IRON)
-                .unlockedBy("has_ingot_iron", has(Items.IRON_INGOT))
-                .save(consumer);
-
         shaped(RecipeCategory.DECORATIONS, ModItems.ENAMEL_BASIN.get())
                 .pattern("O")
                 .pattern("I")
@@ -267,6 +259,16 @@ public class ShapedRecipeProvider extends ModRecipeProvider {
                 .pattern("PP")
                 .define('P', Items.PAPER)
                 .unlockedBy("has_paper", has(Items.PAPER))
+                .save(consumer);
+
+        shaped(RecipeCategory.TOOLS, ModItems.RECIPE_BINDER.get())
+                .pattern("SB")
+                .pattern("IB")
+                .pattern("SB")
+                .define('S', Items.STRING)
+                .define('I', Items.IRON_NUGGET)
+                .define('B', Items.BOOK)
+                .unlockedBy("has_book", has(Items.BOOK))
                 .save(consumer);
 
         shaped(RecipeCategory.TOOLS, ModItems.STEAMER.get())

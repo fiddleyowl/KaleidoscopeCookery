@@ -225,6 +225,17 @@ public class BlockStateGenerator {
 
         longBench(ModBlocks.LONG_BENCH);
         simpleBlock(ModBlocks.RED_LANTERN.get(), modLoc("block/red_lantern"));
+        forAllStates(ModBlocks.RED_LANTERN_STRING_ANCHOR.get(), state -> {
+            Direction facing = state.getValue(BlockStateProperties.FACING);
+            Variant model = new Variant(modLoc("block/red_lantern_string_anchor"));
+            if (facing == Direction.UP) {
+                return model;
+            }
+            if (facing == Direction.DOWN) {
+                return model.withXRot(Quadrant.R180);
+            }
+            return model.withXRot(Quadrant.R90).withYRot(Quadrant.values()[((int) facing.toYRot() + 180) % 360 / 90]);
+        });
 
         table(ModBlocks.TABLE_OAK, "oak");
         table(ModBlocks.TABLE_SPRUCE, "spruce");
@@ -303,16 +314,15 @@ public class BlockStateGenerator {
             }
         });
 
-        ModelFile herculesHamBatEmpty = models().getBuilder("hercules_ham_bat_empty")
-                .texture("particle", modLoc("block/hercules_ham_bat"));
+        Identifier herculesHamBatEmpty = ModelTemplates.PARTICLE_ONLY.create(modLoc("block/hercules_ham_bat_empty"),
+                TextureMapping.particle(new Material(modLoc("block/hercules_ham_bat"))), models.modelOutput);
         horizontalBlock(ModBlocks.HERCULES_HAM_BAT.get(), blockState -> {
             if (blockState.getValue(FoodBiteThreeByThreeBlock.PART) != NinePart.CENTER) {
                 return herculesHamBatEmpty;
             }
             if (blockState.getBlock() instanceof FoodBiteBlock foodBiteBlock) {
                 int bites = blockState.getValue(foodBiteBlock.getBites());
-                ResourceLocation texture = modLoc("block/food/hercules_ham_bat/hercules_ham_bat_%d".formatted(bites));
-                return new ModelFile.UncheckedModelFile(texture);
+                return modLoc("block/food/hercules_ham_bat/hercules_ham_bat_%d".formatted(bites));
             }
             return herculesHamBatEmpty;
         });

@@ -5,15 +5,15 @@ import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeItem;
 import com.google.common.collect.Lists;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.items.IItemHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nullable;
-import java.util.ArrayList;
 import java.util.List;
 
 public class ClientRecipeBinderTooltip implements ClientTooltipComponent {
@@ -44,7 +44,7 @@ public class ClientRecipeBinderTooltip implements ClientTooltipComponent {
     }
 
     @Override
-    public int getHeight() {
+    public int getHeight(Font font) {
         if (emptyTip != null) {
             return 10;
         }
@@ -62,9 +62,9 @@ public class ClientRecipeBinderTooltip implements ClientTooltipComponent {
     }
 
     @Override
-    public void renderImage(Font font, int pX, int pY, GuiGraphics guiGraphics) {
+    public void extractImage(Font font, int pX, int pY, int width, int height, GuiGraphicsExtractor guiGraphics) {
         if (emptyTip != null) {
-            guiGraphics.drawString(font, emptyTip, pX, pY, ChatFormatting.GRAY.getColor());
+            guiGraphics.text(font, emptyTip, pX, pY, ARGB.opaque(ChatFormatting.GRAY.getColor()));
             return;
         }
         for (int i = 0; i < entries.size(); i++) {
@@ -73,9 +73,9 @@ public class ClientRecipeBinderTooltip implements ClientTooltipComponent {
             int yOffset = pY + (i / COLUMNS) * CELL_SIZE;
             if (entry.selected()) {
                 guiGraphics.fill(xOffset - 1, yOffset - 1, xOffset + 17, yOffset + 17, SELECTED_BG_COLOR);
-                guiGraphics.renderOutline(xOffset - 1, yOffset - 1, 18, 18, SELECTED_BORDER_COLOR);
+                guiGraphics.outline(xOffset - 1, yOffset - 1, 18, 18, SELECTED_BORDER_COLOR);
             }
-            guiGraphics.renderFakeItem(entry.output(), xOffset, yOffset);
+            guiGraphics.fakeItem(entry.output(), xOffset, yOffset);
         }
     }
 

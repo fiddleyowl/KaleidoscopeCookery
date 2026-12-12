@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "kaleidoscope_cookery:pan_seared_monster_meat"
-            ]
+            "items": "kaleidoscope_cookery:pan_seared_monster_meat"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_pan_seared_monster_meat",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_pan_seared_monster_meat"
     ]
   ],
   "rewards": {
     "recipes": [
       "kaleidoscope_cookery:hercules_ham_bat"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

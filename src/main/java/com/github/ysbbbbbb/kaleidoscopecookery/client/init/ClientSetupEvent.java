@@ -124,6 +124,7 @@ public class ClientSetupEvent {
         event.registerAbove(CROSSHAIR, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "trash_can_overlay"), new TrashCanOverlay());
         event.registerAbove(CROSSHAIR, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "steamer_overlay"), new SteamerOverlay());
         event.registerAbove(CROSSHAIR, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "kitchen_shelf_overlay"), new KitchenShelfOverlay());
+        event.registerAbove(CROSSHAIR, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "recipe_binder_overlay"), new RecipeBinderOverlay());
     }
 
     @SubscribeEvent
@@ -137,16 +138,14 @@ public class ClientSetupEvent {
     public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
         // LiftBlockItem - 举起姿势
         event.registerItem(new IClientItemExtensions() {
-            private final HumanoidModel.ArmPose liftPose = CustomArmPose.LIFT_POSE.getValue();
-
             @Override
             public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
                 if (!stack.isEmpty()) {
-                    return liftPose;
+                    return stack.is(ModItems.HERCULES_HAM_BAT.get()) ? CustomArmPose.TWO_HAND_LIFT_POSE.getValue() : CustomArmPose.LIFT_POSE.getValue();
                 }
                 return HumanoidModel.ArmPose.EMPTY;
             }
-        }, ModItems.COLD_CUT_HAM_SLICES.get());
+        }, ModItems.COLD_CUT_HAM_SLICES.get(), ModItems.HERCULES_HAM_BAT.get());
 
         // StrawHatItem - 草帽模型
         event.registerItem(new IClientItemExtensions() {
@@ -195,7 +194,7 @@ public class ClientSetupEvent {
 
     public enum ItemModelProperty implements RangeSelectItemModelProperty {
         HAS_OIL(KitchenShovelItem.HAS_OIL_PROPERTY),
-        USING(StockpotLidItem.USING_PROPERTY),
+        RECIPE_BINDER_STATE(RecipeBinderItem.RECIPE_BINDER_STATE_PROPERTY),
         PULL(RawDoughItem.PULL_PROPERTY),
         HAS_RECIPE(RecipeItem.HAS_RECIPE_PROPERTY),
         HAS_ITEMS(TransmutationLunchBagItem.HAS_ITEMS_PROPERTY);
@@ -219,7 +218,7 @@ public class ClientSetupEvent {
                 case HAS_OIL -> stack.is(ModItems.KITCHEN_SHOVEL.get())
                         ? KitchenShovelItem.getTexture(stack, level, entity, seed)
                         : OilPotItem.getTexture(stack, level, entity, seed);
-                case USING -> StockpotLidItem.getTexture(stack, level, entity, seed);
+                case RECIPE_BINDER_STATE -> RecipeBinderItem.getTexture(stack, level, entity, seed);
                 case PULL -> RawDoughItem.getTexture(stack, level, entity, seed);
                 case HAS_RECIPE -> RecipeItem.getTexture(stack, level, entity, seed);
                 case HAS_ITEMS -> stack.is(ModItems.TRANSMUTATION_LUNCH_BAG.get())

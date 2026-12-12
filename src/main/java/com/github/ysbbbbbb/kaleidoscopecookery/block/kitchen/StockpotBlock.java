@@ -10,10 +10,14 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -37,6 +41,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
@@ -119,6 +124,59 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
     }
 
     @Override
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
+        if (!level.isClientSide() && !oldState.is(state.getBlock())) {
+            this.updatePoweredState(state, level, pos);
+        }
+    }
+
+    @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean isMoving) {
+        if (!level.isClientSide()) {
+            this.updatePoweredState(state, level, pos);
+        }
+    }
+
+    private void updatePoweredState(BlockState state, Level level, BlockPos pos) {
+        boolean powered = level.hasNeighborSignal(pos);
+        if (powered != state.getValue(POWERED)) {
+            boolean newHasLid = !powered;
+            boolean lidChanged = state.getValue(HAS_LID) != newHasLid;
+            BlockState newState = state
+                    .setValue(POWERED, powered)
+                    .setValue(HAS_LID, newHasLid);
+            level.setBlock(pos, newState, Block.UPDATE_ALL);
+
+            if (lidChanged) {
+                SoundEvent sound = newHasLid ? SoundEvents.LANTERN_PLACE : SoundEvents.LANTERN_BREAK;
+                level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.5F, 0.5F);
+            }
+        }
+    }
+
+    @Override
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
+                             InsideBlockEffectApplier effectApplier, boolean isPrecise) {
+        if (level.isClientSide()) {
+            return;
+        }
+        if (!(entity instanceof ItemEntity itemEntity) || itemEntity.isRemoved()) {
+            return;
+        }
+        ItemStack stack = itemEntity.getItem();
+        if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot)) {
+            return;
+        }
+        if (stockpot.absorbIngredient(level, stack)) {
+            if (stack.isEmpty()) {
+                itemEntity.discard();
+            } else {
+                itemEntity.setItem(stack);
+            }
+        }
+    }
+
+    @Override
     public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (hand != InteractionHand.MAIN_HAND) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
@@ -135,7 +193,7 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
                 && stockpot.removeIngredient(level, player)) {
                 return InteractionResult.SUCCESS;
             }
-            return InteractionResult.PASS;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
 
         // 非潜行 + 空手：若开盖 + 已完成 + 无容器则优先取出成品，否则切换锅盖开/关
@@ -151,12 +209,12 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
             if (stockpot.onLitClick(level, player, mainHandItem)) {
                 return InteractionResult.SUCCESS;
             }
-            return InteractionResult.PASS;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
 
         // 非潜行 + 手持物品：盖着盖子时不做操作
         if (stockpot.hasLid()) {
-            return InteractionResult.PASS;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         // 加入汤底
         if (stockpot.addSoupBase(level, player, mainHandItem)) {
@@ -236,7 +294,7 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
         if (level.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot) {
             return switch (stockpot.getStatus()) {
                 case IStockpot.PUT_INGREDIENT -> 1 + stockpot.countIngredients();

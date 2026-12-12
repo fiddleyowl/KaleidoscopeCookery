@@ -51,6 +51,9 @@ public class ModRecipes {
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<RiceBowlRecipe>> RICE_BOWL_SERIALIZER =
             RECIPE_SERIALIZERS.register("rice_bowl", () -> new RecipeSerializer<>(
                     RiceBowlRecipeSerializer.CODEC, RiceBowlRecipeSerializer.STREAM_CODEC));
+    public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ShapelessRemainderRecipe>> SHAPELESS_REMAINDER_SERIALIZER =
+            RECIPE_SERIALIZERS.register("shapeless_remainder", () -> new RecipeSerializer<>(
+                    ShapelessRemainderRecipeSerializer.CODEC, ShapelessRemainderRecipeSerializer.STREAM_CODEC));
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BambooTrayRecipe>> BAMBOO_TRAY_SERIALIZER =
             RECIPE_SERIALIZERS.register("bamboo_tray", () -> new RecipeSerializer<>(
                     BambooTrayRecipeSerializer.CODEC, BambooTrayRecipeSerializer.STREAM_CODEC));

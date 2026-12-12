@@ -6,6 +6,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.PlateRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.TeacupRegistry;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeBinderItem;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
@@ -72,6 +73,8 @@ public class ItemModelGenerator extends ModelProvider {
         basicItem(ModItems.TEA_EGG.get());
         basicItem(ModItems.SCARECROW.get());
         basicItem(ModItems.TEA_BANNER.get());
+        basicItem(ModItems.RED_LANTERN.get());
+        basicItem(ModItems.RED_LANTERN_STRING.get());
         basicItem(ModItems.TOMATO.get());
         basicItem(ModItems.SCRAMBLE_EGG_WITH_TOMATOES.get());
         basicItem(ModItems.SCRAMBLE_EGG_WITH_TOMATOES_RICE_BOWL.get());
@@ -194,12 +197,6 @@ public class ItemModelGenerator extends ModelProvider {
         rangeModel(shovel, ItemModelProperty.HAS_OIL,
                 new RangeEntry(0, shovelNoOil), new RangeEntry(1, shovelHasOil));
 
-        Identifier stockpotLid = BuiltInRegistries.ITEM.getKey(ModItems.STOCKPOT_LID.get());
-        Identifier normal = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "item/stockpot_lid_normal");
-        Identifier using = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "item/stockpot_lid_using");
-        rangeModel(stockpotLid, ItemModelProperty.USING,
-                new RangeEntry(0, normal), new RangeEntry(1, using));
-
         Identifier oilPot = BuiltInRegistries.ITEM.getKey(ModItems.OIL_POT.get());
         if (oilPot != null) {
             Identifier potNoOil = basicItem(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "pot_no_oil"));
@@ -215,6 +212,12 @@ public class ItemModelGenerator extends ModelProvider {
             rangeModel(recipeItem, ItemModelProperty.HAS_RECIPE,
                     new RangeEntry(0, noRecipe), new RangeEntry(1, hasRecipe));
         }
+
+        Identifier recipeBinder = BuiltInRegistries.ITEM.getKey(ModItems.RECIPE_BINDER.get());
+        rangeModel(recipeBinder, ItemModelProperty.RECIPE_BINDER_STATE,
+                new RangeEntry(RecipeBinderItem.NORMAL, basicItem(modLoc("recipe_binder_normal"))),
+                new RangeEntry(RecipeBinderItem.OPEN, basicItem(modLoc("recipe_binder_open"))),
+                new RangeEntry(RecipeBinderItem.SELECTED, basicItem(modLoc("recipe_binder_selected"))));
 
         Identifier bagItem = BuiltInRegistries.ITEM.getKey(ModItems.TRANSMUTATION_LUNCH_BAG.get());
         if (bagItem != null) {
@@ -320,6 +323,14 @@ public class ItemModelGenerator extends ModelProvider {
                 plainModel(parentModel(modLoc("cold_cut_ham_slices"), blockColdCutHamSlices)),
                 when(ItemDisplayContext.GUI, flatColdCutHamSlices),
                 when(ItemDisplayContext.FIXED, flatColdCutHamSlices)));
+
+        ItemModel.Unbaked flatHerculesHamBat = plainModel(basicItem(modLoc("hercules_ham_bat_gui")));
+        Identifier handheldHerculesHamBat = modLoc("item/hercules_ham_bat_handheld");
+        registerClientItem(modLoc("hercules_ham_bat"), select(new DisplayContext(),
+                plainModel(parentModel(modLoc("hercules_ham_bat"), handheldHerculesHamBat)),
+                when(ItemDisplayContext.GUI, flatHerculesHamBat),
+                when(ItemDisplayContext.FIXED, flatHerculesHamBat),
+                when(ItemDisplayContext.GROUND, flatHerculesHamBat)));
 
         ItemModel.Unbaked teapotItem = plainModel(basicItem(modLoc("teapot_gui"), modLoc("item/teapot")));
         Identifier teapotBlock = modLoc("item/teapot_3d");

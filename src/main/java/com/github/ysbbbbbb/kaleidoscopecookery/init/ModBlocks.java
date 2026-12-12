@@ -98,6 +98,7 @@ public class ModBlocks {
 
     public static DeferredBlock<Block> LONG_BENCH = BLOCKS.registerBlock("long_bench", LongBenchBlock::new);
     public static DeferredBlock<Block> RED_LANTERN = BLOCKS.registerBlock("red_lantern", RedLanternBlock::new);
+    public static DeferredBlock<Block> RED_LANTERN_STRING_ANCHOR = BLOCKS.registerBlock("red_lantern_string_anchor", RedLanternStringAnchorBlock::new);
     public static DeferredBlock<Block> EIGHT_IMMORTALS_TABLE = BLOCKS.registerBlock("eight_immortals_table", EightImmortalsTableBlock::new);
 
     public static DeferredBlock<Block> CANDIED_GLOW_BERRY_SKEWER_UPRIGHT = candiedSkewer(
@@ -151,8 +152,13 @@ public class ModBlocks {
     );
 
     public static DeferredBlock<Block> COLD_CUT_HAM_SLICES = BLOCKS.registerBlock(
-            "cold_cut_ham_slices", properties -> new FoodBiteThreeByThreeBlock(
+            "cold_cut_ham_slices", properties -> new ColdCutHamSlicesBlock(
             properties, ModFoods.COLD_CUT_HAM_SLICES_BLOCK, 8, null
+    ));
+
+    public static DeferredBlock<Block> HERCULES_HAM_BAT = BLOCKS.registerBlock(
+            "hercules_ham_bat", properties -> new FoodBiteThreeByThreeBlock(
+            properties, ModFoods.HERCULES_HAM_BAT_BLOCK, 8, null
     ));
 
     public static DeferredBlock<Block> BAMBOO_TUBE_RICE = BLOCKS.registerBlock(
@@ -205,6 +211,9 @@ public class ModBlocks {
     public static Supplier<BlockEntityType<TeaBannerBlockEntity>> TEA_BANNER_BE = BLOCK_ENTITIES.register("tea_banner",
             () -> new BlockEntityType<>(TeaBannerBlockEntity::new, TEA_BANNER.get()));
 
+    public static Supplier<BlockEntityType<RedLanternStringAnchorBlockEntity>> RED_LANTERN_STRING_ANCHOR_BE = BLOCK_ENTITIES.register("red_lantern_string_anchor",
+            () -> new BlockEntityType<>(RedLanternStringAnchorBlockEntity::new, RED_LANTERN_STRING_ANCHOR.get()));
+
     public static Supplier<BlockEntityType<SteamerBlockEntity>> STEAMER_BE = BLOCK_ENTITIES.register("steamer",
             () -> new BlockEntityType<>(SteamerBlockEntity::new, STEAMER.get()));
 
@@ -217,8 +226,8 @@ public class ModBlocks {
     public static Supplier<BlockEntityType<TrashCanBlockEntity>> TRASH_CAN_BE = BLOCK_ENTITIES.register("trash_can",
             () -> new BlockEntityType<>(TrashCanBlockEntity::new, TRASH_CAN.get()));
 
-    public static Supplier<BlockEntityType<FoodBiteThreeByThreeBlockEntity>> FOOD_BITE_THREE_BY_THREE_BE = BLOCK_ENTITIES.register("food_bite_three_by_three",
-            () -> new BlockEntityType<>(FoodBiteThreeByThreeBlockEntity::new, COLD_CUT_HAM_SLICES.get()));
+    public static Supplier<BlockEntityType<ColdCutHamSlicesBlockEntity>> COLD_CUT_HAM_SLICES_BE = BLOCK_ENTITIES.register("cold_cut_ham_slices",
+            () -> new BlockEntityType<>(ColdCutHamSlicesBlockEntity::new, COLD_CUT_HAM_SLICES.get()));
 
     public static Supplier<BlockEntityType<ChairBlockEntity>> CHAIR_BE = BLOCK_ENTITIES.register("chair", () -> new BlockEntityType<>(ChairBlockEntity::new,
             CHAIR_OAK.get(), CHAIR_SPRUCE.get(), CHAIR_ACACIA.get(), CHAIR_BAMBOO.get(),

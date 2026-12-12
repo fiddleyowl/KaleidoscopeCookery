@@ -189,18 +189,17 @@ public class TransmutationLunchBagItem extends Item {
         }
         ItemStackHandler items = getItems(bag);
         boolean consumedAny = false;
-        for (int i = 0; i < items.getSlots(); i++) {
-            ItemStack stackInSlot = items.getStackInSlot(i);
-            if (stackInSlot.isEmpty()) {
-                continue;
-            }
-
-            if (ItemUtils.isConsumableFood(stackInSlot)) {
-                while (!items.getStackInSlot(i).isEmpty() && entity instanceof Player player
-                       && player.getFoodData().getFoodLevel() < 20) {
-                    ItemStack consumed = items.extractItem(i, 1, false);
-                    consumeOne(consumed, level, entity);
-                    consumedAny = true;
+        if (entity instanceof Player player) {
+            if (!player.getFoodData().needsFood()) {
+                // 饱食度已满时，按顺序只喝一瓶药水
+                for (int i = 0; i < items.getSlots(); i++) {
+                    ItemStack stackInSlot = items.getStackInSlot(i);
+                    if (stackInSlot.is(Items.POTION)) {
+                        ItemStack consumed = items.extractItem(i, 1, false);
+                        consumeOne(consumed, level, entity);
+                        consumedAny = true;
+                        break;
+                    }
                 }
             } else {
                 // 饱食度未满时，按顺序消耗食物与药水，饱食度回满后立即停止
@@ -210,8 +209,7 @@ public class TransmutationLunchBagItem extends Item {
                         continue;
                     }
 
-                    FoodProperties foodProperties = stackInSlot.getItem().getFoodProperties(stackInSlot, entity);
-                    if (foodProperties != null) {
+                    if (ItemUtils.isConsumableFood(stackInSlot)) {
                         while (!items.getStackInSlot(i).isEmpty() && player.getFoodData().needsFood()) {
                             ItemStack consumed = items.extractItem(i, 1, false);
                             consumeOne(consumed, level, entity);

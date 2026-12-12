@@ -35,10 +35,22 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.event.DefaultDataComponentsBoundEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber(modid = KaleidoscopeCookery.MOD_ID)
 public class CommonRegistry {
+    private static boolean stockpotDispenserRegistered;
+
+    @SubscribeEvent
+    public static void onComponentsBound(DefaultDataComponentsBoundEvent event) {
+        // 汤底的展示物品栈需要等物品组件绑定后才能创建，重载数据包时避免重复包装发射器行为。
+        if (event.getUpdateCause() == DefaultDataComponentsBoundEvent.UpdateCause.SERVER_DATA_LOAD && !stockpotDispenserRegistered) {
+            StockpotDispenseBehavior.register();
+            stockpotDispenserRegistered = true;
+        }
+    }
+
     @SubscribeEvent
     public static void onSetupEvent(FMLCommonSetupEvent event) {
         event.enqueueWork(ModSoupBases::registerAll);
@@ -139,7 +151,6 @@ public class CommonRegistry {
         DispenserBlock.registerBehavior(ModItems.FRUIT_BASKET.get(), new FruitBasketDispenseBehavior());
 
         ChoppingBoardDispenseBehavior.register();
-        StockpotDispenseBehavior.register();
         PotDispenseBehavior.register();
     }
 }

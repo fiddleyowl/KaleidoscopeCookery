@@ -22,7 +22,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-public class FoodBiteThreeByThreeBlockEntityRender implements BlockEntityRenderer<FoodBiteThreeByThreeBlockEntity, FoodBiteThreeByThreeBlockEntityRender.State> {
+public class ColdCutHamSlicesBlockEntityRender implements BlockEntityRenderer<ColdCutHamSlicesBlockEntity, ColdCutHamSlicesBlockEntityRender.State> {
     private static final Identifier COLD_CUT_HAM_SLICES_TEXTURE = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "textures/block/cold_cut_ham_slices.png");
 
     private final ColdCutHamSlicesModel coldCutHamSlicesModel;
@@ -37,7 +37,7 @@ public class FoodBiteThreeByThreeBlockEntityRender implements BlockEntityRendere
     }
 
     @Override
-    public void extractRenderState(FoodBiteThreeByThreeBlockEntity be, State state, float partialTick,
+    public void extractRenderState(ColdCutHamSlicesBlockEntity be, State state, float partialTick,
                                    Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(be, state, partialTick, cameraPosition, breakProgress);
         BlockState blockState = be.getBlockState();
@@ -75,9 +75,9 @@ public class FoodBiteThreeByThreeBlockEntityRender implements BlockEntityRendere
     }
 
     @Override
-    public AABB getRenderBoundingBox(FoodBiteThreeByThreeBlockEntity blockEntity) {
+    public AABB getRenderBoundingBox(ColdCutHamSlicesBlockEntity blockEntity) {
         BlockPos pos = blockEntity.getBlockPos();
-        return getAABB(pos.offset(-3, 0, -3), pos.offset(3, 1, 3));
+        return getAABB(pos.offset(-3, 0, -3), pos.offset(3, 2, 3));
     }
 
     private static AABB getAABB(BlockPos pStart, BlockPos pEnd) {

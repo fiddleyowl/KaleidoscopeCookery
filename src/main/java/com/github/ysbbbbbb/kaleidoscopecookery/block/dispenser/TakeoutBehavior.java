@@ -4,8 +4,8 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.PotBlockEntit
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.StockpotBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockSource;
 import net.minecraft.core.Direction;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -13,20 +13,21 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import static com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.StockpotDispenseBehavior.DEFAULT_BEHAVIOR;
 
 public record TakeoutBehavior(@Nullable DispenseItemBehavior oldBehavior) implements DispenseItemBehavior {
     @Override
     public @NotNull ItemStack dispense(BlockSource source, @NotNull ItemStack stack) {
-        Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);
-        BlockPos potPos = source.getPos().relative(facing);
+        Direction facing = source.state().getValue(DispenserBlock.FACING);
+        BlockPos potPos = source.pos().relative(facing);
 
-        ServerLevel level = source.getLevel();
+        ServerLevel level = source.level();
         BlockEntity blockEntity = level.getBlockEntity(potPos);
 
         ItemStack product;
@@ -35,7 +36,7 @@ public record TakeoutBehavior(@Nullable DispenseItemBehavior oldBehavior) implem
         } else if (blockEntity instanceof PotBlockEntity pot) {
             product = pot.takeOutProductByDispenser(level, stack);
             if (product.isEmpty() && stack.is(TagMod.KITCHEN_SHOVEL)) {
-                level.levelEvent(LevelEvent.SOUND_DISPENSER_FAIL, source.getPos(), 0);
+                level.levelEvent(LevelEvent.SOUND_DISPENSER_FAIL, source.pos(), 0);
                 return stack;
             }
         } else {
@@ -47,13 +48,9 @@ public record TakeoutBehavior(@Nullable DispenseItemBehavior oldBehavior) implem
         }
 
         BlockPos targetPos = potPos.relative(facing);
-        ItemStack remaining = product;
-        BlockEntity target = level.getBlockEntity(targetPos);
-        if (target != null) {
-            remaining = target.getCapability(ForgeCapabilities.ITEM_HANDLER, facing.getOpposite())
-                    .map(handler -> ItemHandlerHelper.insertItemStacked(handler, product, false))
-                    .orElse(product);
-        }
+        var handler = level.getCapability(Capabilities.Item.BLOCK, targetPos, facing.getOpposite());
+        int inserted = ResourceHandlerUtil.insertStacking(handler, ItemResource.of(product), product.getCount(), null);
+        ItemStack remaining = product.copyWithCount(product.getCount() - inserted);
         if (!remaining.isEmpty()) {
             Block.popResource(level, targetPos, remaining);
         }
@@ -69,8 +66,8 @@ public record TakeoutBehavior(@Nullable DispenseItemBehavior oldBehavior) implem
     }
 
     private static void playSuccessEffects(BlockSource source, Direction facing) {
-        ServerLevel level = source.getLevel();
-        level.levelEvent(LevelEvent.SOUND_DISPENSER_DISPENSE, source.getPos(), 0);
-        level.levelEvent(LevelEvent.PARTICLES_SHOOT, source.getPos(), facing.get3DDataValue());
+        ServerLevel level = source.level();
+        level.levelEvent(LevelEvent.SOUND_DISPENSER_DISPENSE, source.pos(), 0);
+        level.levelEvent(LevelEvent.PARTICLES_SHOOT_SMOKE, source.pos(), facing.get3DDataValue());
     }
 }

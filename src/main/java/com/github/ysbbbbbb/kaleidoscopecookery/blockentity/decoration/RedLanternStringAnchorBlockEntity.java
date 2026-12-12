@@ -9,10 +9,6 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.NbtUtils;
-import net.minecraft.nbt.Tag;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -21,6 +17,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -86,7 +84,7 @@ public class RedLanternStringAnchorBlockEntity extends BaseBlockEntity {
         }
         OutgoingConnection conn = new OutgoingConnection(targetPos);
         this.outgoing.add(conn);
-        if (!this.level.isClientSide) {
+        if (!this.level.isClientSide()) {
             this.placeLightsForConnection(conn);
         }
         this.refresh();
@@ -114,7 +112,7 @@ public class RedLanternStringAnchorBlockEntity extends BaseBlockEntity {
             if (conn.targetPos.equals(targetPos)) {
                 it.remove();
                 this.clearLights(conn);
-                if (dropItem && this.level != null && !this.level.isClientSide) {
+                if (dropItem && this.level != null && !this.level.isClientSide()) {
                     this.dropLanternString(this.level, this.worldPosition);
                 }
                 removed = true;
@@ -122,7 +120,7 @@ public class RedLanternStringAnchorBlockEntity extends BaseBlockEntity {
             }
         }
         if (removed) {
-            if (this.level != null && !this.level.isClientSide && !this.removing && this.hasNoConnections()) {
+            if (this.level != null && !this.level.isClientSide() && !this.removing && this.hasNoConnections()) {
                 this.level.removeBlock(this.worldPosition, false);
             } else {
                 this.refresh();
@@ -135,7 +133,7 @@ public class RedLanternStringAnchorBlockEntity extends BaseBlockEntity {
      */
     public void removeIncoming(BlockPos originPos) {
         if (this.incoming.remove(originPos)) {
-            if (this.level != null && !this.level.isClientSide && !this.removing && this.hasNoConnections()) {
+            if (this.level != null && !this.level.isClientSide() && !this.removing && this.hasNoConnections()) {
                 this.level.removeBlock(this.worldPosition, false);
             } else {
                 this.refresh();
@@ -143,11 +141,17 @@ public class RedLanternStringAnchorBlockEntity extends BaseBlockEntity {
         }
     }
 
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        this.onAnchorRemoved();
+        super.preRemoveSideEffects(pos, state);
+    }
+
     /**
      * 当本锚点被破坏或附着方块消失时调用：断开所有关联连接、清理光源并掉落物品。
      */
     public void onAnchorRemoved() {
-        if (this.removing || this.level == null || this.level.isClientSide) {
+        if (this.removing || this.level == null || this.level.isClientSide()) {
             return;
         }
         this.removing = true;
@@ -178,7 +182,7 @@ public class RedLanternStringAnchorBlockEntity extends BaseBlockEntity {
     }
 
     private void placeLightsForConnection(OutgoingConnection conn) {
-        if (this.level == null || this.level.isClientSide) {
+        if (this.level == null || this.level.isClientSide()) {
             return;
         }
 
@@ -199,7 +203,7 @@ public class RedLanternStringAnchorBlockEntity extends BaseBlockEntity {
     }
 
     private void clearLights(OutgoingConnection conn) {
-        if (this.level == null || this.level.isClientSide) {
+        if (this.level == null || this.level.isClientSide()) {
             return;
         }
         for (BlockPos lightPos : conn.litBlocks) {
@@ -217,7 +221,6 @@ public class RedLanternStringAnchorBlockEntity extends BaseBlockEntity {
         return Vec3.atCenterOf(targetPos);
     }
 
-    @Override
     public AABB getRenderBoundingBox() {
         AABB box = new AABB(this.worldPosition);
         if (this.level == null || this.outgoing.isEmpty()) {
@@ -233,38 +236,32 @@ public class RedLanternStringAnchorBlockEntity extends BaseBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
-        ListTag outgoingList = new ListTag();
+        ValueOutput.ValueOutputList outgoingList = output.childrenList(OUTGOING_TAG);
         for (OutgoingConnection conn : this.outgoing) {
-            outgoingList.add(conn.save());
+            conn.save(outgoingList.addChild());
         }
-        tag.put(OUTGOING_TAG, outgoingList);
 
-        ListTag incomingList = new ListTag();
+        ValueOutput.TypedOutputList<BlockPos> incomingList = output.list(INCOMING_TAG, BlockPos.CODEC);
         for (BlockPos pos : this.incoming) {
-            incomingList.add(NbtUtils.writeBlockPos(pos));
+            incomingList.add(pos);
         }
-        tag.put(INCOMING_TAG, incomingList);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
         this.outgoing.clear();
-        ListTag outgoingList = tag.getList(OUTGOING_TAG, Tag.TAG_COMPOUND);
-        for (int i = 0; i < outgoingList.size(); i++) {
-            CompoundTag connTag = outgoingList.getCompound(i);
+        for (ValueInput connTag : input.childrenListOrEmpty(OUTGOING_TAG)) {
             this.outgoing.add(OutgoingConnection.read(connTag));
         }
 
         this.incoming.clear();
-        ListTag incomingList = tag.getList(INCOMING_TAG, Tag.TAG_COMPOUND);
-        for (int i = 0; i < incomingList.size(); i++) {
-            CompoundTag compound = incomingList.getCompound(i);
-            this.incoming.add(NbtUtils.readBlockPos(compound));
+        for (BlockPos pos : input.listOrEmpty(INCOMING_TAG, BlockPos.CODEC)) {
+            this.incoming.add(pos);
         }
     }
 
@@ -279,28 +276,21 @@ public class RedLanternStringAnchorBlockEntity extends BaseBlockEntity {
             this.targetPos = targetPos;
         }
 
-        public static OutgoingConnection read(CompoundTag tag) {
-            BlockPos targetPos = NbtUtils.readBlockPos(tag.getCompound(TARGET_TAG));
+        public static OutgoingConnection read(ValueInput input) {
+            BlockPos targetPos = input.read(TARGET_TAG, BlockPos.CODEC).orElse(BlockPos.ZERO);
             OutgoingConnection conn = new OutgoingConnection(targetPos);
-
-            ListTag litList = tag.getList(LIT_BLOCKS_TAG, Tag.TAG_COMPOUND);
-            for (int i = 0; i < litList.size(); i++) {
-                CompoundTag litTag = litList.getCompound(i);
-                conn.litBlocks.add(NbtUtils.readBlockPos(litTag));
+            for (BlockPos litPos : input.listOrEmpty(LIT_BLOCKS_TAG, BlockPos.CODEC)) {
+                conn.litBlocks.add(litPos);
             }
             return conn;
         }
 
-        public CompoundTag save() {
-            CompoundTag connTag = new CompoundTag();
-            connTag.put(TARGET_TAG, NbtUtils.writeBlockPos(this.targetPos));
-
-            ListTag litList = new ListTag();
+        public void save(ValueOutput output) {
+            output.store(TARGET_TAG, BlockPos.CODEC, this.targetPos);
+            ValueOutput.TypedOutputList<BlockPos> litList = output.list(LIT_BLOCKS_TAG, BlockPos.CODEC);
             for (BlockPos litPos : this.litBlocks) {
-                litList.add(NbtUtils.writeBlockPos(litPos));
+                litList.add(litPos);
             }
-            connTag.put(LIT_BLOCKS_TAG, litList);
-            return connTag;
         }
 
         public BlockPos getTargetPos() {

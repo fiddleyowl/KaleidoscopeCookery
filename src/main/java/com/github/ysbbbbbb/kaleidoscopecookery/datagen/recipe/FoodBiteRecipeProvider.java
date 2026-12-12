@@ -158,7 +158,7 @@ public class FoodBiteRecipeProvider extends ModRecipeProvider {
                 .setResult(FoodBiteRegistry.SLIME_BALL_MEAL)
                 .save(consumer);
 
-        PotRecipeBuilder.builder()
+        PotRecipeBuilder.builder(this.items)
                 .addInput(Items.CHORUS_FRUIT,
                         Items.ROTTEN_FLESH, Items.ROTTEN_FLESH, Items.ROTTEN_FLESH,
                         Items.ROTTEN_FLESH, Items.ROTTEN_FLESH, Items.ROTTEN_FLESH)
@@ -280,7 +280,7 @@ public class FoodBiteRecipeProvider extends ModRecipeProvider {
                 .setResult(FoodBiteRegistry.SLIME_BALL_MEAL)
                 .save(consumer);
 
-        FlexPotRecipeBuilder.builder()
+        FlexPotRecipeBuilder.builder(this.items)
                 .addInput(Items.CHORUS_FRUIT, Items.ROTTEN_FLESH)
                 .setBowlCarrier()
                 .setResult(FoodBiteRegistry.PAN_SEARED_MONSTER_MEAT)

@@ -8,13 +8,14 @@ import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitBasketItem;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -31,7 +32,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
@@ -39,6 +40,7 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -84,19 +86,55 @@ public class FruitBasketBlock extends HorizontalDirectionalBlock implements Enti
 
     @Override
     public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (hand == InteractionHand.OFF_HAND) {
+        if (hand == InteractionHand.OFF_HAND || player.isSecondaryUseActive()) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasket) {
             ItemStack mainHandItem = player.getMainHandItem();
             if (mainHandItem.isEmpty()) {
-                return fruitBasket.takeOut(player) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+                return fruitBasket.takeOut(player) ? InteractionResult.SUCCESS : InteractionResult.TRY_WITH_EMPTY_HAND;
             }
             if (fruitBasket.putOn(mainHandItem)) {
                 return InteractionResult.SUCCESS;
             }
         }
-        return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    @Override
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
+                             InsideBlockEffectApplier effectApplier, boolean isPrecise) {
+        if (level.isClientSide()) {
+            return;
+        }
+        if (!(entity instanceof ItemEntity itemEntity) || itemEntity.isRemoved()) {
+            return;
+        }
+        ItemStack stack = itemEntity.getItem();
+        if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasket)) {
+            return;
+        }
+        ItemStack copy = stack.copy();
+        if (fruitBasket.putOn(copy)) {
+            if (copy.isEmpty()) {
+                itemEntity.discard();
+            } else {
+                itemEntity.setItem(copy);
+            }
+        }
+    }
+
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        if (level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasket) {
+            return ItemHandlerHelper.calcRedstoneFromInventory(fruitBasket.getItems());
+        }
+        return 0;
     }
 
     @Override
@@ -123,7 +161,7 @@ public class FruitBasketBlock extends HorizontalDirectionalBlock implements Enti
         BlockEntity parameter = lootParamsBuilder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (parameter instanceof FruitBasketBlockEntity fruitBasket) {
             drops.stream().filter(stack -> stack.is(ModItems.FRUIT_BASKET.get())).findFirst()
-                    .ifPresent(stack -> stack.set(ModDataComponents.FRUIT_BASKET_ITEMS, new FruitBasketItem.ItemContainer(fruitBasket.getItems())));
+                    .ifPresent(fruitBasket::saveItemsTo);
         }
         return drops;
     }
@@ -132,13 +170,7 @@ public class FruitBasketBlock extends HorizontalDirectionalBlock implements Enti
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
         ItemStack cloneItemStack = super.getCloneItemStack(level, pos, state, includeData, player);
-        level.getBlockEntity(pos, ModBlocks.FRUIT_BASKET_BE.get()).ifPresent(basket -> {
-            TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
-            basket.saveCustomOnly(output);
-            basket.removeComponentsFromTag(output);
-            BlockItem.setBlockEntityData(cloneItemStack, basket.getType(), output);
-            cloneItemStack.applyComponents(basket.collectComponents());
-        });
+        level.getBlockEntity(pos, ModBlocks.FRUIT_BASKET_BE.get()).ifPresent(basket -> basket.saveItemsTo(cloneItemStack));
         return cloneItemStack;
     }
 

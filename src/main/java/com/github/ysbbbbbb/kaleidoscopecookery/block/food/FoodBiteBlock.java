@@ -3,7 +3,6 @@ package com.github.ysbbbbbb.kaleidoscopecookery.block.food;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModFoods.Food;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteAnimateTicks;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.Quality;
-import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -13,7 +12,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -33,6 +31,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 @SuppressWarnings("deprecation")
 public class FoodBiteBlock extends FoodBlock {
@@ -114,8 +114,8 @@ public class FoodBiteBlock extends FoodBlock {
         }
 
         player.getFoodData().eat(
-                (int) Math.round(food.nutrition() * radio),
-                (float) (food.saturation() * radio)
+                food.nutrition(),
+                food.saturation()
         );
 
         for (ConsumeEffect consumeEffect : this.foodProperties.consumable().onConsumeEffects()) {
@@ -130,7 +130,7 @@ public class FoodBiteBlock extends FoodBlock {
                 for (MobEffectInstance instance : statusEffects) {
                     MobEffectInstance newInstance = new MobEffectInstance(
                             instance.getEffect(),
-                            (int) Math.round(instance.getDuration() * radio),
+                            instance.getDuration(),
                             instance.getAmplifier()
                     );
                     player.addEffect(newInstance);
