@@ -63,6 +63,7 @@ public class ClientSetupEvent {
     @SubscribeEvent
     @SuppressWarnings("all")
     public static void onClientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(ModItems.STOCKPOT_LID.get(), StockpotLidItem.USING_PROPERTY, StockpotLidItem::getTexture));
         // 其他模组兼容
         PonderCompat.init();
     }

@@ -197,6 +197,15 @@ public class ItemModelGenerator extends ModelProvider {
         rangeModel(shovel, ItemModelProperty.HAS_OIL,
                 new RangeEntry(0, shovelNoOil), new RangeEntry(1, shovelHasOil));
 
+        ResourceLocation stockpotLid = ForgeRegistries.ITEMS.getKey(ModItems.STOCKPOT_LID.get());
+        if (stockpotLid != null) {
+            ModelFile normal = new ModelFile.UncheckedModelFile(new ResourceLocation(KaleidoscopeCookery.MOD_ID, "item/stockpot_lid_normal"));
+            ModelFile using = new ModelFile.UncheckedModelFile(new ResourceLocation(KaleidoscopeCookery.MOD_ID, "item/stockpot_lid_using"));
+            getBuilder(stockpotLid.toString())
+                    .override().model(normal).predicate(StockpotLidItem.USING_PROPERTY, 0).end()
+                    .override().model(using).predicate(StockpotLidItem.USING_PROPERTY, 1).end();
+        }
+
         Identifier oilPot = BuiltInRegistries.ITEM.getKey(ModItems.OIL_POT.get());
         if (oilPot != null) {
             Identifier potNoOil = basicItem(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "pot_no_oil"));

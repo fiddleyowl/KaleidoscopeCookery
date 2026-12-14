@@ -18,6 +18,7 @@ public final class ModItems {
             properties -> new WithTooltipsBlockItem(ModBlocks.POT.get(), properties.useBlockDescriptionPrefix(), "pot", "pot.fail"));
     public static DeferredItem<Item> STOCKPOT = ITEMS.registerItem("stockpot",
             properties -> new WithTooltipsBlockItem(ModBlocks.STOCKPOT.get(), properties.useBlockDescriptionPrefix(), "stockpot", "stockpot.fail"));
+    public static RegistryObject<Item> STOCKPOT_LID = ITEMS.register("stockpot_lid", StockpotLidItem::new);
     public static DeferredItem<Item> CHOPPING_BOARD = ITEMS.registerItem("chopping_board",
             properties -> new WithTooltipsBlockItem(ModBlocks.CHOPPING_BOARD.get(), properties.useBlockDescriptionPrefix(), "chopping_board"));
     public static DeferredItem<Item> KITCHENWARE_RACKS = ITEMS.registerItem("kitchenware_racks",
