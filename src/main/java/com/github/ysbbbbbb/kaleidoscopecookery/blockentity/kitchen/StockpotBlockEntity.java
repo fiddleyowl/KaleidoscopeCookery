@@ -833,7 +833,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             output.putInt(QUALITY, this.quality.getId());
         }
         if (!this.lidItem.isEmpty()) {
-            tag.put(LID_ITEM, this.lidItem.save(new CompoundTag()));
+            output.store(LID_ITEM, ItemStack.OPTIONAL_CODEC, this.lidItem);
         }
     }
 
@@ -860,9 +860,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         this.takeoutCount = input.getIntOr(TAKEOUT_COUNT, 0);
         this.syrupUses = input.getIntOr(SYRUP_USES, 0);
         this.quality = input.getInt(QUALITY).map(Quality.BY_ID::apply).orElse(null);
-        if (tag.contains(LID_ITEM)) {
-            this.lidItem = ItemStack.of(tag.getCompound(LID_ITEM));
-        }
+        this.lidItem = input.read(LID_ITEM, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
     }
 
     public boolean isEmpty() {

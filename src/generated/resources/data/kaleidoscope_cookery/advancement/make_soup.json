@@ -14,8 +14,7 @@
       "translate": "advancements.kaleidoscope_cookery.make_soup.description"
     },
     "icon": {
-      "item": "kaleidoscope_cookery:stockpot_lid",
-      "nbt": "{Damage:0}"
+      "id": "kaleidoscope_cookery:stockpot_lid"
     },
     "title": {
       "translate": "advancements.kaleidoscope_cookery.make_soup.title"

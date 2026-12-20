@@ -2,7 +2,6 @@ package com.github.ysbbbbbb.kaleidoscopecookery.event;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.advancements.critereon.ModEventTriggerType;
-import com.github.ysbbbbbb.kaleidoscopecookery.api.blockentity.IStockpot;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.KitchenShelfBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModTrigger;
@@ -12,7 +11,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.TriState;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -33,12 +31,6 @@ public class RightClickEvent {
         Player player = event.getEntity();
         InteractionHand hand = event.getHand();
         ItemStack itemInHand = player.getItemInHand(hand);
-
-        if (player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND
-            && (itemInHand.isEmpty() || itemInHand.is(TagMod.INGREDIENT_CONTAINER))
-            && level.getBlockEntity(pos) instanceof IStockpot) {
-            event.setUseBlock(TriState.TRUE);
-        }
 
         // 厨架潜行存入物品
         if (player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND

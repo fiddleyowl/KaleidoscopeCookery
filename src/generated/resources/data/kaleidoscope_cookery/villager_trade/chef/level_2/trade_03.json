@@ -1,35 +1,6 @@
 {
   "gives": {
-    "components": {
-      "kaleidoscope_cookery:recipe_record": {
-        "type": "kaleidoscope_cookery:pot",
-        "flex_recipe": false,
-        "input": [
-          {
-            "id": "kaleidoscope_cookery:fried_egg"
-          },
-          {
-            "id": "kaleidoscope_cookery:fried_egg"
-          },
-          {
-            "id": "kaleidoscope_cookery:fried_egg"
-          },
-          {
-            "id": "kaleidoscope_cookery:tomato"
-          },
-          {
-            "id": "kaleidoscope_cookery:tomato"
-          },
-          {
-            "id": "kaleidoscope_cookery:tomato"
-          }
-        ],
-        "output": {
-          "id": "kaleidoscope_cookery:scramble_egg_with_tomatoes"
-        }
-      }
-    },
-    "id": "kaleidoscope_cookery:recipe_item"
+    "id": "kaleidoscope_cookery:stockpot_lid"
   },
   "max_uses": 16.0,
   "reputation_discount": 0.1,

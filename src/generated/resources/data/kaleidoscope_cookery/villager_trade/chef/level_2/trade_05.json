@@ -6,26 +6,20 @@
         "flex_recipe": false,
         "input": [
           {
-            "id": "minecraft:sugar"
+            "id": "kaleidoscope_cookery:raw_cow_offal"
           },
           {
-            "id": "minecraft:sugar"
+            "id": "kaleidoscope_cookery:raw_cow_offal"
           },
           {
-            "id": "minecraft:sugar"
+            "id": "kaleidoscope_cookery:green_chili"
           },
           {
-            "id": "minecraft:porkchop"
-          },
-          {
-            "id": "minecraft:porkchop"
-          },
-          {
-            "id": "minecraft:porkchop"
+            "id": "kaleidoscope_cookery:green_chili"
           }
         ],
         "output": {
-          "id": "kaleidoscope_cookery:sweet_and_sour_pork"
+          "id": "kaleidoscope_cookery:braised_beef"
         }
       }
     },

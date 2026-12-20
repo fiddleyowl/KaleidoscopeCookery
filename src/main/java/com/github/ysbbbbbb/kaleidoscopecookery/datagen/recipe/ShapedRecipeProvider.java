@@ -150,7 +150,7 @@ public class ShapedRecipeProvider extends ModRecipeProvider {
                 .unlockedBy("has_ingot_iron", has(Items.IRON_INGOT))
                 .save(consumer);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.STOCKPOT_LID.get())
+        shaped(RecipeCategory.DECORATIONS, ModItems.STOCKPOT_LID.get())
                 .pattern(" B ")
                 .pattern("III")
                 .define('B', Items.BRICK)

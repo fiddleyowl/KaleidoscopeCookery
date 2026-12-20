@@ -1,0 +1,41 @@
+{
+  "gives": {
+    "components": {
+      "kaleidoscope_cookery:recipe_record": {
+        "type": "kaleidoscope_cookery:pot",
+        "flex_recipe": false,
+        "input": [
+          {
+            "id": "minecraft:brown_mushroom"
+          },
+          {
+            "id": "minecraft:brown_mushroom"
+          },
+          {
+            "id": "minecraft:porkchop"
+          },
+          {
+            "id": "minecraft:porkchop"
+          },
+          {
+            "id": "minecraft:porkchop"
+          },
+          {
+            "id": "kaleidoscope_cookery:green_chili"
+          }
+        ],
+        "output": {
+          "id": "kaleidoscope_cookery:fish_flavored_shredded_pork"
+        }
+      }
+    },
+    "id": "kaleidoscope_cookery:recipe_item"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.1,
+  "wants": {
+    "count": 3.0,
+    "id": "minecraft:emerald"
+  },
+  "xp": 4.0
+}

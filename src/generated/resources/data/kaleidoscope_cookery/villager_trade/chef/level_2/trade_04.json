@@ -6,20 +6,26 @@
         "flex_recipe": false,
         "input": [
           {
-            "id": "kaleidoscope_cookery:raw_cow_offal"
+            "id": "kaleidoscope_cookery:fried_egg"
           },
           {
-            "id": "kaleidoscope_cookery:raw_cow_offal"
+            "id": "kaleidoscope_cookery:fried_egg"
           },
           {
-            "id": "kaleidoscope_cookery:green_chili"
+            "id": "kaleidoscope_cookery:fried_egg"
           },
           {
-            "id": "kaleidoscope_cookery:green_chili"
+            "id": "kaleidoscope_cookery:tomato"
+          },
+          {
+            "id": "kaleidoscope_cookery:tomato"
+          },
+          {
+            "id": "kaleidoscope_cookery:tomato"
           }
         ],
         "output": {
-          "id": "kaleidoscope_cookery:braised_beef"
+          "id": "kaleidoscope_cookery:scramble_egg_with_tomatoes"
         }
       }
     },

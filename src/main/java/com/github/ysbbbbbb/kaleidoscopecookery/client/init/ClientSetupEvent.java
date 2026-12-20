@@ -63,7 +63,6 @@ public class ClientSetupEvent {
     @SubscribeEvent
     @SuppressWarnings("all")
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ItemProperties.register(ModItems.STOCKPOT_LID.get(), StockpotLidItem.USING_PROPERTY, StockpotLidItem::getTexture));
         // 其他模组兼容
         PonderCompat.init();
     }
@@ -195,6 +194,7 @@ public class ClientSetupEvent {
 
     public enum ItemModelProperty implements RangeSelectItemModelProperty {
         HAS_OIL(KitchenShovelItem.HAS_OIL_PROPERTY),
+        USING(StockpotLidItem.USING_PROPERTY),
         RECIPE_BINDER_STATE(RecipeBinderItem.RECIPE_BINDER_STATE_PROPERTY),
         PULL(RawDoughItem.PULL_PROPERTY),
         HAS_RECIPE(RecipeItem.HAS_RECIPE_PROPERTY),
@@ -219,6 +219,7 @@ public class ClientSetupEvent {
                 case HAS_OIL -> stack.is(ModItems.KITCHEN_SHOVEL.get())
                         ? KitchenShovelItem.getTexture(stack, level, entity, seed)
                         : OilPotItem.getTexture(stack, level, entity, seed);
+                case USING -> StockpotLidItem.getTexture(stack, level, entity, seed);
                 case RECIPE_BINDER_STATE -> RecipeBinderItem.getTexture(stack, level, entity, seed);
                 case PULL -> RawDoughItem.getTexture(stack, level, entity, seed);
                 case HAS_RECIPE -> RecipeItem.getTexture(stack, level, entity, seed);
