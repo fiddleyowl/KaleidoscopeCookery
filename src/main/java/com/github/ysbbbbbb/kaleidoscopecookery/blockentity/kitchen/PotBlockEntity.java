@@ -713,7 +713,9 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output.child(INPUTS), this.inputs);
-        output.store(CARRIER, PotRecipeSerializer.CARRIER_CODEC, this.carrier);
+        if (!this.carrier.isEmpty()) {
+            tag.put(CARRIER, Ingredient.CODEC.encodeStart(NbtOps.INSTANCE, this.carrier).getOrThrow());
+        }
         output.store(RESULT, ItemStack.OPTIONAL_CODEC, this.result);
         output.putInt(STATUS, this.status);
         output.putInt(CURRENT_TICK, this.currentTick);
@@ -729,7 +731,14 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
         super.loadAdditional(input);
         this.inputs = NonNullList.withSize(PotRecipe.RECIPES_SIZE, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(input.childOrEmpty(INPUTS), this.inputs);
-        this.carrier = input.read(CARRIER, PotRecipeSerializer.CARRIER_CODEC).orElseGet(Optional::empty);
+        if (tag.contains(CARRIER)) {
+            Tag carrierTag = tag.get(CARRIER);
+            this.carrier = carrierTag != null
+                    ? Ingredient.CODEC.parse(NbtOps.INSTANCE, carrierTag).result().orElse(Ingredient.EMPTY)
+                    : Ingredient.EMPTY;
+        } else {
+            this.carrier = Ingredient.EMPTY;
+        }
         input.read(RESULT, ItemStack.OPTIONAL_CODEC).ifPresent(stack -> this.result = stack);
         this.status = input.getIntOr(STATUS, 0);
         this.currentTick = input.getIntOr(CURRENT_TICK, 0);
