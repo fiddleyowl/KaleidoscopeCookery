@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.api.blockentity.IChoppingBoard;
+import com.github.ysbbbbbb.kaleidoscopecookery.api.event.ChoppingBoardCutEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.BaseBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.ChoppingBoardRecipe;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
@@ -26,6 +27,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -116,6 +118,11 @@ public class ChoppingBoardBlockEntity extends BaseBlockEntity implements IChoppi
             return true;
         } else if (cutterItem.is(TagMod.KITCHEN_KNIFE)) {
             // 否则，检测是否是刀具，进行切菜逻辑
+            ChoppingBoardCutEvent.Pre preEvent = new ChoppingBoardCutEvent.Pre(level, user, cutterItem, this);
+            if (MinecraftForge.EVENT_BUS.post(preEvent)) {
+                return false;
+            }
+
             int enchantmentLevel = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
                     .get(ModEnchantments.QUICK_KNIFE)
                     .map(cutterItem::getEnchantmentLevel)
@@ -124,6 +131,8 @@ public class ChoppingBoardBlockEntity extends BaseBlockEntity implements IChoppi
             this.currentCutCount = Math.min(this.maxCutCount, this.currentCutCount + (1 << enchantmentLevel));
             this.playParticlesSound();
             this.refresh();
+
+            MinecraftForge.EVENT_BUS.post(new ChoppingBoardCutEvent.Post(level, user, cutterItem, this));
             return true;
         } else {
             return false;
