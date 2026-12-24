@@ -30,6 +30,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -42,9 +43,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
@@ -60,6 +61,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
     private static final int PUT_INGREDIENT_TIME = 60 * 20;
     private static final int TAKEOUT_TIME = 40 * 20;
     private static final int BURNT_TIME = 20 * 20;
+    private static final double DURABILITY_COST_PROBABILITY = 0.25;
 
     private static final String INPUTS = "Inputs";
     private static final String CARRIER = "Carrier";
@@ -422,11 +424,15 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
     @Override
     public void onShovelHit(Level level, LivingEntity user, ItemStack shovel) {
         PotShovelHitEvent.Pre preEvent = new PotShovelHitEvent.Pre(level, user, shovel, this);
-        if (MinecraftForge.EVENT_BUS.post(preEvent)) {
+        if (NeoForge.EVENT_BUS.post(preEvent).isCanceled()) {
             return;
         }
 
         if (!level.isClientSide()) {
+            if (user instanceof Player player && player.getMainHandItem() == shovel
+                && level.getRandom().nextDouble() < DURABILITY_COST_PROBABILITY) {
+                shovel.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+            }
             this.seed = System.currentTimeMillis();
             this.refresh();
         }
@@ -457,7 +463,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
             }
         }
 
-        MinecraftForge.EVENT_BUS.post(new PotShovelHitEvent.Post(level, user, shovel, this));
+        NeoForge.EVENT_BUS.post(new PotShovelHitEvent.Post(level, user, shovel, this));
     }
 
     private void startCooking(Level level) {
@@ -722,8 +728,8 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output.child(INPUTS), this.inputs);
-        if (!this.carrier.isEmpty()) {
-            tag.put(CARRIER, Ingredient.CODEC.encodeStart(NbtOps.INSTANCE, this.carrier).getOrThrow());
+        if (this.carrier.isPresent()) {
+            output.store(CARRIER, PotRecipeSerializer.CARRIER_CODEC, this.carrier);
         }
         output.store(RESULT, ItemStack.OPTIONAL_CODEC, this.result);
         output.putInt(STATUS, this.status);
@@ -740,14 +746,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
         super.loadAdditional(input);
         this.inputs = NonNullList.withSize(PotRecipe.RECIPES_SIZE, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(input.childOrEmpty(INPUTS), this.inputs);
-        if (tag.contains(CARRIER)) {
-            Tag carrierTag = tag.get(CARRIER);
-            this.carrier = carrierTag != null
-                    ? Ingredient.CODEC.parse(NbtOps.INSTANCE, carrierTag).result().orElse(Ingredient.EMPTY)
-                    : Ingredient.EMPTY;
-        } else {
-            this.carrier = Ingredient.EMPTY;
-        }
+        this.carrier = input.read(CARRIER, PotRecipeSerializer.CARRIER_CODEC).orElseGet(Optional::empty);
         input.read(RESULT, ItemStack.OPTIONAL_CODEC).ifPresent(stack -> this.result = stack);
         this.status = input.getIntOr(STATUS, 0);
         this.currentTick = input.getIntOr(CURRENT_TICK, 0);

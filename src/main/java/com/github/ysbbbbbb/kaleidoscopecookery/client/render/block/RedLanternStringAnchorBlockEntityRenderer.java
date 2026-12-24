@@ -74,8 +74,8 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
         state.offset = anchor.getAttachOffset();
         Vec3 startWorld = anchor.getWorldAttachPoint();
         state.time = level.getGameTime() + partialTick;
-        float rainLevel = level.getRainLevel(partialTick);
-        float thunderLevel = level.getThunderLevel(partialTick);
+        state.rainLevel = level.getRainLevel(partialTick);
+        state.thunderLevel = level.getThunderLevel(partialTick);
 
         for (RedLanternStringAnchorBlockEntity.OutgoingConnection conn : anchor.getOutgoing()) {
             LanternStringCurve curve = conn.getOrComputeCurve(level, startWorld);
@@ -96,7 +96,7 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
         for (Connection conn : state.connections) {
             collector.submitCustomGeometry(poseStack, RenderTypes.leash(), (pose, consumer) ->
                     renderLeashRope(conn.curve.getPoints(), conn.lights, pose.pose(), consumer));
-            this.renderLanterns(curve.getLanternPositions(), time, rainLevel, thunderLevel, poseStack, buffer, packedOverlay);
+            this.renderLanterns(conn.curve.getLanternPositions(), state.time, state.rainLevel, state.thunderLevel, poseStack, collector);
         }
 
         poseStack.popPose();
@@ -171,7 +171,7 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
     }
 
     private void renderLanterns(List<Vec3> positions, float time, float rainLevel, float thunderLevel,
-                                PoseStack poseStack, MultiBufferSource buffer, int packedOverlay) {
+                                PoseStack poseStack, SubmitNodeCollector collector) {
         if (positions.isEmpty()) {
             return;
         }
@@ -179,6 +179,7 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
         float swayZAmplitude = 2.5F + rainLevel * 5.0F + thunderLevel * 7.5F;
         float gustAmplitude = rainLevel * 1.5F + thunderLevel * 3.0F;
         float swayXAmplitude = 0.8F + rainLevel * 2.2F + thunderLevel * 3.5F;
+
         for (int i = 0; i < positions.size(); i++) {
             Vec3 pos = positions.get(i);
             float swayZ = Mth.sin(time * 0.06F + i * 1.3F) * swayZAmplitude
@@ -208,5 +209,7 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
         private final List<Connection> connections = new ArrayList<>();
         private Vec3 offset = Vec3.ZERO;
         private float time;
+        private float rainLevel;
+        private float thunderLevel;
     }
 }

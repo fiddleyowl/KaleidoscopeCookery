@@ -15,6 +15,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -27,9 +28,9 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import org.jspecify.annotations.Nullable;
@@ -119,7 +120,11 @@ public class ChoppingBoardBlockEntity extends BaseBlockEntity implements IChoppi
         } else if (cutterItem.is(TagMod.KITCHEN_KNIFE)) {
             // 否则，检测是否是刀具，进行切菜逻辑
             ChoppingBoardCutEvent.Pre preEvent = new ChoppingBoardCutEvent.Pre(level, user, cutterItem, this);
-            if (MinecraftForge.EVENT_BUS.post(preEvent)) {
+            if (NeoForge.EVENT_BUS.post(preEvent).isCanceled()) {
+                // 服务端取消切菜时，校正客户端预先增加的切菜次数。
+                if (user instanceof ServerPlayer) {
+                    this.refresh();
+                }
                 return false;
             }
 
@@ -132,7 +137,7 @@ public class ChoppingBoardBlockEntity extends BaseBlockEntity implements IChoppi
             this.playParticlesSound();
             this.refresh();
 
-            MinecraftForge.EVENT_BUS.post(new ChoppingBoardCutEvent.Post(level, user, cutterItem, this));
+            NeoForge.EVENT_BUS.post(new ChoppingBoardCutEvent.Post(level, user, cutterItem, this));
             return true;
         } else {
             return false;

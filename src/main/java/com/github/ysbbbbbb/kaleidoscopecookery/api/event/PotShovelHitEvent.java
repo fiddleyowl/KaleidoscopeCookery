@@ -4,8 +4,8 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.PotBlockEntit
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.eventbus.api.Cancelable;
-import net.minecraftforge.eventbus.api.Event;
+import net.neoforged.bus.api.Event;
+import net.neoforged.bus.api.ICancellableEvent;
 
 public abstract class PotShovelHitEvent extends Event {
     private final Level level;
@@ -41,8 +41,7 @@ public abstract class PotShovelHitEvent extends Event {
      * <p>
      * 可以取消，取消后不会执行煎锅的翻炒逻辑
      */
-    @Cancelable
-    public static class Pre extends PotShovelHitEvent {
+    public static class Pre extends PotShovelHitEvent implements ICancellableEvent {
         public Pre(Level level, LivingEntity user, ItemStack shovel, PotBlockEntity pot) {
             super(level, user, shovel, pot);
         }

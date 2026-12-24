@@ -71,7 +71,6 @@ repositories {
         content {
             includeGroup "mezz.jei"
             includeGroup "net.mezzdev.config"
-            includeGroup "vazkii.patchouli"
         }
     }
     maven {
@@ -79,7 +78,6 @@ repositories {
         url = "https://modmaven.dev"
         content {
             includeGroup "mezz.jei"
-            includeGroup "vazkii.patchouli"
         }
     }
     maven {
@@ -194,8 +192,7 @@ dependencies {
     // runtimeOnly "maven.modrinth:zeta:1.1-40-neoforge"
 
     // Patchouli
-    compileOnly fg.deobf("vazkii.patchouli:Patchouli:1.20.1-84-FORGE")
-    runtimeOnly fg.deobf("vazkii.patchouli:Patchouli:1.20.1-84-FORGE")
+    implementation "maven.modrinth:patchouli:2CsnFLom" // 26.1-94-beta NeoForge
 }
 
 tasks.withType(ProcessResources).configureEach {

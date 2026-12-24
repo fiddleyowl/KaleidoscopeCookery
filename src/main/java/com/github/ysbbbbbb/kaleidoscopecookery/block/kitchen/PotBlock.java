@@ -19,7 +19,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
@@ -60,7 +59,6 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     private static final VoxelShape AABB = Block.box(2, 0, 2, 14, 4, 14);
-    private static final double DURABILITY_COST_PROBABILITY = 0.25;
 
     public PotBlock(Properties properties) {
         super(properties
@@ -191,9 +189,6 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
         }
         // 如果拿着锅铲，那么开始执行锅铲逻辑
         if (itemInHand.is(TagMod.KITCHEN_SHOVEL)) {
-            if (level.getRandom().nextDouble() < DURABILITY_COST_PROBABILITY) {
-                itemInHand.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
-            }
             pot.onShovelHit(level, player, itemInHand);
             level.playSound(player, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F,
                     1F + (random.nextFloat() - random.nextFloat()) * 0.8F);

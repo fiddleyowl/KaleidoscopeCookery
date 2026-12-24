@@ -138,14 +138,16 @@ public class ClientSetupEvent {
     public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
         // LiftBlockItem - 举起姿势
         event.registerItem(new IClientItemExtensions() {
+            private final HumanoidModel.ArmPose liftPose = CustomArmPose.LIFT_POSE.getValue();
+
             @Override
             public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
                 if (!stack.isEmpty()) {
-                    return stack.is(ModItems.HERCULES_HAM_BAT.get()) ? CustomArmPose.TWO_HAND_LIFT_POSE.getValue() : CustomArmPose.LIFT_POSE.getValue();
+                    return liftPose;
                 }
                 return HumanoidModel.ArmPose.EMPTY;
             }
-        }, ModItems.COLD_CUT_HAM_SLICES.get(), ModItems.HERCULES_HAM_BAT.get());
+        }, ModItems.COLD_CUT_HAM_SLICES.get());
 
         // StrawHatItem - 草帽模型
         event.registerItem(new IClientItemExtensions() {

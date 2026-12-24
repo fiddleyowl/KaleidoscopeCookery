@@ -47,9 +47,9 @@ public class HerculesHamBatItem extends WithTooltipsBlockItem {
             target.knockback(KNOCKBACK_STRENGTH, ratioX, ratioZ);
             target.hurtMarked = true;
 
-            // 1.21 才有重锤，此处使用铁砧音效
+            // 1.21 才有重锤，使用重锤音效
             level.playSound(null, target.getX(), target.getY(), target.getZ(),
-                    SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.8F, 0.85F);
+                    SoundEvents.MACE_SMASH_GROUND, SoundSource.PLAYERS, 0.8F, 0.85F);
             level.playSound(null, target.getX(), target.getY(), target.getZ(),
                     SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1.0F, 0.7F);
 

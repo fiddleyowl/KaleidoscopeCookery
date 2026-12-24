@@ -4,8 +4,8 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.ChoppingBoard
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.eventbus.api.Cancelable;
-import net.minecraftforge.eventbus.api.Event;
+import net.neoforged.bus.api.Event;
+import net.neoforged.bus.api.ICancellableEvent;
 import org.jetbrains.annotations.Nullable;
 
 public abstract class ChoppingBoardCutEvent extends Event {
@@ -46,8 +46,7 @@ public abstract class ChoppingBoardCutEvent extends Event {
      * <p>
      * 可以取消，取消后不会执行本次切菜逻辑
      */
-    @Cancelable
-    public static class Pre extends ChoppingBoardCutEvent {
+    public static class Pre extends ChoppingBoardCutEvent implements ICancellableEvent {
         public Pre(Level level, @Nullable LivingEntity user, ItemStack cutterItem, ChoppingBoardBlockEntity choppingBoard) {
             super(level, user, cutterItem, choppingBoard);
         }
