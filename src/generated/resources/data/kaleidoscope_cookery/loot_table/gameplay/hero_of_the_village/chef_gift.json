@@ -2,7 +2,6 @@
   "type": "minecraft:gift",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -25,7 +24,7 @@
           "name": "kaleidoscope_cookery:fish_flavored_shredded_pork_rice_bowl"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "kaleidoscope_cookery:gameplay/hero_of_the_village/chef_gift"
