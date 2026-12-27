@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 
 public class SoundDefinitionsGenerator extends SoundDefinitionsProvider {
     protected SoundDefinitionsGenerator(PackOutput output) {
-        super(output, KaleidoscopeCookery.MOD_ID);
+        super(output);
     }
 
     @Override

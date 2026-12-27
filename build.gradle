@@ -169,9 +169,11 @@ dependencies {
     // runtimeOnly "com.github.rtyley:animated-gif-lib-for-java:animated-gif-lib-1.7"
     // runtimeOnly "curse.maven:probejs-585406:5820894"
 
-    // 背包
-    runtimeOnly "maven.modrinth:sophisticated-core:26.4.1-1.5.51.2554"
-    runtimeOnly "maven.modrinth:sophisticated-backpacks:26.4.1-3.26.30.2303"
+    // 背包自己的数据生成器依赖 Comforts，只在游戏和测试中加载。
+    if (!gradle.startParameter.taskNames.any { it.endsWith('runData') }) {
+        runtimeOnly "maven.modrinth:sophisticated-core:26.4.1-1.5.51.2554"
+        runtimeOnly "maven.modrinth:sophisticated-backpacks:26.4.1-3.26.30.2303"
+    }
 
     // 农夫乐事社区版 1.3.4-4 提供汤锅联动的编译接口，游戏中按需安装。
     compileOnly "curse.maven:farmers-delight-neoforged-1782500:10519164"

@@ -1,6 +1,5 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.datagen.tag;
 
-import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -12,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class TagDamage extends DamageTypeTagsProvider {
     public TagDamage(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, KaleidoscopeCookery.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

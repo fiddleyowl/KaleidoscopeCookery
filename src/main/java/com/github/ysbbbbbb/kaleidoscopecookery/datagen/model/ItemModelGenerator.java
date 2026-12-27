@@ -42,7 +42,7 @@ public class ItemModelGenerator extends ModelProvider {
     private ItemModelGenerators models;
 
     public ItemModelGenerator(PackOutput output) {
-        super(output, KaleidoscopeCookery.MOD_ID);
+        super(output);
     }
 
     @Override

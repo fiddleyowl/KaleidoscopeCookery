@@ -1,6 +1,5 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.datagen.tag;
 
-import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModPoi;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -11,11 +10,11 @@ import java.util.concurrent.CompletableFuture;
 
 public class TagPoiType extends PoiTypeTagsProvider {
     public TagPoiType(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-        super(output, provider, KaleidoscopeCookery.MOD_ID);
+        super(output, provider);
     }
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        this.tag(PoiTypeTags.ACQUIRABLE_JOB_SITE).add(ModPoi.STOVE.getKey());
+        this.tag(PoiTypeTags.ACQUIRABLE_JOB_SITE).add(ModPoi.STOVE.key());
     }
 }
