@@ -70,7 +70,7 @@ public class FoodBiteOneByTwoBlock extends FoodBiteBlock {
             BlockPos right = pos.relative(state.getValue(FACING).getCounterClockWise());
             BlockState rightState = level.getBlockState(right);
             if (rightState.is(state.getBlock()) && rightState.getValue(POSITION) == RIGHT) {
-                BlockState airBlockState = rightState.getFluidState().is(Fluids.WATER) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
+                BlockState airBlockState = rightState.getFluidState().isSourceOfType(Fluids.WATER) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
                 level.setBlock(right, airBlockState, Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_ALL);
                 level.levelEvent(player, LevelEvent.PARTICLES_DESTROY_BLOCK, right, Block.getId(rightState));
             }

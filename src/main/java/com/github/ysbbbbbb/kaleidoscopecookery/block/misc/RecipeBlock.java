@@ -122,7 +122,7 @@ public class RecipeBlock extends FaceAttachedHorizontalDirectionalBlock implemen
         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
         BlockState stateForPlacement = super.getStateForPlacement(context);
         if (stateForPlacement != null) {
-            return stateForPlacement.setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+            return stateForPlacement.setValue(WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
         }
         return null;
     }
@@ -156,7 +156,7 @@ public class RecipeBlock extends FaceAttachedHorizontalDirectionalBlock implemen
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

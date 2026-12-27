@@ -215,7 +215,7 @@ public class SteamerBlock extends FallingBlock implements EntityBlock, SimpleWat
         } else {
             resultState = this.defaultBlockState()
                     .setValue(FACING, context.getHorizontalDirection().getOpposite())
-                    .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+                    .setValue(WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
         }
 
         // 如果下方完全是空气，那么反而不需要添加基座了，让它自然掉落
@@ -265,7 +265,7 @@ public class SteamerBlock extends FallingBlock implements EntityBlock, SimpleWat
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

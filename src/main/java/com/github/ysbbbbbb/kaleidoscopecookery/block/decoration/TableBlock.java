@@ -268,7 +268,7 @@ public class TableBlock extends Block implements SimpleWaterloggedBlock, EntityB
         Level level = context.getLevel();
         BlockPos clickedPos = context.getClickedPos();
         Direction direction = context.getHorizontalDirection();
-        boolean hasWater = level.getFluidState(clickedPos).getType() == Fluids.WATER;
+        boolean hasWater = level.getFluidState(clickedPos).isSourceOfType(Fluids.WATER);
         BlockState base = this.defaultBlockState().setValue(WATERLOGGED, hasWater);
 
         if (direction.getAxis() == Direction.Axis.X) {
@@ -282,7 +282,7 @@ public class TableBlock extends Block implements SimpleWaterloggedBlock, EntityB
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

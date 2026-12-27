@@ -231,7 +231,7 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
         Direction clickFace = context.getClickedFace();
         BlockState blockState = this.defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
-                .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+                .setValue(WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
 
         // 如果点击的是上方，那么依据是否是可支持方块添加锁链
         BlockPos abovePos = context.getClickedPos().above();
@@ -250,7 +250,7 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

@@ -150,7 +150,7 @@ public class ShawarmaSpitBlock extends HorizontalDirectionalBlock implements Sim
                 BlockState belowState = level.getBlockState(below);
                 if (belowState.is(state.getBlock()) && belowState.getValue(HALF) == DoubleBlockHalf.LOWER) {
                     dropCookItems(level, below);
-                    BlockState airBlockState = belowState.getFluidState().is(Fluids.WATER) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
+                    BlockState airBlockState = belowState.getFluidState().isSourceOfType(Fluids.WATER) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
                     level.setBlock(below, airBlockState, Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_ALL);
                     level.levelEvent(player, LevelEvent.PARTICLES_DESTROY_BLOCK, below, Block.getId(belowState));
                 }
@@ -185,7 +185,7 @@ public class ShawarmaSpitBlock extends HorizontalDirectionalBlock implements Sim
                     .setValue(FACING, context.getHorizontalDirection())
                     .setValue(POWERED, isPowered)
                     .setValue(HALF, DoubleBlockHalf.LOWER)
-                    .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+                    .setValue(WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
         }
         return null;
     }
@@ -194,13 +194,13 @@ public class ShawarmaSpitBlock extends HorizontalDirectionalBlock implements Sim
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
         FluidState fluidState = level.getFluidState(pos);
         BlockState blockState = state.setValue(HALF, DoubleBlockHalf.UPPER)
-                .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+                .setValue(WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
         level.setBlockAndUpdate(pos.above(), blockState);
     }
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

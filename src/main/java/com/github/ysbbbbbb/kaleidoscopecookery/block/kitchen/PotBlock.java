@@ -233,7 +233,7 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
         BlockState blockState = this.defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
-                .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+                .setValue(WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
         // 如果下方是不完整方块，则添加基座
         BlockState belowState = context.getLevel().getBlockState(context.getClickedPos().below());
         if (!belowState.isFaceSturdy(context.getLevel(), context.getClickedPos().below(), Direction.UP)) {
@@ -244,7 +244,7 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
