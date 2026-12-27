@@ -22,21 +22,25 @@ public class AdvancementTools {
     public static Advancement.Builder makeTask(ItemLike item, String key) {
         MutableComponent title = Component.translatable("advancements.kaleidoscope_cookery.%s.title".formatted(key));
         MutableComponent desc = Component.translatable("advancements.kaleidoscope_cookery.%s.description".formatted(key));
-        return Advancement.Builder.advancement().display(item, title, desc, BG,
+        if ("root".equals(key)) {
+            return Advancement.Builder.advancement().rootDisplay(item.asItem(), title, desc, BG,
+                    AdvancementType.TASK, true, true, false);
+        }
+        return Advancement.Builder.advancement().display(item.asItem(), title, desc,
                 AdvancementType.TASK, true, true, false);
     }
 
     public static Advancement.Builder makeChallenge(ItemLike item, String key) {
         MutableComponent title = Component.translatable("advancements.kaleidoscope_cookery.%s.title".formatted(key));
         MutableComponent desc = Component.translatable("advancements.kaleidoscope_cookery.%s.description".formatted(key));
-        return Advancement.Builder.advancement().display(item, title, desc, BG,
+        return Advancement.Builder.advancement().display(item.asItem(), title, desc,
                 AdvancementType.CHALLENGE, true, true, true);
     }
 
     public static Advancement.Builder makeGoal(ItemLike item, String key) {
         MutableComponent title = Component.translatable("advancements.kaleidoscope_cookery.%s.title".formatted(key));
         MutableComponent desc = Component.translatable("advancements.kaleidoscope_cookery.%s.description".formatted(key));
-        return Advancement.Builder.advancement().display(item, title, desc, BG,
+        return Advancement.Builder.advancement().display(item.asItem(), title, desc,
                 AdvancementType.GOAL, true, true, false);
     }
 
@@ -46,7 +50,7 @@ public class AdvancementTools {
                 Optional.of(startPosition), Optional.of(distance)));
     }
 
-    public static Identifier modLoc(String id) {
-        return Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, id);
+    public static String modLoc(String id) {
+        return KaleidoscopeCookery.MOD_ID + ":" + id;
     }
 }

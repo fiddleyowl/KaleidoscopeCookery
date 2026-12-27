@@ -6,10 +6,10 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeItem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -18,10 +18,11 @@ import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -30,9 +31,9 @@ import static com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems.*;
 import static net.minecraft.world.item.Items.*;
 
 public class VillagerTradeGenerator {
-    public static RegistrySetBuilder create() {
+    public static void create(GatherDataRegistryEntriesEvent event) {
         List<List<VillagerTrade>> trades = List.of(noviceTrades(), apprenticeTrades(), journeymanTrades(), expertTrades());
-        return new RegistrySetBuilder()
+        event
                 .add(Registries.VILLAGER_TRADE, context -> {
                     for (int level = 1; level <= trades.size(); level++) {
                         List<VillagerTrade> levelTrades = trades.get(level - 1);
@@ -62,7 +63,7 @@ public class VillagerTradeGenerator {
         for (int index = 1; index <= size; index++) {
             trades.add(registry.getOrThrow(tradeKey(level, index)));
         }
-        TradeSet tradeSet = new TradeSet(HolderSet.direct(trades), ConstantValue.exactly(Math.min(2, size)), false, Optional.empty());
+        TradeSet tradeSet = new TradeSet(HolderSet.direct(trades), ContextIntProviders.exactly(Math.min(2, size)), false, Optional.empty());
         context.register(ModVillager.tradeSet(level), tradeSet);
     }
 
@@ -86,19 +87,19 @@ public class VillagerTradeGenerator {
             trade(EMERALD, 3, STOCKPOT_LID.get(), 1, 16, 4, 0.1f),
 
             trade(EMERALD, 3,
-                    RecipeItem.RecipeRecord.pot(SCRAMBLE_EGG_WITH_TOMATOES, FRIED_EGG, FRIED_EGG, FRIED_EGG, TOMATO, TOMATO, TOMATO),
+                    recipe(RecipeItem.POT, SCRAMBLE_EGG_WITH_TOMATOES, FRIED_EGG, FRIED_EGG, FRIED_EGG, TOMATO, TOMATO, TOMATO),
                     16, 4, 0.1f),
 
             trade(EMERALD, 3,
-                    RecipeItem.RecipeRecord.pot(BRAISED_BEEF, RAW_COW_OFFAL, RAW_COW_OFFAL, GREEN_CHILI, GREEN_CHILI),
+                    recipe(RecipeItem.POT, BRAISED_BEEF, RAW_COW_OFFAL, RAW_COW_OFFAL, GREEN_CHILI, GREEN_CHILI),
                     16, 4, 0.1f),
 
             trade(EMERALD, 3,
-                    RecipeItem.RecipeRecord.pot(SWEET_AND_SOUR_PORK.get(), SUGAR, SUGAR, SUGAR, PORKCHOP, PORKCHOP, PORKCHOP),
+                    recipe(RecipeItem.POT, SWEET_AND_SOUR_PORK.get(), SUGAR, SUGAR, SUGAR, PORKCHOP, PORKCHOP, PORKCHOP),
                     16, 4, 0.1f),
 
             trade(EMERALD, 3,
-                    RecipeItem.RecipeRecord.pot(FISH_FLAVORED_SHREDDED_PORK.get(), BROWN_MUSHROOM, BROWN_MUSHROOM,
+                    recipe(RecipeItem.POT, FISH_FLAVORED_SHREDDED_PORK.get(), BROWN_MUSHROOM, BROWN_MUSHROOM,
                             PORKCHOP, PORKCHOP, PORKCHOP, GREEN_CHILI.get()),
                     16, 4, 0.1f)
         );
@@ -110,15 +111,15 @@ public class VillagerTradeGenerator {
             trade(FoodBiteRegistry.getItem(FoodBiteRegistry.DARK_CUISINE), 5, EMERALD, 2, 16, 5, 0.1f),
 
             trade(EMERALD, 3,
-                    RecipeItem.RecipeRecord.stockpot(PUFFERFISH_SOUP.get(), PUFFERFISH, PUFFERFISH, PUFFERFISH, SEAGRASS, SEAGRASS),
+                    recipe(RecipeItem.STOCKPOT, PUFFERFISH_SOUP.get(), PUFFERFISH, PUFFERFISH, PUFFERFISH, SEAGRASS, SEAGRASS),
                     16, 4, 0.1f),
 
             trade(EMERALD, 3,
-                    RecipeItem.RecipeRecord.stockpot(BORSCHT.get(), BEEF, BEEF, TOMATO.get(), TOMATO.get(), LETTUCE.get()),
+                    recipe(RecipeItem.STOCKPOT, BORSCHT.get(), BEEF, BEEF, TOMATO.get(), TOMATO.get(), LETTUCE.get()),
                     16, 4, 0.1f),
 
             trade(EMERALD, 3,
-                    RecipeItem.RecipeRecord.stockpot(BRAISED_BEEF_WITH_POTATOES.get(), BEEF, BEEF, BEEF, POTATO, POTATO, POTATO, POTATO),
+                    recipe(RecipeItem.STOCKPOT, BRAISED_BEEF_WITH_POTATOES.get(), BEEF, BEEF, BEEF, POTATO, POTATO, POTATO, POTATO),
                     16, 4, 0.1f)
         );
     }
@@ -138,20 +139,20 @@ public class VillagerTradeGenerator {
             trade(FEARSOME_THICK_SOUP.get(), 1, EMERALD, 5, 16, 10, 0.1f),
 
             trade(EMERALD, 5,
-                    RecipeItem.RecipeRecord.pot(FoodBiteRegistry.getItem(FoodBiteRegistry.DONGPO_PORK),
+                    recipe(RecipeItem.POT, FoodBiteRegistry.getItem(FoodBiteRegistry.DONGPO_PORK),
                             BAMBOO, BAMBOO,
                             PORKCHOP, PORKCHOP, PORKCHOP,
                             PORKCHOP, PORKCHOP, PORKCHOP),
                     16, 4, 0.1f),
 
             trade(EMERALD, 5,
-                    RecipeItem.RecipeRecord.pot(FoodBiteRegistry.getItem(FoodBiteRegistry.STARGAZY_PIE),
+                    recipe(RecipeItem.POT, FoodBiteRegistry.getItem(FoodBiteRegistry.STARGAZY_PIE),
                             COD, COD, COD, COD, COD,
                             PUMPKIN_PIE),
                     16, 4, 0.1f),
 
             trade(EMERALD, 5,
-                    RecipeItem.RecipeRecord.pot(FoodBiteRegistry.getItem(FoodBiteRegistry.NETHER_STYLE_SASHIMI),
+                    recipe(RecipeItem.POT, FoodBiteRegistry.getItem(FoodBiteRegistry.NETHER_STYLE_SASHIMI),
                             CRIMSON_FUNGUS, CRIMSON_FUNGUS,
                             WARPED_FUNGUS, WARPED_FUNGUS,
                             TROPICAL_FISH, TROPICAL_FISH,
@@ -159,12 +160,12 @@ public class VillagerTradeGenerator {
                     16, 4, 0.1f),
 
             trade(EMERALD, 5,
-                    RecipeItem.RecipeRecord.pot(FoodBiteRegistry.getItem(FoodBiteRegistry.SLIME_BALL_MEAL),
+                    recipe(RecipeItem.POT, FoodBiteRegistry.getItem(FoodBiteRegistry.SLIME_BALL_MEAL),
                             SLIME_BALL, SLIME_BALL, SLIME_BALL, SLIME_BALL),
                     16, 4, 0.1f),
 
             trade(EMERALD, 5,
-                    RecipeItem.RecipeRecord.pot(FoodBiteRegistry.getItem(FoodBiteRegistry.SPICY_CHICKEN),
+                    recipe(RecipeItem.POT, FoodBiteRegistry.getItem(FoodBiteRegistry.SPICY_CHICKEN),
                             RED_CHILI.get(), RED_CHILI.get(), RED_CHILI.get(),
                             RED_CHILI.get(), RED_CHILI.get(),
                             CHICKEN, CHICKEN, CHICKEN, CHICKEN),
@@ -176,26 +177,31 @@ public class VillagerTradeGenerator {
     private static VillagerTrade masterTrade(BootstrapContext<VillagerTrade> context) {
         var enchantments = context.lookup(Registries.ENCHANTMENT).getOrThrow(EnchantmentTags.ON_TRADED_EQUIPMENT);
         // 附魔等级同时计入交易价格。
-        var enchant = new EnchantWithLevelsFunction.Builder(UniformGenerator.between(5, 19))
+        var enchant = new EnchantWithLevelsFunction.Builder(ContextIntProviders.between(5, 19))
                 .withOptions(enchantments)
-                .includeAdditionalCostComponent()
-                .build();
-        return new VillagerTrade(new TradeCost(EMERALD, 8), new ItemStackTemplate(DIAMOND_KITCHEN_KNIFE),
-                3, 30, 0.2F, Optional.empty(), List.of(enchant));
+                .includeAdditionalCostComponent();
+        return VillagerTrade.builder(new TradeCost(EMERALD, 8), new ItemStackTemplate(DIAMOND_KITCHEN_KNIFE),
+                3, 30, 0.2F).addModifier(enchant).build();
     }
 
     // 普通物品交易
     private static VillagerTrade trade(ItemLike inputItem, int inputCount, ItemLike outputItem, int outputCount,
                                        int maxUses, int villagerXp, float priceMultiplier) {
-        return new VillagerTrade(new TradeCost(inputItem, inputCount), new ItemStackTemplate(outputItem.asItem(), outputCount),
-                maxUses, villagerXp, priceMultiplier, Optional.empty(), List.of());
+        return VillagerTrade.builder(new TradeCost(inputItem, inputCount), new ItemStackTemplate(outputItem.asItem(), outputCount),
+                maxUses, villagerXp, priceMultiplier).build();
+    }
+
+    // 注册表收集先于默认组件绑定，不能在这里创建 ItemStack。
+    private static RecipeItem.RecipeRecord recipe(Identifier type, ItemLike output, ItemLike... input) {
+        var ingredients = Arrays.stream(input).map(item -> Optional.of(new ItemStackTemplate(item.asItem()))).toList();
+        return new RecipeItem.RecipeRecord(ingredients, new ItemStackTemplate(output.asItem()), type, false);
     }
 
     // 带有指定合成菜谱的交易
     private static VillagerTrade trade(ItemLike inputItem, int inputCount, RecipeItem.RecipeRecord record,
                                        int maxUses, int villagerXp, float priceMultiplier) {
         var components = DataComponentPatch.builder().set(ModDataComponents.RECIPE_RECORD.get(), record).build();
-        return new VillagerTrade(new TradeCost(inputItem, inputCount), new ItemStackTemplate(RECIPE_ITEM, components),
-                maxUses, villagerXp, priceMultiplier, Optional.empty(), List.of());
+        return VillagerTrade.builder(new TradeCost(inputItem, inputCount), new ItemStackTemplate(RECIPE_ITEM, components),
+                maxUses, villagerXp, priceMultiplier).build();
     }
 }

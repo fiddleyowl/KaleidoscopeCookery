@@ -1,27 +1,17 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.datagen;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.datagen.advancement.BaseAdvancement;
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.advancements.AdvancementProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.advancements.AdvancementSubProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
-
-public class AdvancementGenerator extends AdvancementProvider {
-    public AdvancementGenerator(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> provider) {
-        super(packOutput, provider, List.of(
-                new ModAdvancement()
-        ));
+public class AdvancementGenerator extends AdvancementSubProvider {
+    public AdvancementGenerator(BootstrapContext<Advancement> output) {
+        super(output);
     }
 
-    private static final class ModAdvancement implements AdvancementSubProvider {
-        @Override
-        public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> saver) {
-            BaseAdvancement.generate(saver, registries);
-        }
+    @Override
+    public void generate() {
+        BaseAdvancement.generate(output);
     }
 }
