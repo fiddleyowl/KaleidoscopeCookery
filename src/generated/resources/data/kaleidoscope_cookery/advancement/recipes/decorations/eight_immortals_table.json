@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "kaleidoscope_cookery:eight_immortals_table"
+        "recipes": "kaleidoscope_cookery:eight_immortals_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

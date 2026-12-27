@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "kaleidoscope_cookery:sweet_berry_skewer"
+        "recipes": "kaleidoscope_cookery:sweet_berry_skewer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

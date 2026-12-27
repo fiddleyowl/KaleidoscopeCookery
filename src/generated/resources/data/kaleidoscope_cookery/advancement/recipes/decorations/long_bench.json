@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "kaleidoscope_cookery:long_bench"
+        "recipes": "kaleidoscope_cookery:long_bench"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

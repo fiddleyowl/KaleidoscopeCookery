@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "kaleidoscope_cookery:hercules_ham_bat"
+        "recipes": "kaleidoscope_cookery:hercules_ham_bat"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

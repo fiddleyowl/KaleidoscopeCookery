@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "kaleidoscope_cookery:red_lantern_string"
+        "recipes": "kaleidoscope_cookery:red_lantern_string"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

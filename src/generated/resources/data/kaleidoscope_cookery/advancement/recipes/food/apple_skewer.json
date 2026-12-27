@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "kaleidoscope_cookery:apple_skewer"
+        "recipes": "kaleidoscope_cookery:apple_skewer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

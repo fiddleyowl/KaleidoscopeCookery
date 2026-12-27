@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "kaleidoscope_cookery:kitchen_shelf"
+        "recipes": "kaleidoscope_cookery:kitchen_shelf"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
