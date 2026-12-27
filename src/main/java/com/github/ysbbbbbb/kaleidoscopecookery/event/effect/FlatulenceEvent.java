@@ -3,6 +3,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.event.effect;
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModEffects;
 import com.github.ysbbbbbb.kaleidoscopecookery.network.message.SimpleC2SModMessage;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -12,7 +13,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid = KaleidoscopeCookery.MOD_ID, value = Dist.CLIENT)
 public class FlatulenceEvent {
@@ -23,7 +23,7 @@ public class FlatulenceEvent {
             if (!isInGame()) {
                 return;
             }
-            if (event.getAction() != GLFW.GLFW_PRESS) {
+            if (event.getAction() != InputConstants.PRESS) {
                 return;
             }
             LocalPlayer player = Minecraft.getInstance().player;
@@ -42,11 +42,11 @@ public class FlatulenceEvent {
     private static boolean isInGame() {
         Minecraft mc = Minecraft.getInstance();
         // 不能是加载界面
-        if (mc.getOverlay() != null) {
+        if (mc.gui.overlay() != null) {
             return false;
         }
         // 不能打开任何 GUI
-        if (mc.screen != null) {
+        if (mc.gui.screen() != null) {
             return false;
         }
         // 当前窗口捕获鼠标操作

@@ -22,7 +22,7 @@ public class KaleidoscopeCookery {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public KaleidoscopeCookery(IEventBus modEventBus, ModContainer modContainer) {
-        modContainer.registerConfig(ModConfig.Type.COMMON, GeneralConfig.init());
+        modContainer.registerConfig(ModConfig.Type.LOCAL, GeneralConfig.init(), MOD_ID + "-common.toml");
         modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.init());
 
         modEventBus.addListener(NetworkHandler::registerPacket);

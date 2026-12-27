@@ -35,8 +35,8 @@ import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.Collection;
 
-import static net.neoforged.neoforge.common.Tags.Blocks.GLASS_BLOCKS_COLORLESS;
-import static net.neoforged.neoforge.common.Tags.Blocks.GLASS_PANES_COLORLESS;
+import static net.neoforged.neoforge.common.Tags.BlockItems.GLASS_BLOCKS_COLORLESS;
+import static net.neoforged.neoforge.common.Tags.BlockItems.GLASS_PANES_COLORLESS;
 
 public class BambooTrayBlockEntity extends BaseBlockEntity implements WorldlyContainer, IBambooTray {
     private static final int[] SLOTS = {0, 1, 2, 3};
@@ -145,7 +145,7 @@ public class BambooTrayBlockEntity extends BaseBlockEntity implements WorldlyCon
         }
         for (int y = above.getY(); y <= level.getMaxY(); y++) {
             BlockState state = level.getBlockState(new BlockPos(pos.getX(), y, pos.getZ()));
-            if (state.isAir() || state.is(GLASS_BLOCKS_COLORLESS) || state.is(GLASS_PANES_COLORLESS) || state.is(ModBlocks.BAMBOO_TRAY.get())) {
+            if (state.isAir() || state.is(GLASS_BLOCKS_COLORLESS.block()) || state.is(GLASS_PANES_COLORLESS.block()) || state.is(ModBlocks.BAMBOO_TRAY.get())) {
                 continue;
             }
             return false;

@@ -44,8 +44,8 @@ public class HerculesHamBatItem extends WithTooltipsBlockItem {
             Level level = player.level();
             double ratioX = Mth.sin(attacker.getYRot() * Mth.DEG_TO_RAD);
             double ratioZ = -Mth.cos(attacker.getYRot() * Mth.DEG_TO_RAD);
-            target.knockback(KNOCKBACK_STRENGTH, ratioX, ratioZ);
-            target.hurtMarked = true;
+            target.knockback(KNOCKBACK_STRENGTH, ratioX, ratioZ, player.damageSources().playerAttack(player), 0);
+            target.syncVelocity = true;
 
             // 1.21 才有重锤，使用重锤音效
             level.playSound(null, target.getX(), target.getY(), target.getZ(),

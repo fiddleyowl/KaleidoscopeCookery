@@ -18,7 +18,7 @@ import java.util.List;
 public class InstantSmeltingEffect {
     public static void onGetDrops(BlockState state, ServerLevel level, Entity entity, CallbackInfoReturnable<List<ItemStack>> cir) {
         // 只允许冶炼矿物
-        if (!state.is(Tags.Blocks.ORES) || !(entity instanceof LivingEntity living)) {
+        if (!state.is(Tags.BlockItems.ORES.block()) || !(entity instanceof LivingEntity living)) {
             return;
         }
 

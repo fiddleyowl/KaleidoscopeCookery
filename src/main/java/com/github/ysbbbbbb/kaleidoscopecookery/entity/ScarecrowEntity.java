@@ -345,7 +345,7 @@ public class ScarecrowEntity extends LivingEntity {
     private void respawnEntityOnShoulder(CompoundTag tag) {
         if (this.level() instanceof ServerLevel serverLevel && !tag.isEmpty()) {
             ValueInput input = TagValueInput.create(ProblemReporter.DISCARDING, serverLevel.registryAccess(), tag);
-            EntityType.create(input, serverLevel, EntitySpawnReason.LOAD).ifPresent(entity -> {
+            EntityType.create(input, serverLevel, new EntitySpawnRequest(EntitySpawnReason.LOAD, false)).ifPresent(entity -> {
                 entity.setPos(this.getX(), this.getY() + 1.675, this.getZ());
                 serverLevel.addWithUUID(entity);
             });
