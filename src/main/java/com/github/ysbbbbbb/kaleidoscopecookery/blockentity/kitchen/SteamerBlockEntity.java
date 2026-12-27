@@ -19,7 +19,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.ContainerHelper;
@@ -271,7 +270,7 @@ public class SteamerBlockEntity extends BaseBlockEntity implements ISteamer {
         for (int i = 0; i < steamer.items.size(); i++) {
             if (steamer.cookingProgress[i] > 0) {
                 hasCooking = true;
-                steamer.cookingProgress[i] = Mth.clamp(steamer.cookingProgress[i] - 2, 0, steamer.cookingTime[i]);
+                steamer.cookingProgress[i] = Math.clamp(steamer.cookingProgress[i] - 2, 0, steamer.cookingTime[i]);
             }
         }
 

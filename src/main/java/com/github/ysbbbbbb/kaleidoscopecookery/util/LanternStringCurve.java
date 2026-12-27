@@ -1,6 +1,5 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.util;
 
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -35,7 +34,7 @@ public final class LanternStringCurve {
         double horizDist = Math.hypot(delta.x, delta.z);
         double sag = horizDist < 0.05 ? 0.0 : Math.min(2.4, horizDist * 0.12 + 0.15);
 
-        int segments = Mth.clamp((int) Math.ceil(dist * 3.0), 8, 48);
+        int segments = Math.clamp((int) Math.ceil(dist * 3.0), 8, 48);
         Vec3[] points = new Vec3[segments + 1];
 
         double minX = 0, minY = 0, minZ = 0;

@@ -6,7 +6,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +41,7 @@ public class StrawBlocks extends RotatedPillarBlock {
             return;
         }
         // 完全免伤，但是稻草有几率会被破坏
-        double possibility = Mth.clamp(fallDistance / 30.0, 0.0, 1.0);
+        double possibility = Math.clamp(fallDistance / 30.0, 0.0, 1.0);
         if (level.getRandom().nextFloat() < possibility) {
             level.destroyBlock(pos, false);
             popResource(level, pos, new ItemStack(ModItems.RICE_PANICLE.get(), 5));

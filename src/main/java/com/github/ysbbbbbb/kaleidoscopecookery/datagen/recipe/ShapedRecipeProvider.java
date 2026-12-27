@@ -50,9 +50,9 @@ public class ShapedRecipeProvider extends ModRecipeProvider {
                 .pattern("WWW")
                 .pattern("WWW")
                 .pattern("S  ")
-                .define('W', Items.RED_WOOL)
+                .define('W', Items.WOOL.red())
                 .define('S', Items.STICK)
-                .unlockedBy("has_red_wool", has(Items.RED_WOOL))
+                .unlockedBy("has_red_wool", has(Items.WOOL.red()))
                 .save(consumer);
 
         shaped(RecipeCategory.DECORATIONS, ModItems.SCARECROW.get())

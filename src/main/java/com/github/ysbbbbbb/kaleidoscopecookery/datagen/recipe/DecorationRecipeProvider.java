@@ -77,9 +77,9 @@ public class DecorationRecipeProvider extends ModRecipeProvider {
                 .pattern("PDP")
                 .define('P', Items.PAPER)
                 .define('C', Items.IRON_CHAIN)
-                .define('D', Items.RED_DYE)
+                .define('D', Items.DYE.red())
                 .define('L', Items.CANDLE)
-                .unlockedBy("has_red_dye", has(Items.RED_DYE))
+                .unlockedBy("has_red_dye", has(Items.DYE.red()))
                 .save(consumer);
 
         shaped(RecipeCategory.DECORATIONS, ModItems.RED_LANTERN_STRING.get())

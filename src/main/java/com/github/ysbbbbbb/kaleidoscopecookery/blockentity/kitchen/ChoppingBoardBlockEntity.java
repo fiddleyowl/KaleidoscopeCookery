@@ -18,7 +18,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -132,7 +131,7 @@ public class ChoppingBoardBlockEntity extends BaseBlockEntity implements IChoppi
                     .get(ModEnchantments.QUICK_KNIFE)
                     .map(cutterItem::getEnchantmentLevel)
                     .orElse(0);
-            enchantmentLevel = Mth.clamp(enchantmentLevel, 0, 2);
+            enchantmentLevel = Math.clamp(enchantmentLevel, 0, 2);
             this.currentCutCount = Math.min(this.maxCutCount, this.currentCutCount + (1 << enchantmentLevel));
             this.playParticlesSound();
             this.refresh();

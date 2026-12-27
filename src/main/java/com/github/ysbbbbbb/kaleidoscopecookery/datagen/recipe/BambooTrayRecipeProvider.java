@@ -70,7 +70,7 @@ public class BambooTrayRecipeProvider extends ModRecipeProvider {
                 .setDuration(WETTING_DURATION)
                 .save(consumer, "dirt_to_mud");
         BambooTrayRecipeBuilder.wetting()
-                .setIngredient(Blocks.COPPER_BLOCK)
+                .setIngredient(Blocks.COPPER_BLOCK.weathering().unaffected())
                 .setResult(Blocks.OXIDIZED_COPPER)
                 .setDuration(WETTING_DURATION)
                 .save(consumer, "copper_block_to_oxidized_copper");
@@ -80,22 +80,22 @@ public class BambooTrayRecipeProvider extends ModRecipeProvider {
                 .setDuration(WETTING_DURATION)
                 .save(consumer, "dried_kelp_to_kelp");
 
-        addConcretePowderRecipe(consumer, Blocks.WHITE_CONCRETE_POWDER, Blocks.WHITE_CONCRETE, "white");
-        addConcretePowderRecipe(consumer, Blocks.ORANGE_CONCRETE_POWDER, Blocks.ORANGE_CONCRETE, "orange");
-        addConcretePowderRecipe(consumer, Blocks.MAGENTA_CONCRETE_POWDER, Blocks.MAGENTA_CONCRETE, "magenta");
-        addConcretePowderRecipe(consumer, Blocks.LIGHT_BLUE_CONCRETE_POWDER, Blocks.LIGHT_BLUE_CONCRETE, "light_blue");
-        addConcretePowderRecipe(consumer, Blocks.YELLOW_CONCRETE_POWDER, Blocks.YELLOW_CONCRETE, "yellow");
-        addConcretePowderRecipe(consumer, Blocks.LIME_CONCRETE_POWDER, Blocks.LIME_CONCRETE, "lime");
-        addConcretePowderRecipe(consumer, Blocks.PINK_CONCRETE_POWDER, Blocks.PINK_CONCRETE, "pink");
-        addConcretePowderRecipe(consumer, Blocks.GRAY_CONCRETE_POWDER, Blocks.GRAY_CONCRETE, "gray");
-        addConcretePowderRecipe(consumer, Blocks.LIGHT_GRAY_CONCRETE_POWDER, Blocks.LIGHT_GRAY_CONCRETE, "light_gray");
-        addConcretePowderRecipe(consumer, Blocks.CYAN_CONCRETE_POWDER, Blocks.CYAN_CONCRETE, "cyan");
-        addConcretePowderRecipe(consumer, Blocks.PURPLE_CONCRETE_POWDER, Blocks.PURPLE_CONCRETE, "purple");
-        addConcretePowderRecipe(consumer, Blocks.BLUE_CONCRETE_POWDER, Blocks.BLUE_CONCRETE, "blue");
-        addConcretePowderRecipe(consumer, Blocks.BROWN_CONCRETE_POWDER, Blocks.BROWN_CONCRETE, "brown");
-        addConcretePowderRecipe(consumer, Blocks.GREEN_CONCRETE_POWDER, Blocks.GREEN_CONCRETE, "green");
-        addConcretePowderRecipe(consumer, Blocks.RED_CONCRETE_POWDER, Blocks.RED_CONCRETE, "red");
-        addConcretePowderRecipe(consumer, Blocks.BLACK_CONCRETE_POWDER, Blocks.BLACK_CONCRETE, "black");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.white(), Blocks.CONCRETE.white(), "white");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.orange(), Blocks.CONCRETE.orange(), "orange");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.magenta(), Blocks.CONCRETE.magenta(), "magenta");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.lightBlue(), Blocks.CONCRETE.lightBlue(), "light_blue");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.yellow(), Blocks.CONCRETE.yellow(), "yellow");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.lime(), Blocks.CONCRETE.lime(), "lime");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.pink(), Blocks.CONCRETE.pink(), "pink");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.gray(), Blocks.CONCRETE.gray(), "gray");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.lightGray(), Blocks.CONCRETE.lightGray(), "light_gray");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.cyan(), Blocks.CONCRETE.cyan(), "cyan");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.purple(), Blocks.CONCRETE.purple(), "purple");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.blue(), Blocks.CONCRETE.blue(), "blue");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.brown(), Blocks.CONCRETE.brown(), "brown");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.green(), Blocks.CONCRETE.green(), "green");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.red(), Blocks.CONCRETE.red(), "red");
+        addConcretePowderRecipe(consumer, Blocks.CONCRETE_POWDER.black(), Blocks.CONCRETE.black(), "black");
     }
 
     private static void addConcretePowderRecipe(RecipeOutput consumer, Block powder, Block concrete, String color) {

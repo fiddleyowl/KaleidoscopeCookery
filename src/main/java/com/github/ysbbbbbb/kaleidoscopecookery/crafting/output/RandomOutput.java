@@ -8,7 +8,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -51,7 +50,7 @@ public record RandomOutput(Optional<ItemStackTemplate> resultTemplate, float cha
     }
 
     public RandomOutput(Holder<Item> tag, int count, DataComponentPatch components, float chance) {
-        this(toTemplate(tag, count, components), Mth.clamp(chance, 0.0F, 1.0F));
+        this(toTemplate(tag, count, components), Math.clamp(chance, 0.0F, 1.0F));
     }
 
     private static Optional<ItemStackTemplate> toTemplate(Holder<Item> item, int count, DataComponentPatch components) {
