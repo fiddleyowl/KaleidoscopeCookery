@@ -5,14 +5,15 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.ChoppingBoard
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.ModModelEvent;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -60,9 +61,9 @@ public class ChoppingBoardBlockEntityRender implements BlockEntityRenderer<Chopp
 
         poseStack.pushPose();
         poseStack.translate(0.5D, 0, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.rotationSteps * 90));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.rotationSteps * 90));
         poseStack.translate(-0.5D, 0.125, -0.5D);
-        ModModelEvent.submitModel(state.model, state, poseStack, collector, Sheets.cutoutBlockSheet());
+        ModModelEvent.submitModel(state.model, state, poseStack, collector, RenderTypes.entityCutoutCull(TextureAtlas.LOCATION_BLOCKS));
         poseStack.popPose();
     }
 

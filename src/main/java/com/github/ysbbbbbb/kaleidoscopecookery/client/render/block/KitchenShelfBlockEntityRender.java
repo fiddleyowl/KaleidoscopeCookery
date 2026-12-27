@@ -53,7 +53,7 @@ public class KitchenShelfBlockEntityRender implements BlockEntityRenderer<Kitche
 
         poseStack.pushPose();
         poseStack.translate(0.5, 0, 0.5);
-        poseStack.mulPose(Axis.YN.rotationDegrees(state.rotation));
+        poseStack.rotate(Axis.YN.rotationDegrees(state.rotation));
 
         // 以朝北的厨架为基准，每层从后往前放四排，每排两个。
         var tilt = Axis.XP.rotationDegrees(45);
@@ -68,7 +68,7 @@ public class KitchenShelfBlockEntityRender implements BlockEntityRenderer<Kitche
                     0.7 + layer * -0.5,
                     0.3 - odd * 0.20
             );
-            poseStack.mulPose(tilt);
+            poseStack.rotate(tilt);
             poseStack.scale(0.5f, 0.5f, 0.5f);
             ModModelEvent.submitItem(state.item, state, poseStack, collector);
             poseStack.popPose();

@@ -4,6 +4,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.TableBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.TableBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.ModModelEvent;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemStackHandler;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -26,7 +27,6 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.BiFunction;
@@ -106,7 +106,7 @@ public class TableBlockEntityRender implements BlockEntityRenderer<TableBlockEnt
             int rotation = axis == Direction.Axis.X ? 180 : 270;
             poseStack.pushPose();
             poseStack.translate(0.5, 0, 0.5);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-rotation));
+            poseStack.rotate(Axis.YP.rotationDegrees(-rotation));
             poseStack.translate(-0.5, 0, -0.5);
             ModModelEvent.submitModel(state.carpet, state, poseStack, collector, RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS));
             poseStack.popPose();
@@ -185,9 +185,9 @@ public class TableBlockEntityRender implements BlockEntityRenderer<TableBlockEnt
 
     private void rotation(PoseStack poseStack, Direction.Axis axis) {
         if (axis == Direction.Axis.X) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(180));
+            poseStack.rotate(Axis.YP.rotationDegrees(180));
         } else {
-            poseStack.mulPose(Axis.YP.rotationDegrees(90));
+            poseStack.rotate(Axis.YP.rotationDegrees(90));
         }
     }
 

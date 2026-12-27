@@ -2,6 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.client.render.block;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.FruitBasketBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.ModModelEvent;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemStackHandler;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -16,7 +17,6 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jspecify.annotations.Nullable;
 
 public class FruitBasketBlockEntityRender implements BlockEntityRenderer<FruitBasketBlockEntity, FruitBasketBlockEntityRender.State> {
@@ -53,7 +53,7 @@ public class FruitBasketBlockEntityRender implements BlockEntityRenderer<FruitBa
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(0.5, 0, 0.5);
-        poseStack.mulPose(Axis.YN.rotationDegrees(state.rotation));
+        poseStack.rotate(Axis.YN.rotationDegrees(state.rotation));
         poseStack.translate(-0.5, 0, -0.5);
         poseStack.translate(0.1, 0.3, 0.35);
         for (int i = 0; i < 2; i++) {
@@ -65,8 +65,8 @@ public class FruitBasketBlockEntityRender implements BlockEntityRenderer<FruitBa
                     poseStack.translate(0.15, 0, 0);
                     poseStack.pushPose();
                     poseStack.translate(0, 0, index % 2 == 0 ? -0.01f : 0.01f);
-                    poseStack.mulPose(Axis.YN.rotationDegrees(90));
-                    poseStack.mulPose(Axis.XN.rotationDegrees(-30));
+                    poseStack.rotate(Axis.YN.rotationDegrees(90));
+                    poseStack.rotate(Axis.XN.rotationDegrees(-30));
                     poseStack.scale(0.375f, 0.375f, 0.375f);
                     ModModelEvent.submitItem(item, state, poseStack, collector);
                     poseStack.popPose();

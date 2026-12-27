@@ -66,7 +66,7 @@ public class PotBlockEntityRender implements BlockEntityRenderer<PotBlockEntity,
         // 焦糊程度，菜变黑
         if (pot.getStatus() == PotBlockEntity.BURNT) {
             int tick = pot.getCurrentTick();
-            int burntLevel = Mth.clamp(tick / 25, 0, 16);
+            int burntLevel = Math.clamp(tick / 25, 0, 16);
             state.lightCoords = OverlayTexture.u(burntLevel);
         }
 
@@ -103,8 +103,8 @@ public class PotBlockEntityRender implements BlockEntityRenderer<PotBlockEntity,
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(0.5, 0.1, 0.5);
-        poseStack.mulPose(Axis.YN.rotationDegrees(state.rotation));
-        poseStack.mulPose(Axis.XN.rotationDegrees(90));
+        poseStack.rotate(Axis.YN.rotationDegrees(state.rotation));
+        poseStack.rotate(Axis.XN.rotationDegrees(90));
         poseStack.scale(0.5f, 0.5f, 0.5f);
 
         for (int i = 0; i < state.items.length; i++) {
@@ -121,10 +121,10 @@ public class PotBlockEntityRender implements BlockEntityRenderer<PotBlockEntity,
     private void submitItem(State state, PoseStack poseStack, SubmitNodeCollector collector, int index, ItemStackRenderState item) {
         poseStack.pushPose();
 
-        poseStack.mulPose(Axis.ZN.rotationDegrees(state.itemRotations[index]));
+        poseStack.rotate(Axis.ZN.rotationDegrees(state.itemRotations[index]));
         if (state.elapsedMillis < 1000) {
             poseStack.translate(0, 0, state.itemHeights[index]);
-            poseStack.mulPose(Axis.XN.rotationDegrees(720f / 1000 * state.elapsedMillis));
+            poseStack.rotate(Axis.XN.rotationDegrees(720f / 1000 * state.elapsedMillis));
         }
         ModModelEvent.submitItem(item, state, poseStack, collector);
 

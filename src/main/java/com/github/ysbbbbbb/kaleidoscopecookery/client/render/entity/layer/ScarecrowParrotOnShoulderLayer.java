@@ -32,7 +32,7 @@ public class ScarecrowParrotOnShoulderLayer extends RenderLayer<ScarecrowRender.
         poseStack.translate(0.625F, -1.675F, 0.0625F);
         collector.submitModel(
                 this.model, parrot, poseStack, ParrotRenderer.getVariantTexture(parrot.variant),
-                packedLight, OverlayTexture.NO_OVERLAY, state.outlineColor, null
+                packedLight, OverlayTexture.NO_OVERLAY, state.outlineColor
         );
         poseStack.popPose();
     }

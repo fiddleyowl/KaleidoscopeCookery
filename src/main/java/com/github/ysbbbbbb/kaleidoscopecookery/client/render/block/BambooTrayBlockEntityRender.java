@@ -71,8 +71,8 @@ public class BambooTrayBlockEntityRender implements BlockEntityRenderer<BambooTr
                         0.14 + copy * 0.01 + slot * 0.005,
                         SLOT_POSITIONS[slot][1] + zOffset
                 );
-                poseStack.mulPose(Axis.XP.rotationDegrees(90));
-                poseStack.mulPose(Axis.ZP.rotationDegrees(random.nextFloat() * 360));
+                poseStack.rotate(Axis.XP.rotationDegrees(90));
+                poseStack.rotate(Axis.ZP.rotationDegrees(random.nextFloat() * 360));
                 poseStack.scale(0.5F, 0.5F, 0.5F);
                 ModModelEvent.submitItem(items[copy], state, poseStack, collector);
                 poseStack.popPose();

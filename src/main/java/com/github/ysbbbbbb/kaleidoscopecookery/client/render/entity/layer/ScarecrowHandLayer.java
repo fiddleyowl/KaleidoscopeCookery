@@ -24,16 +24,16 @@ public class ScarecrowHandLayer extends ItemInHandLayer<ScarecrowRender.State, S
 
             poseStack.pushPose();
             this.getParentModel().translateToHand(state, arm, poseStack);
-            poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
-            poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+            poseStack.rotate(Axis.XP.rotationDegrees(-90.0F));
+            poseStack.rotate(Axis.YP.rotationDegrees(180.0F));
             if (isLeft) {
                 poseStack.translate(-0.125, 0, -1.375);
-                poseStack.mulPose(Axis.ZP.rotationDegrees(90));
+                poseStack.rotate(Axis.ZP.rotationDegrees(90));
             } else {
                 poseStack.translate(0.125, 0, -1.375);
-                poseStack.mulPose(Axis.ZP.rotationDegrees(-90));
+                poseStack.rotate(Axis.ZP.rotationDegrees(-90));
             }
-            poseStack.mulPose(Axis.XP.rotationDegrees(85));
+            poseStack.rotate(Axis.XP.rotationDegrees(85));
             poseStack.scale(0.75F, 0.75F, 0.75F);
             item.submit(poseStack, collector, packedLight, OverlayTexture.NO_OVERLAY, state.outlineColor);
             poseStack.popPose();

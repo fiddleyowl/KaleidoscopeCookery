@@ -42,7 +42,7 @@ public class KitchenwareRacksBlockEntityRender implements BlockEntityRenderer<Ki
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.translate(0.5, 0, 0.5);
-        poseStack.mulPose(Axis.YN.rotationDegrees(state.rotation));
+        poseStack.rotate(Axis.YN.rotationDegrees(state.rotation));
 
         if (!state.itemLeft.isEmpty()) {
             poseStack.pushPose();
@@ -61,9 +61,9 @@ public class KitchenwareRacksBlockEntityRender implements BlockEntityRenderer<Ki
 
     private void submitItem(ItemStackRenderState item, PoseStack poseStack, SubmitNodeCollector collector, State state) {
         poseStack.scale(0.75f, 0.75f, 0.75f);
-        poseStack.mulPose(Axis.XN.rotationDegrees(180));
-        poseStack.mulPose(Axis.YN.rotationDegrees(-25));
-        poseStack.mulPose(Axis.ZN.rotationDegrees(45));
+        poseStack.rotate(Axis.XN.rotationDegrees(180));
+        poseStack.rotate(Axis.YN.rotationDegrees(-25));
+        poseStack.rotate(Axis.ZN.rotationDegrees(45));
         ModModelEvent.submitItem(item, state, poseStack, collector);
     }
 

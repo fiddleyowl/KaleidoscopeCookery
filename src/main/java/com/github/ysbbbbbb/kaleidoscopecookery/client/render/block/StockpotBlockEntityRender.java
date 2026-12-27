@@ -146,11 +146,11 @@ public class StockpotBlockEntityRender implements BlockEntityRenderer<StockpotBl
             float yRot = (animationSeed % 2 == 0 ? -1 : 1) * 20 + animationSeed % 10;
 
             poseStack.pushPose();
-            poseStack.mulPose(Axis.XP.rotationDegrees(85 + animationSeed % 10));
+            poseStack.rotate(Axis.XP.rotationDegrees(85 + animationSeed % 10));
             poseStack.scale(0.5f, 0.5f, 0.5f);
             poseStack.translate(0.9 + offsetX, 0.9 + offsetY, -0.5 + offsetZ);
-            poseStack.mulPose(Axis.YP.rotationDegrees(yRot));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(animationSeed % 360));
+            poseStack.rotate(Axis.YP.rotationDegrees(yRot));
+            poseStack.rotate(Axis.ZP.rotationDegrees(animationSeed % 360));
             ModModelEvent.submitItem(item.model(), state, poseStack, collector);
             poseStack.popPose();
         }

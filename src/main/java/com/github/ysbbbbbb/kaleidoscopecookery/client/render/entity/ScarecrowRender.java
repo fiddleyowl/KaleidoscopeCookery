@@ -13,10 +13,10 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
 import net.minecraft.client.renderer.entity.state.ParrotRenderState;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.parrot.Parrot;
@@ -49,7 +49,7 @@ public class ScarecrowRender extends LivingEntityRenderer<ScarecrowEntity, Scare
         if (tag.isEmpty()) {
             return;
         }
-        EntityType.byString(tag.getStringOr("id", "")).filter(type -> type == EntityTypes.PARROT).ifPresent(type -> {
+        if (BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.PARROT).equals(Identifier.tryParse(tag.getStringOr("id", "")))) {
             ParrotRenderState parrot = new ParrotRenderState();
             parrot.variant = Parrot.Variant.byId(tag.getIntOr("Variant", 0));
             parrot.pose = ParrotModel.Pose.ON_SHOULDER;
@@ -59,15 +59,15 @@ public class ScarecrowRender extends LivingEntityRenderer<ScarecrowEntity, Scare
             parrot.yRot = state.yRot;
             parrot.xRot = state.xRot;
             state.shoulderParrot = parrot;
-        });
+        }
     }
 
     @Override
     protected void setupRotations(State state, PoseStack poseStack, float yBodyRot, float scale) {
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - yBodyRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(180.0F - yBodyRot));
         float time = state.hitAnimationTime;
         if (time < 5.0F) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(Mth.sin(time / 1.5F * Mth.PI) * 3.0F));
+            poseStack.rotate(Axis.YP.rotationDegrees(Mth.sin(time / 1.5F * Mth.PI) * 3.0F));
         }
     }
 

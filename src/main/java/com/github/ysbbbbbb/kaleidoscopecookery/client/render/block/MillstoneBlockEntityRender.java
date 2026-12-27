@@ -93,10 +93,10 @@ public class MillstoneBlockEntityRender implements BlockEntityRenderer<Millstone
     private void submitBody(State state, PoseStack poseStack, SubmitNodeCollector collector) {
         poseStack.pushPose();
         poseStack.translate(0.5, 1.5, 0.5);
-        poseStack.mulPose(Axis.ZN.rotationDegrees(180));
-        poseStack.mulPose(Axis.YN.rotationDegrees(180 - state.facingDeg));
+        poseStack.rotate(Axis.ZN.rotationDegrees(180));
+        poseStack.rotate(Axis.YN.rotationDegrees(180 - state.facingDeg));
         collector.submitModel(this.bodyModel, state, poseStack, TEXTURE,
-                state.lightCoords, OverlayTexture.NO_OVERLAY, 0, null);
+                state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();
     }
 
@@ -106,8 +106,8 @@ public class MillstoneBlockEntityRender implements BlockEntityRenderer<Millstone
             poseStack.pushPose();
             poseStack.translate(0, 0.875, 0);
             poseStack.rotateAround(Axis.YP.rotationDegrees(i * 45 + source.nextInt(15)), 0.5f, 0, 0.5f);
-            poseStack.mulPose(Axis.YP.rotationDegrees(source.nextInt(20)));
-            poseStack.mulPose(Axis.XN.rotationDegrees(80 + source.nextInt(20)));
+            poseStack.rotate(Axis.YP.rotationDegrees(source.nextInt(20)));
+            poseStack.rotate(Axis.XN.rotationDegrees(80 + source.nextInt(20)));
             poseStack.scale(0.65F, 0.65F, 0.65F);
             state.item.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();

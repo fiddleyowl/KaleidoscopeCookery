@@ -76,7 +76,7 @@ public class MobSoupBaseRender extends FluidSoupBaseRender {
 
         poseStack.pushPose();
         poseStack.translate(0.5, 0.5, 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(animationSeed % 360));
+        poseStack.rotate(Axis.YP.rotationDegrees(animationSeed % 360));
         poseStack.translate(-0.5, -0.5, -0.5);
         poseStack.scale(0.5f, 0.5f, 0.5f);
         Minecraft.getInstance().getEntityRenderDispatcher().submit(mobRenderState, camera, 1, 0.375f + entityY, 1, poseStack, collector);

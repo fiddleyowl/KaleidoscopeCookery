@@ -60,11 +60,11 @@ public class ColdCutHamSlicesBlockEntityRender implements BlockEntityRenderer<Co
         poseStack.pushPose();
 
         poseStack.translate(0.5, 1.5, 0.5);
-        poseStack.mulPose(Axis.ZN.rotationDegrees(180));
-        poseStack.mulPose(Axis.YN.rotationDegrees(180 - state.facingDeg));
+        poseStack.rotate(Axis.ZN.rotationDegrees(180));
+        poseStack.rotate(Axis.YN.rotationDegrees(180 - state.facingDeg));
         collector.submitModel(
                 this.coldCutHamSlicesModel, state.bites, poseStack, COLD_CUT_HAM_SLICES_TEXTURE,
-                state.lightCoords, OverlayTexture.NO_OVERLAY, 0, null
+                state.lightCoords, OverlayTexture.NO_OVERLAY, 0
         );
         poseStack.popPose();
     }

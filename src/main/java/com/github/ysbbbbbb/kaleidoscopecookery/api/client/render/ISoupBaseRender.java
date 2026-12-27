@@ -4,11 +4,13 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.StockpotBlock
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.SheetedDecalTextureGenerator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -23,7 +25,8 @@ import org.joml.Matrix4f;
 
 public interface ISoupBaseRender {
     RenderType SOUP_SURFACE = RenderType.create("kaleidoscope_cookery:soup_surface",
-            RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT_CULL)
+            RenderSetup.builder(stage -> RenderPipelines.entity(new RenderPipelines.EntityParameters(
+                    EntityRenderPipelineVariant.TRANSLUCENT_CULL, stage)))
                     .withTexture("Sampler0", TextureAtlas.LOCATION_BLOCKS)
                     .useLightmap()
                     .useOverlay()
@@ -46,7 +49,8 @@ public interface ISoupBaseRender {
         ModelFeatureRenderer.CrumblingOverlay breakProgress = state.breakProgress;
         if (breakProgress != null) {
             // 裂纹在汤面绘制后叠加。
-            RenderType crackRenderType = ModelBakery.DESTROY_TYPES.get(breakProgress.progress());
+            RenderType crackRenderType = (Minecraft.getInstance().gameRenderer.useImprovedTransparency()
+                    ? ModelBakery.DESTROY_TYPES_OIT : ModelBakery.DESTROY_TYPES).get(breakProgress.progress());
             collector.order(1).submitCustomGeometry(poseStack, crackRenderType, (pose, buffer) -> {
                 VertexConsumer decal = new SheetedDecalTextureGenerator(buffer, breakProgress.cameraPose(), 1.0F);
                 drawSurface(state, pose.pose(), decal);

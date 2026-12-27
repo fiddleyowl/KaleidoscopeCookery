@@ -72,8 +72,8 @@ public class RecipeBlockEntityRender implements BlockEntityRenderer<RecipeBlockE
 
         poseStack.pushPose();
         poseStack.translate(0.5, 0.5, 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-state.rotationY * 90));
-        poseStack.mulPose(Axis.XP.rotationDegrees(90 - state.attachFace.ordinal() * 90));
+        poseStack.rotate(Axis.YP.rotationDegrees(-state.rotationY * 90));
+        poseStack.rotate(Axis.XP.rotationDegrees(90 - state.attachFace.ordinal() * 90));
         poseStack.translate(-0.5, -0.5, -0.5);
         poseStack.scale(0.5f, 0.5f, 0.5f);
 

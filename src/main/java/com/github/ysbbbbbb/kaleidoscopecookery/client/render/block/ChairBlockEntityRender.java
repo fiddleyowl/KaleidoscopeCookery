@@ -52,7 +52,7 @@ public class ChairBlockEntityRender implements BlockEntityRenderer<ChairBlockEnt
 
         poseStack.pushPose();
         poseStack.translate(0.5, 0, 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-state.rotationSteps * 90));
+        poseStack.rotate(Axis.YP.rotationDegrees(-state.rotationSteps * 90));
         poseStack.translate(-0.5, 0, -0.5);
         ModModelEvent.submitModel(state.carpet, state, poseStack, collector, RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS));
         poseStack.popPose();

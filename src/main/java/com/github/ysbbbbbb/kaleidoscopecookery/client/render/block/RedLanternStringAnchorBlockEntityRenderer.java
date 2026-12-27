@@ -7,7 +7,6 @@ import com.github.ysbbbbbb.kaleidoscopecookery.util.LanternStringCurve;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -82,7 +81,7 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
             Vec3[] points = curve.getPoints();
             int[] lights = new int[points.length];
             for (int i = 0; i < points.length; i++) {
-                lights[i] = LevelRenderer.getLightCoords(level, BlockPos.containing(startWorld.add(points[i])));
+                lights[i] = LightCoordsUtil.getLightCoords(level, BlockPos.containing(startWorld.add(points[i])));
             }
             state.connections.add(new Connection(curve, lights));
         }
@@ -188,16 +187,16 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
 
             poseStack.pushPose();
             poseStack.translate(pos.x, pos.y, pos.z);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(swayZ));
-            poseStack.mulPose(Axis.XP.rotationDegrees(swayX));
+            poseStack.rotate(Axis.ZP.rotationDegrees(swayZ));
+            poseStack.rotate(Axis.XP.rotationDegrees(swayX));
             poseStack.scale(LANTERN_SCALE, LANTERN_SCALE, LANTERN_SCALE);
             // Java 实体模型 Y 轴向下，需要旋转 180 度翻正
             // 并将挂环顶部对齐到绳索点
-            poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(180.0F));
             poseStack.translate(0.0, -8.5 / 16.0, 0.0);
 
             collector.submitModel(this.lanternModel, Unit.INSTANCE, poseStack, LANTERN_TEXTURE,
-                    LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0, null);
+                    LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
         }
     }

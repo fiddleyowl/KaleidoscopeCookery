@@ -6,6 +6,8 @@ import com.mojang.blaze3d.vertex.QuadInstance;
 import com.mojang.blaze3d.vertex.SheetedDecalTextureGenerator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.Model;
+import net.minecraft.client.renderer.SubmitNodeCollection;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
@@ -17,10 +19,12 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -78,6 +82,16 @@ public class ModModelEvent {
         }
     }
 
+    public static <S> void submitModel(Model<? super S> model, S animation, PoseStack poseStack, Identifier texture,
+                                       BlockEntityRenderState state, SubmitNodeCollector collector) {
+        RenderType type = model.renderType(texture);
+        collector.submitModel(model, animation, poseStack, type, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+        if (state.breakProgress != null) {
+            collector.order(1).submitCrumblingOverlay(model, animation, poseStack, type,
+                    state.lightCoords, OverlayTexture.NO_OVERLAY, -1, state.breakProgress);
+        }
+    }
+
     public static void submitModel(BlockStateModelPart model, BlockEntityRenderState state, PoseStack poseStack,
                                    SubmitNodeCollector collector, RenderType renderType) {
         collector.submitBlockModel(poseStack, renderType, List.of(model), BlockModelRenderState.EMPTY_TINTS,
@@ -87,7 +101,7 @@ public class ModModelEvent {
         if (breakProgress == null) {
             return;
         }
-        collector.submitCustomGeometry(poseStack, ModelBakery.DESTROY_TYPES.get(breakProgress.progress()), (pose, buffer) -> {
+        collector.submitCustomGeometry(poseStack, crackRenderType(breakProgress.progress()), (pose, buffer) -> {
             VertexConsumer decal = new SheetedDecalTextureGenerator(buffer, breakProgress.cameraPose(), 1.0F);
             QuadInstance quadInstance = new QuadInstance();
             for (Direction direction : Direction.values()) {
@@ -109,24 +123,35 @@ public class ModModelEvent {
             return;
         }
 
-        // 用物品提交后的各层姿态叠加裂纹，保留物品模型自己的显示变换。
-        List<SubmitNodeStorage.ItemSubmit> submissions = storage.order(0).getItemSubmits();
-        int first = submissions.size();
-        item.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
-        for (int i = first; i < submissions.size(); i++) {
-            SubmitNodeStorage.ItemSubmit submission = submissions.get(i);
-            // 裂纹的提交批次排在物品和汤面之后。
-            RenderType crackRenderType = ModelBakery.DESTROY_TYPES.get(breakProgress.progress());
-            collector.order(1).submitCustomGeometry(poseStack, crackRenderType, (pose, buffer) -> {
-                VertexConsumer decal = new SheetedDecalTextureGenerator(buffer, breakProgress.cameraPose(), 1.0F);
-                QuadInstance quadInstance = new QuadInstance();
-                for (BakedQuad quad : submission.quads()) {
-                    if (quad.materialInfo().itemRenderType().affectsCrumbling()) {
-                        decal.putBakedQuad(submission.pose(), quad, quadInstance);
+        // 物品已按透明度分批，在分批前取各层的显示变换，其他提交仍交给原收集器。
+        item.submit(poseStack, new SubmitNodeStorage() {
+            @Override
+            public SubmitNodeCollection order(int order) {
+                return storage.order(order);
+            }
+
+            @Override
+            public void submitItem(PoseStack poses, ItemDisplayContext context, int light, int overlay, int outline,
+                                   int[] tints, ItemQuads quads, ItemStackRenderState.FoilType foil) {
+                super.submitItem(poses, context, light, overlay, outline, tints, quads, foil);
+                // 裂纹的提交批次排在物品和汤面之后。
+                RenderType crackRenderType = crackRenderType(breakProgress.progress());
+                order(1).submitCustomGeometry(poses, crackRenderType, (pose, buffer) -> {
+                    VertexConsumer decal = new SheetedDecalTextureGenerator(buffer, breakProgress.cameraPose(), 1.0F);
+                    QuadInstance quadInstance = new QuadInstance();
+                    for (BakedQuad quad : quads.all()) {
+                        if (quad.materialInfo().itemRenderType().affectsCrumbling()) {
+                            decal.putBakedQuad(pose, quad, quadInstance);
+                        }
                     }
-                }
-            });
-        }
+                });
+            }
+        }, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+    }
+
+    private static RenderType crackRenderType(int progress) {
+        return (Minecraft.getInstance().gameRenderer.useImprovedTransparency()
+                ? ModelBakery.DESTROY_TYPES_OIT : ModelBakery.DESTROY_TYPES).get(progress);
     }
 
     private static Identifier handleModelId(Identifier input) {

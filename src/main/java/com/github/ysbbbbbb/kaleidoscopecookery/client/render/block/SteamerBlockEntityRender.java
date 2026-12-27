@@ -84,11 +84,11 @@ public class SteamerBlockEntityRender implements BlockEntityRenderer<SteamerBloc
             poseStack.pushPose();
             poseStack.translate(x, y, z);
             if (!state.hasReplacementModel[i]) {
-                poseStack.mulPose(Axis.ZP.rotationDegrees(-35));
-                poseStack.mulPose(Axis.XN.rotationDegrees(90));
+                poseStack.rotate(Axis.ZP.rotationDegrees(-35));
+                poseStack.rotate(Axis.XN.rotationDegrees(90));
             } else {
                 poseStack.translate(0, 0.4375, 0.4375);
-                poseStack.mulPose(Axis.ZP.rotationDegrees(-35));
+                poseStack.rotate(Axis.ZP.rotationDegrees(-35));
             }
             poseStack.scale(0.5F, 0.5F, 0.5F);
             ModModelEvent.submitItem(item, state, poseStack, collector);

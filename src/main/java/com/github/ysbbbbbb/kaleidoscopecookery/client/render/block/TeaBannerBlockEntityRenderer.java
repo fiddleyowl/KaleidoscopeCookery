@@ -14,7 +14,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -81,23 +80,17 @@ public class TeaBannerBlockEntityRenderer implements BlockEntityRenderer<TeaBann
 
         poseStack.pushPose();
         poseStack.translate(0.5, 1.5, 0.5);
-        poseStack.mulPose(Axis.ZN.rotationDegrees(180.0F));
-        poseStack.mulPose(Axis.YN.rotationDegrees(180.0F - state.facingDegrees));
+        poseStack.rotate(Axis.ZN.rotationDegrees(180.0F));
+        poseStack.rotate(Axis.YN.rotationDegrees(180.0F - state.facingDegrees));
         if (state.wallMounted) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
+            poseStack.rotate(Axis.YP.rotationDegrees(-90.0F));
         }
 
         Identifier baseTexture = Identifier.fromNamespaceAndPath(MOD_ID, "textures/entity/banner/" + state.color.getName() + ".png");
         if (state.wallMounted) {
-            collector.submitModel(
-                    this.wallBanner, state.waveAngle, poseStack, baseTexture,
-                    state.lightCoords, OverlayTexture.NO_OVERLAY, 0, state.breakProgress
-            );
+            ModModelEvent.submitModel(this.wallBanner, state.waveAngle, poseStack, baseTexture, state, collector);
         } else {
-            collector.submitModel(
-                    this.normalBanner, state.waveAngle, poseStack, baseTexture,
-                    state.lightCoords, OverlayTexture.NO_OVERLAY, 0, state.breakProgress
-            );
+            ModModelEvent.submitModel(this.normalBanner, state.waveAngle, poseStack, baseTexture, state, collector);
         }
 
         if (state.wallMounted) {
@@ -107,10 +100,7 @@ public class TeaBannerBlockEntityRenderer implements BlockEntityRenderer<TeaBann
         }
 
         Identifier patternTexture = Identifier.fromNamespaceAndPath(MOD_ID, "textures/entity/pattern/" + state.patternName + ".png");
-        collector.submitModel(
-                this.patternModel, state.waveAngle, poseStack, patternTexture,
-                state.lightCoords, OverlayTexture.NO_OVERLAY, 0, state.breakProgress
-        );
+        ModModelEvent.submitModel(this.patternModel, state.waveAngle, poseStack, patternTexture, state, collector);
         poseStack.popPose();
     }
 
