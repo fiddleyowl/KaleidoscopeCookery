@@ -36,7 +36,7 @@ final class PersistenceTests {
     }
 
     // 直接读 26.1.2 的存档格式，避免新版写入和读取同时改变时误判为兼容。
-    private static ValueInput saved(GameTestHelper helper, String snbt) {
+    static ValueInput saved(GameTestHelper helper, String snbt) {
         try {
             return TagValueInput.create(ProblemReporter.DISCARDING, helper.getLevel().registryAccess(), TagParser.parseCompoundFully(snbt));
         } catch (CommandSyntaxException e) {

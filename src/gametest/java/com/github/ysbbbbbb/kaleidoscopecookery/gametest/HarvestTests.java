@@ -6,6 +6,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.MillstoneBloc
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.TransmutationLunchBagItem;
+import com.mojang.authlib.GameProfile;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,8 +24,12 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.Consumer;
 
 import static net.minecraft.world.InteractionHand.MAIN_HAND;
@@ -34,6 +39,8 @@ final class HarvestTests {
         tests.put("harvest_rice_sickle", HarvestTests::riceSickle);
         tests.put("millstone_rice", HarvestTests::millstoneRice);
         tests.put("harvest_tomato_basket", HarvestTests::tomatoBasket);
+        tests.put("harvest_basket_transfer", HarvestTests::basketTransfer);
+        tests.put("harvest_basket_comparator", HarvestTests::basketComparator);
         tests.put("harvest_lunch_bag", HarvestTests::lunchBag);
     }
 
@@ -53,7 +60,7 @@ final class HarvestTests {
     }
 
     private static void riceSickle(GameTestHelper h) {
-        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        var player = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "harvest"));
         var root = new BlockPos(4, 1, 4);
         var seed = new ItemStack(ModItems.RICE_SEED.get());
         h.setBlock(root.below(), Blocks.FARMLAND);
@@ -161,6 +168,48 @@ final class HarvestTests {
         h.useBlock(pos, player);
         h.assertTrue(!TransmutationLunchBagItem.hasItems(bag) && basket.getStackInSlot(0).is(ModItems.TOMATO.get()),
                 "对空果篮使用午餐袋，放回番茄并清空袋子");
+        h.succeed();
+    }
+
+    private static void basketTransfer(GameTestHelper h) {
+        var pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos, ModBlocks.FRUIT_BASKET.get());
+        var basket = h.getBlockEntity(pos, FruitBasketBlockEntity.class);
+        basket.loadWithComponents(PersistenceTests.saved(h, """
+                {BasketItems:{Size:8,Items:[{Slot:6b,id:"minecraft:apple",count:62}]},components:{}}
+                """));
+        var slots = basket.getItems();
+        var handler = basket.getItemResourceHandler();
+        var apples = new ItemStack(Items.APPLE, 5);
+        h.assertTrue(slots.getStackInSlot(0).isEmpty() && slots.getStackInSlot(6).is(Items.APPLE), "读取旧果篮保留空槽和位置");
+        h.assertValueEqual(slots.insertItem(6, apples, true).getCount(), 3, "模拟堆叠只接受两颗苹果");
+        h.assertValueEqual(slots.getStackInSlot(6).getCount(), 62, "模拟不改变果篮");
+        try (var tx = Transaction.openRoot()) {
+            h.assertValueEqual(handler.extract(6, ItemResource.of(apples), 5, tx), 5, "自动化提取苹果");
+            h.assertValueEqual(slots.getStackInSlot(6).getCount(), 57, "事务内能看到提取结果");
+        }
+        h.assertValueEqual(slots.getStackInSlot(6).getCount(), 62, "回滚后恢复原数");
+        h.assertValueEqual(slots.insertItem(6, apples, false).getCount(), 3, "实际堆叠退回余量");
+        h.assertValueEqual(handler.getAmountAsInt(6), 64, "提交后自动化接口也看到整组物品");
+        h.assertValueEqual(apples.getCount(), 5, "不修改调用方传入的物品");
+        h.succeed();
+    }
+
+    private static void basketComparator(GameTestHelper h) {
+        var pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos, ModBlocks.FRUIT_BASKET.get());
+        var basket = h.getBlockEntity(pos, FruitBasketBlockEntity.class);
+        var state = h.getBlockState(pos);
+        var absolute = h.absolutePos(pos);
+        h.assertValueEqual(state.getAnalogOutputSignal(h.getLevel(), absolute, Direction.NORTH), 0, "空果篮无信号");
+        basket.putOn(new ItemStack(Items.APPLE));
+        h.assertValueEqual(state.getAnalogOutputSignal(h.getLevel(), absolute, Direction.NORTH), 1, "一颗苹果输出一级");
+        basket.putOn(new ItemStack(Items.APPLE, 63));
+        h.assertValueEqual(state.getAnalogOutputSignal(h.getLevel(), absolute, Direction.NORTH), 2, "仅一槽满时按全部八槽计算");
+        for (int i = 1; i < 8; i++) {
+            basket.putOn(new ItemStack(Items.APPLE, 64));
+        }
+        h.assertValueEqual(state.getAnalogOutputSignal(h.getLevel(), absolute, Direction.NORTH), 15, "全满果篮输出十五级");
         h.succeed();
     }
 
