@@ -1,13 +1,18 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.gametest;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.api.blockentity.IStockpot;
+import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.ChoppingBoardBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.StockpotBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.TeapotBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.crafting.serializer.TeapotRecipeSerializer;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModSoupBases;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityTypes;
@@ -19,6 +24,7 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.storage.TagValueInput;
+import net.neoforged.fml.ModList;
 
 import java.util.List;
 import java.util.Map;
@@ -28,10 +34,74 @@ final class StockpotTests {
     private static final BlockPos POT = new BlockPos(5, 2, 5);
 
     static void register(Map<String, Consumer<GameTestHelper>> tests) {
+        if (ModList.get().isLoaded("farmersdelight")) {
+            tests.put("stockpot_farmers_delight", StockpotTests::farmersDelight);
+        }
         tests.put("stockpot_base_and_containers", StockpotTests::baseAndContainers);
+        tests.put("stockpot_hot_base", StockpotTests::hotBase);
+        tests.put("teapot_bucket_transfer", StockpotTests::teapotBucketTransfer);
         tests.put("stockpot_bucket_fallback", StockpotTests::bucketFallback);
+        tests.put("dispenser_chopping_board", StockpotTests::choppingBoard);
         tests.put("stockpot_rice_automation", StockpotTests::riceAutomation);
         tests.put("stockpot_syrup_servings", StockpotTests::syrupServings);
+    }
+
+    private static void hotBase(GameTestHelper h) {
+        h.setBlock(POT, ModBlocks.STOCKPOT.get());
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.LAVA_BUCKET));
+        h.useBlock(POT, player);
+        h.assertValueEqual(pot(h).getSoupBaseId(), ModSoupBases.LAVA, "岩浆入锅");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.CARROT));
+        h.useBlock(POT, player);
+        float health = player.getHealth();
+        h.useBlock(POT, player);
+        h.assertTrue(player.getMainHandItem().is(Items.CARROT), "空手取回胡萝卜");
+        h.assertValueEqual(player.getHealth(), health - 1, "从高温汤底取回食材受到一点烫伤");
+        h.succeed();
+    }
+
+    private static void teapotBucketTransfer(GameTestHelper h) {
+        h.setBlock(POT, ModBlocks.TEAPOT.get());
+        var teapot = h.getBlockEntity(POT, TeapotBlockEntity.class);
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+        h.useBlock(POT, player);
+        h.assertTrue(player.getMainHandItem().is(Items.BUCKET), "加水后返还空桶");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.LAVA_BUCKET));
+        h.useBlock(POT, player);
+        h.assertTrue(player.getMainHandItem().is(Items.LAVA_BUCKET), "茶壶已满时不消耗岩浆桶");
+        h.assertValueEqual(teapot.getTeaFluidId(), ModSoupBases.WATER, "壶内仍为水");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET, 2));
+        h.useBlock(POT, player);
+        h.assertValueEqual(teapot.getTeaFluidId(), TeapotRecipeSerializer.EMPTY_TEA_FLUID, "取水后茶壶为空");
+        h.assertValueEqual(player.getInventory().countItem(Items.BUCKET), 1, "叠放的空桶只用一个");
+        h.assertValueEqual(player.getInventory().countItem(Items.WATER_BUCKET), 1, "只取出一桶水");
+        h.succeed();
+    }
+
+    private static void farmersDelight(GameTestHelper h) {
+        h.setBlock(POT.below(), Blocks.CAMPFIRE);
+        h.setBlock(POT, ModBlocks.STOCKPOT.get());
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        for (var item : List.of(Items.WATER_BUCKET, Items.APPLE, Items.APPLE, Items.SUGAR, ModItems.STOCKPOT_LID.get())) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
+            h.useBlock(POT, player);
+        }
+        h.startSequence().thenWaitUntil(() -> h.assertValueEqual(pot(h).getStatus(), IStockpot.FINISHED, "苹果酒煮好"))
+                .thenExecute(() -> {
+                    var cider = BuiltInRegistries.ITEM.getValue(Identifier.parse("farmersdelight:apple_cider"));
+                    h.assertTrue(cider != Items.AIR && pot(h).getResult().is(cider), "汤锅使用农夫乐事的苹果酒配方");
+                    h.useBlock(POT, player);
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GLASS_BOTTLE));
+                    h.useBlock(POT, player);
+                    // 与上游一致，联动配方不属于本模组的汤锅配方类型，取餐回退到默认的碗。
+                    h.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE), "非默认载体不能取走联动成品");
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOWL));
+                    h.useBlock(POT, player);
+                    h.assertValueEqual(player.getInventory().countItem(cider), 1, "用碗取出一份苹果酒");
+                    h.assertValueEqual(pot(h).getStatus(), IStockpot.PUT_SOUP_BASE, "联动配方取完后复位");
+                }).thenSucceed();
     }
 
     private static void baseAndContainers(GameTestHelper h) {
@@ -73,6 +143,22 @@ final class StockpotTests {
             h.assertValueEqual(dispenser.countItem(Items.BUCKET), 1, "无锅时发射器正常放水并返还空桶");
             h.succeed();
         });
+    }
+
+    private static void choppingBoard(GameTestHelper h) {
+        h.setBlock(POT, ModBlocks.CHOPPING_BOARD.get());
+        var board = h.getBlockEntity(POT, ChoppingBoardBlockEntity.class);
+        var dispenser = dispenser(h);
+        dispense(h, dispenser, new ItemStack(Items.COOKED_COD, 4));
+        h.startSequence().thenExecuteAfter(6, () -> {
+            h.assertTrue(ItemStack.matches(board.getCurrentCutStack(), new ItemStack(Items.COOKED_COD)), "菜板接收一条熟鳕鱼");
+            // 1.21.1 的菜板先 split(1)，发射器成功后还会 shrink(1)。
+            h.assertValueEqual(dispenser.countItem(Items.COOKED_COD), 2, "发射器投料沿用原版扣减");
+            h.pulseRedstone(POT.west(2), 2);
+        }).thenExecuteAfter(6, () -> {
+            h.assertValueEqual(dispenser.countItem(Items.COOKED_COD), 2, "菜板占用时不再扣减");
+            h.assertItemEntityNotPresent(Items.COOKED_COD);
+        }).thenSucceed();
     }
 
     private static void riceAutomation(GameTestHelper h) {
@@ -117,6 +203,9 @@ final class StockpotTests {
             h.assertItemEntityCountIs(Items.FLOWER_POT, POT, 3, 1);
             h.assertValueEqual(pot(h).getTakeoutCount(), 2, "错误容器按原版弹出，不消耗米饭");
             h.assertTrue(barrel.isEmpty(), "取餐失败时不向木桶输出");
+            for (int i = 0; i < barrel.getContainerSize() - 1; i++) {
+                barrel.setItem(i, new ItemStack(Items.STONE, 64));
+            }
             dispense(h, dispenser, new ItemStack(Items.BOWL, 3));
         }).thenExecuteAfter(6, () -> {
             h.assertValueEqual(dispenser.countItem(Items.BOWL), 2, "一次只消耗一个碗");
@@ -156,9 +245,15 @@ final class StockpotTests {
                     h.assertTrue(dispenser.isEmpty(), "消耗第一串");
                     reloadPot(h);
                     h.assertValueEqual(pot(h).getSyrupUses(), 1, "读档后保留一次蘸糖机会");
+                    for (int i = 0; i < barrel.getContainerSize(); i++) {
+                        if (barrel.getItem(i).isEmpty()) {
+                            barrel.setItem(i, new ItemStack(Items.STONE, 64));
+                        }
+                    }
                     dispense(h, dispenser, new ItemStack(ModItems.SWEET_BERRY_SKEWER.get()));
                 }).thenExecuteAfter(6, () -> {
-                    h.assertValueEqual(barrel.countItem(ModItems.CANDIED_SWEET_BERRY_SKEWER.get()), 1, "第二次按新的果串种类出餐");
+                    h.assertValueEqual(barrel.countItem(ModItems.CANDIED_SWEET_BERRY_SKEWER.get()), 0, "木桶已满时不能插入");
+                    h.assertItemEntityCountIs(ModItems.CANDIED_SWEET_BERRY_SKEWER.get(), POT.east(), 3, 1);
                     h.assertTrue(dispenser.isEmpty(), "消耗最后一串");
                     h.assertValueEqual(pot(h).getSyrupUses(), 0, "糖浆用尽");
                     h.assertValueEqual(pot(h).getStatus(), IStockpot.PUT_SOUP_BASE, "糖浆用尽后汤锅复位");
