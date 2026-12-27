@@ -6,24 +6,19 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.Nullable;
 
-import static com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.StockpotDispenseBehavior.DEFAULT_BEHAVIOR;
-
-public record TakeoutBehavior(@Nullable DispenseItemBehavior oldBehavior) implements DispenseItemBehavior {
+public class TakeoutBehavior extends CookeryDispenseBehavior {
     @Override
-    public @NotNull ItemStack dispense(BlockSource source, @NotNull ItemStack stack) {
+    public @NotNull DispenseResult execute(BlockSource source, @NotNull ItemStack stack) {
         Direction facing = source.state().getValue(DispenserBlock.FACING);
         BlockPos potPos = source.pos().relative(facing);
 
@@ -36,15 +31,14 @@ public record TakeoutBehavior(@Nullable DispenseItemBehavior oldBehavior) implem
         } else if (blockEntity instanceof PotBlockEntity pot) {
             product = pot.takeOutProductByDispenser(level, stack);
             if (product.isEmpty() && stack.is(TagMod.KITCHEN_SHOVEL)) {
-                level.levelEvent(LevelEvent.SOUND_DISPENSER_FAIL, source.pos(), 0);
-                return stack;
+                return DispenseResult.stoppingFailure();
             }
         } else {
-            return fallback(source, stack);
+            return DispenseResult.failure();
         }
 
         if (product.isEmpty()) {
-            return fallback(source, stack);
+            return DispenseResult.failure();
         }
 
         BlockPos targetPos = potPos.relative(facing);
@@ -54,20 +48,6 @@ public record TakeoutBehavior(@Nullable DispenseItemBehavior oldBehavior) implem
         if (!remaining.isEmpty()) {
             Block.popResource(level, targetPos, remaining);
         }
-        playSuccessEffects(source, facing);
-        return stack;
-    }
-
-    private ItemStack fallback(BlockSource source, ItemStack stack) {
-        if (this.oldBehavior != null) {
-            return this.oldBehavior.dispense(source, stack);
-        }
-        return DEFAULT_BEHAVIOR.dispense(source, stack);
-    }
-
-    private static void playSuccessEffects(BlockSource source, Direction facing) {
-        ServerLevel level = source.level();
-        level.levelEvent(LevelEvent.SOUND_DISPENSER_DISPENSE, source.pos(), 0);
-        level.levelEvent(LevelEvent.PARTICLES_SHOOT_SMOKE, source.pos(), facing.get3DDataValue());
+        return DispenseResult.success(stack);
     }
 }

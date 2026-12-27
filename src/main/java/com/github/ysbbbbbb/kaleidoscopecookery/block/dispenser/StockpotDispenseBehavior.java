@@ -4,17 +4,13 @@ import com.github.ysbbbbbb.kaleidoscopecookery.api.recipe.soupbase.ISoupBase;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.soupbase.SoupBaseManager;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.google.common.collect.Sets;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.DispenserBlock;
 
 import java.util.Set;
 
 public final class StockpotDispenseBehavior {
-    public static final DefaultDispenseItemBehavior DEFAULT_BEHAVIOR = new DefaultDispenseItemBehavior();
     /**
      * 容器取出
      */
@@ -43,25 +39,23 @@ public final class StockpotDispenseBehavior {
             }
             Item item = displayStack.getItem();
             if (registeredSoupItems.add(item)) {
-                DispenseItemBehavior oldBehavior = DispenserBlock.DISPENSER_REGISTRY.get(item);
-                DispenserBlock.registerBehavior(item, new SoupBaseBehavior(oldBehavior));
+                CookeryDispenseBehavior.registerBehavior(item, new SoupBaseBehavior());
             }
         }
 
         // 碗、花盆等容器取出
         for (Item carrier : CARRIERS) {
-            DispenseItemBehavior oldBehavior = DispenserBlock.DISPENSER_REGISTRY.get(carrier);
-            DispenserBlock.registerBehavior(carrier, new TakeoutBehavior(oldBehavior));
+            CookeryDispenseBehavior.registerBehavior(carrier, new TakeoutBehavior());
         }
 
         // 锅盖盖上
         Item stockpotLid = ModItems.STOCKPOT_LID.get();
-        DispenserBlock.registerBehavior(stockpotLid, new StockpotLidBehavior());
+        CookeryDispenseBehavior.registerBehavior(stockpotLid, new StockpotLidBehavior());
 
         // 糖葫芦果串
-        TakeoutBehavior skewerBehavior = new TakeoutBehavior(null);
+        TakeoutBehavior skewerBehavior = new TakeoutBehavior();
         for (Item skewer : SKEWERS) {
-            DispenserBlock.registerBehavior(skewer, skewerBehavior);
+            CookeryDispenseBehavior.registerBehavior(skewer, skewerBehavior);
         }
     }
 }

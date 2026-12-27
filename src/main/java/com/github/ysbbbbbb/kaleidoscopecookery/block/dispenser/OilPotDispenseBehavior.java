@@ -5,7 +5,6 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -14,10 +13,9 @@ import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.block.DispenserBlock;
 import org.jetbrains.annotations.NotNull;
 
-public class OilPotDispenseBehavior extends OptionalDispenseItemBehavior {
+public class OilPotDispenseBehavior extends CookeryDispenseBehavior {
     @Override
-    protected @NotNull ItemStack execute(BlockSource source, ItemStack stack) {
-        this.setSuccess(false);
+    public @NotNull DispenseResult execute(BlockSource source, ItemStack stack) {
         Item item = stack.getItem();
         ServerLevel level = source.level();
         if (stack.is(ModItems.OIL_POT.get()) && item instanceof BlockItem blockItem) {
@@ -26,11 +24,13 @@ public class OilPotDispenseBehavior extends OptionalDispenseItemBehavior {
             Direction placeDirection = facing.getAxis() == Direction.Axis.Y ? Direction.NORTH : facing;
             try {
                 DirectionalPlaceContext context = new DirectionalPlaceContext(level, placePos, facing, stack, placeDirection);
-                this.setSuccess(blockItem.place(context).consumesAction());
+                if (blockItem.place(context).consumesAction()) {
+                    return DispenseResult.success(stack);
+                }
             } catch (Exception exception) {
                 KaleidoscopeCookery.LOGGER.error("Error trying to place oil pot at {}", placePos, exception);
             }
         }
-        return stack;
+        return DispenseResult.stoppingFailure();
     }
 }

@@ -5,7 +5,6 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -13,7 +12,7 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.NotNull;
 
-public class ChoppingBoardDispenseBehavior extends OptionalDispenseItemBehavior {
+public class ChoppingBoardDispenseBehavior extends CookeryDispenseBehavior {
     private final boolean knife;
 
     public ChoppingBoardDispenseBehavior(boolean knife) {
@@ -21,8 +20,7 @@ public class ChoppingBoardDispenseBehavior extends OptionalDispenseItemBehavior 
     }
 
     @Override
-    protected @NotNull ItemStack execute(BlockSource source, ItemStack stack) {
-        this.setSuccess(false);
+    public @NotNull DispenseResult execute(BlockSource source, ItemStack stack) {
         Direction facing = source.state().getValue(DispenserBlock.FACING);
         BlockPos boardPos = source.pos().relative(facing);
         BlockEntity blockEntity = source.level().getBlockEntity(boardPos);
@@ -31,20 +29,20 @@ public class ChoppingBoardDispenseBehavior extends OptionalDispenseItemBehavior 
                     ? board.onCutItem(source.level(), null, stack)
                     : board.onPutItem(source.level(), null, stack);
             if (success) {
-                this.setSuccess(true);
                 if (!knife) {
                     stack.shrink(1);
                 }
+                return DispenseResult.success(stack);
             }
         }
-        return stack;
+        return DispenseResult.stoppingFailure();
     }
 
     public static void register() {
-        DispenserBlock.registerBehavior(ModItems.IRON_KITCHEN_KNIFE.get(), new ChoppingBoardDispenseBehavior(true));
-        DispenserBlock.registerBehavior(ModItems.GOLD_KITCHEN_KNIFE.get(), new ChoppingBoardDispenseBehavior(true));
-        DispenserBlock.registerBehavior(ModItems.DIAMOND_KITCHEN_KNIFE.get(), new ChoppingBoardDispenseBehavior(true));
-        DispenserBlock.registerBehavior(ModItems.NETHERITE_KITCHEN_KNIFE.get(), new ChoppingBoardDispenseBehavior(true));
+        CookeryDispenseBehavior.registerBehavior(ModItems.IRON_KITCHEN_KNIFE.get(), new ChoppingBoardDispenseBehavior(true));
+        CookeryDispenseBehavior.registerBehavior(ModItems.GOLD_KITCHEN_KNIFE.get(), new ChoppingBoardDispenseBehavior(true));
+        CookeryDispenseBehavior.registerBehavior(ModItems.DIAMOND_KITCHEN_KNIFE.get(), new ChoppingBoardDispenseBehavior(true));
+        CookeryDispenseBehavior.registerBehavior(ModItems.NETHERITE_KITCHEN_KNIFE.get(), new ChoppingBoardDispenseBehavior(true));
 
         // 因为原版的 shit 设计，必须手动枚举所有能够摆放的食物
         ChoppingBoardDispenseBehavior foodBehavior = new ChoppingBoardDispenseBehavior(false);
@@ -60,7 +58,7 @@ public class ChoppingBoardDispenseBehavior extends OptionalDispenseItemBehavior 
                 ModItems.RAW_DOUGH.get()
         };
         for (Item item : choppingIngredients) {
-            DispenserBlock.registerBehavior(item, foodBehavior);
+            CookeryDispenseBehavior.registerBehavior(item, foodBehavior);
         }
     }
 }

@@ -4,6 +4,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.PlateBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.BambooTrayDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.ChoppingBoardDispenseBehavior;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.CookeryDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.FruitBasketDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.OilPotDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.PotDispenseBehavior;
@@ -29,7 +30,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -145,10 +145,10 @@ public class CommonRegistry {
     }
 
     private static void addDispenserBehavior() {
-        DispenserBlock.registerBehavior(ModItems.OIL_POT.get(), new OilPotDispenseBehavior());
-        DispenserBlock.registerBehavior(ModItems.BAMBOO_TRAY.get(), new BambooTrayDispenseBehavior());
-        DispenserBlock.registerBehavior(ModItems.TEAPOT.get(), new TeapotDispenseBehavior());
-        DispenserBlock.registerBehavior(ModItems.FRUIT_BASKET.get(), new FruitBasketDispenseBehavior());
+        CookeryDispenseBehavior.registerBehavior(ModItems.OIL_POT.get(), new OilPotDispenseBehavior());
+        CookeryDispenseBehavior.registerBehavior(ModItems.BAMBOO_TRAY.get(), new BambooTrayDispenseBehavior());
+        CookeryDispenseBehavior.registerBehavior(ModItems.TEAPOT.get(), new TeapotDispenseBehavior());
+        CookeryDispenseBehavior.registerBehavior(ModItems.FRUIT_BASKET.get(), new FruitBasketDispenseBehavior());
 
         ChoppingBoardDispenseBehavior.register();
         PotDispenseBehavior.register();
