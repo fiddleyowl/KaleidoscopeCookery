@@ -11,6 +11,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
@@ -18,12 +19,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 public class RecipeRandomlyFunction extends LootItemConditionalFunction {
     public static final Identifier ID = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "recipe_randomly");
@@ -33,7 +36,7 @@ public class RecipeRandomlyFunction extends LootItemConditionalFunction {
     );
     private final List<RecipeItem.RecipeRecord> possibleRecipes;
 
-    protected RecipeRandomlyFunction(List<LootItemCondition> predicates, List<RecipeItem.RecipeRecord> possibleRecipes) {
+    protected RecipeRandomlyFunction(Optional<Holder<LootItemCondition>> predicates, List<RecipeItem.RecipeRecord> possibleRecipes) {
         super(predicates);
         this.possibleRecipes = ImmutableList.copyOf(possibleRecipes);
     }
@@ -41,6 +44,10 @@ public class RecipeRandomlyFunction extends LootItemConditionalFunction {
     @Override
     public MapCodec<? extends LootItemConditionalFunction> codec() {
         return ModLootModifier.RECIPE_RANDOMLY;
+    }
+
+    @Override
+    protected void validateCustom(ValidationContext context) {
     }
 
     @Override
@@ -135,7 +142,7 @@ public class RecipeRandomlyFunction extends LootItemConditionalFunction {
 
         @Override
         public LootItemFunction build() {
-            return new RecipeRandomlyFunction(this.getConditions(), this.recipes);
+            return new RecipeRandomlyFunction(this.getCondition(), this.recipes);
         }
     }
 }

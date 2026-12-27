@@ -14,7 +14,6 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.github.ysbbbbbb.kaleidoscopecookery.loot.AdvanceBlockMatchTool;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
@@ -24,7 +23,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -33,28 +31,24 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.entries.UniformContainerBase;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.HashSet;
 import java.util.Set;
-import java.util.function.BiConsumer;
 
 public class BlockLootTables extends BlockLootSubProvider {
     public final Set<Block> knownBlocks = new HashSet<>();
-    public final HolderLookup.RegistryLookup<Enchantment> enchantment;
 
-    public BlockLootTables(HolderLookup.Provider registries) {
-        super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
-        this.enchantment = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+    public BlockLootTables(Context output) {
+        super(Set.of(), FeatureFlags.REGISTRY.allFlags(), output);
     }
 
     @Override
@@ -125,24 +119,24 @@ public class BlockLootTables extends BlockLootSubProvider {
                 ModItems.TOMATO_SEED.get(), createCropBuilder(ModBlocks.TOMATO_CROP.get())));
 
         var chiliBuilder = createCropBuilder(ModBlocks.CHILI_CROP.get());
-        LootPoolSingletonContainer.Builder<?> greenChili = LootItem.lootTableItem(ModItems.GREEN_CHILI.get())
+        UniformContainerBase.Builder<?> greenChili = LootItem.lootTableItem(ModItems.GREEN_CHILI.get())
                 .when(LootItemRandomChanceCondition.randomChance(0.2F));
         this.add(ModBlocks.CHILI_CROP.get(), createCropDrops(ModBlocks.CHILI_CROP.get(), ModItems.RED_CHILI.get(), ModItems.CHILI_SEED.get(), chiliBuilder)
                 .withPool(LootPool.lootPool().when(chiliBuilder).add(greenChili)));
 
         var lettuceBuilder = createCropBuilder(ModBlocks.LETTUCE_CROP.get());
-        LootPoolSingletonContainer.Builder<?> caterpillar = LootItem.lootTableItem(ModItems.CATERPILLAR.get())
+        UniformContainerBase.Builder<?> caterpillar = LootItem.lootTableItem(ModItems.CATERPILLAR.get())
                 .when(LootItemRandomChanceCondition.randomChance(0.1F));
         this.add(ModBlocks.LETTUCE_CROP.get(), createCropDrops(ModBlocks.LETTUCE_CROP.get(), ModItems.LETTUCE.get(), ModItems.LETTUCE_SEED.get(), lettuceBuilder)
                 .withPool(LootPool.lootPool().when(lettuceBuilder).add(caterpillar)));
 
         Item riceSeed = ModItems.WILD_RICE_SEED.get();
         LootItemCondition.Builder riceCropBuilder = createRiceCropBuilder();
-        var countFunction = SetItemCountFunction.setCount(UniformGenerator.between(2, 4));
+        var countFunction = SetItemCountFunction.setCount(ContextIntProviders.between(2, 4));
         LootPool.Builder ricePanicle = LootPool.lootPool().add(LootItem.lootTableItem(ModItems.RICE_PANICLE.get())
                 .when(riceCropBuilder).apply(countFunction).otherwise(LootItem.lootTableItem(riceSeed)));
         LootPool.Builder extraRiceSeeds = LootPool.lootPool().add(LootItem.lootTableItem(riceSeed))
-                .when(riceCropBuilder).apply(ApplyBonusCount.addBonusBinomialDistributionCount(enchantment.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3));
+                .when(riceCropBuilder).apply(ApplyBonusCount.addBonusBinomialDistributionCount(enchantments.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3));
 
         this.add(ModBlocks.RICE_CROP.get(), this.applyExplosionDecay(ModBlocks.RICE_CROP.get(),
                 LootTable.lootTable().withPool(ricePanicle).withPool(extraRiceSeeds)));
@@ -165,13 +159,13 @@ public class BlockLootTables extends BlockLootSubProvider {
         LootPool.Builder builder = LootPool.lootPool();
 
         StatePropertiesPredicate.Builder isSheared = StatePropertiesPredicate.Builder.properties().hasProperty(ChiliRistraBlock.SHEARED, true);
-        LootItemCondition.Builder condition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.CHILI_RISTRA.get()).setProperties(isSheared);
+        LootItemCondition.Builder condition = MatchBlock.blockMatches(this.blocks, ModBlocks.CHILI_RISTRA.get(), isSheared);
 
-        LootItemConditionalFunction.Builder<?> normalDrop = SetItemCountFunction.setCount(ConstantValue.exactly(6));
-        LootItemConditionalFunction.Builder<?> shearedDrop = SetItemCountFunction.setCount(ConstantValue.exactly(3));
+        LootItemConditionalFunction.Builder<?> normalDrop = SetItemCountFunction.setCount(ContextIntProviders.exactly(6));
+        LootItemConditionalFunction.Builder<?> shearedDrop = SetItemCountFunction.setCount(ContextIntProviders.exactly(3));
 
-        LootPoolSingletonContainer.Builder<?> normalLoot = LootItem.lootTableItem(ModItems.RED_CHILI.get()).apply(normalDrop);
-        LootPoolSingletonContainer.Builder<?> shearedLoot = LootItem.lootTableItem(ModItems.RED_CHILI.get()).apply(shearedDrop);
+        UniformContainerBase.Builder<?> normalLoot = LootItem.lootTableItem(ModItems.RED_CHILI.get()).apply(normalDrop);
+        UniformContainerBase.Builder<?> shearedLoot = LootItem.lootTableItem(ModItems.RED_CHILI.get()).apply(shearedDrop);
 
         builder.add(shearedLoot.when(condition).otherwise(normalLoot));
 
@@ -182,13 +176,13 @@ public class BlockLootTables extends BlockLootSubProvider {
         LootPool.Builder builder = LootPool.lootPool();
 
         StatePropertiesPredicate.Builder isSheared = StatePropertiesPredicate.Builder.properties().hasProperty(StrungMushroomsBlock.SHEARED, true);
-        LootItemCondition.Builder condition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.STRUNG_MUSHROOMS.get()).setProperties(isSheared);
+        LootItemCondition.Builder condition = MatchBlock.blockMatches(this.blocks, ModBlocks.STRUNG_MUSHROOMS.get(), isSheared);
 
-        LootItemConditionalFunction.Builder<?> normalDrop = SetItemCountFunction.setCount(ConstantValue.exactly(6));
-        LootItemConditionalFunction.Builder<?> shearedDrop = SetItemCountFunction.setCount(ConstantValue.exactly(3));
+        LootItemConditionalFunction.Builder<?> normalDrop = SetItemCountFunction.setCount(ContextIntProviders.exactly(6));
+        LootItemConditionalFunction.Builder<?> shearedDrop = SetItemCountFunction.setCount(ContextIntProviders.exactly(3));
 
-        LootPoolSingletonContainer.Builder<?> normalLoot = LootItem.lootTableItem(Items.BROWN_MUSHROOM).apply(normalDrop);
-        LootPoolSingletonContainer.Builder<?> shearedLoot = LootItem.lootTableItem(Items.BROWN_MUSHROOM).apply(shearedDrop);
+        UniformContainerBase.Builder<?> normalLoot = LootItem.lootTableItem(Items.BROWN_MUSHROOM).apply(normalDrop);
+        UniformContainerBase.Builder<?> shearedLoot = LootItem.lootTableItem(Items.BROWN_MUSHROOM).apply(shearedDrop);
 
         builder.add(shearedLoot.when(condition).otherwise(normalLoot));
 
@@ -198,31 +192,25 @@ public class BlockLootTables extends BlockLootSubProvider {
     private LootItemCondition.Builder createCropBuilder(Block cropBlock) {
         StatePropertiesPredicate.Builder property = StatePropertiesPredicate.Builder
                 .properties().hasProperty(CropBlock.AGE, 7);
-        return LootItemBlockStatePropertyCondition
-                .hasBlockStateProperties(cropBlock)
-                .setProperties(property);
+        return MatchBlock.blockMatches(this.blocks, cropBlock, property);
     }
 
     private LootItemCondition.Builder createRiceCropBuilder() {
         StatePropertiesPredicate.Builder property = StatePropertiesPredicate.Builder
                 .properties().hasProperty(CropBlock.AGE, 7)
                 .hasProperty(RiceCropBlock.LOCATION, RiceCropBlock.DOWN);
-        return LootItemBlockStatePropertyCondition
-                .hasBlockStateProperties(ModBlocks.RICE_CROP.get())
-                .setProperties(property);
+        return MatchBlock.blockMatches(this.blocks, ModBlocks.RICE_CROP.get(), property);
     }
 
     private LootItemCondition.Builder createTeaTreeBuilder() {
         StatePropertiesPredicate.Builder property = StatePropertiesPredicate.Builder
                 .properties().hasProperty(TeaTreeBlock.AGE, TeaTreeBlock.MAX_AGE);
-        return LootItemBlockStatePropertyCondition
-                .hasBlockStateProperties(ModBlocks.TEA_TREE.get())
-                .setProperties(property);
+        return MatchBlock.blockMatches(this.blocks, ModBlocks.TEA_TREE.get(), property);
     }
 
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
-        super.generate(output);
+    public void run() {
+        super.run();
 
         // 穿戴草帽掉落番茄辣椒等种子
         var tomato = getSeed(ModItems.TOMATO_SEED.get());
@@ -238,23 +226,23 @@ public class BlockLootTables extends BlockLootSubProvider {
         var melonSeed = getSeed(Items.MELON_SEEDS, 0.02F);
 
         LootTable.Builder dropSeed = LootTable.lootTable().withPool(LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1))
+                .setRolls(ContextIntProviders.exactly(1))
                 .add(tomato).add(chili).add(lettuce).add(rice).add(tea)
                 .add(beetRootSeed).add(pumpkinSeed).add(melonSeed));
         ResourceKey<LootTable> id = ResourceKey.create(Registries.LOOT_TABLE, modLoc("straw_hat_seed_drop"));
         output.accept(id, dropSeed);
     }
 
-    private LootPoolSingletonContainer.Builder<?> getSeed(ItemLike item) {
+    private UniformContainerBase.Builder<?> getSeed(ItemLike item) {
         return getSeed(item, 0.125F);
     }
 
-    private LootPoolSingletonContainer.Builder<?> getSeed(ItemLike item, float probability) {
-        ItemPredicate hasHat = ItemPredicate.Builder.item().of(this.registries.lookupOrThrow(Registries.ITEM), TagMod.STRAW_HAT).build();
+    private UniformContainerBase.Builder<?> getSeed(ItemLike item, float probability) {
+        ItemPredicate hasHat = ItemPredicate.Builder.item().of(this.items, TagMod.STRAW_HAT).build();
         LootItemCondition.Builder hatMatches = AdvanceBlockMatchTool.toolMatches(EquipmentSlot.HEAD, hasHat);
         return LootItem.lootTableItem(item)
                 .when(LootItemRandomChanceCondition.randomChance(probability)).when(hatMatches)
-                .apply(ApplyBonusCount.addUniformBonusCount(enchantment.getOrThrow(Enchantments.FORTUNE), 2));
+                .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE), 2));
     }
 
     private void dropFoodBite(Identifier id, FoodBiteRegistry.FoodData data) {
@@ -268,9 +256,9 @@ public class BlockLootTables extends BlockLootSubProvider {
         if (!(block instanceof FoodBiteBlock foodBiteBlock)) {
             return;
         }
-        ConstantValue exactly = ConstantValue.exactly(1);
+        var exactly = ContextIntProviders.exactly(1);
         StatePropertiesPredicate.Builder notBite = StatePropertiesPredicate.Builder.properties().hasProperty(foodBiteBlock.getBites(), 0);
-        LootItemCondition.Builder builder = LootItemBlockStatePropertyCondition.hasBlockStateProperties(foodBiteBlock).setProperties(notBite);
+        LootItemCondition.Builder builder = MatchBlock.blockMatches(this.blocks, foodBiteBlock, notBite);
 
         LootTable.Builder lootTable = LootTable.lootTable();
         for (int i = 0; i < lootItems.length; i++) {
@@ -294,7 +282,7 @@ public class BlockLootTables extends BlockLootSubProvider {
     }
 
     private void dropOthers(Block block, ItemLike... lootItems) {
-        ConstantValue exactly = ConstantValue.exactly(1);
+        var exactly = ContextIntProviders.exactly(1);
         LootTable.Builder lootTable = LootTable.lootTable();
         for (ItemLike itemLike : lootItems) {
             LootPool.Builder rolls = LootPool.lootPool().setRolls(exactly)

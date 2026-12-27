@@ -2,6 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.datagen;
 
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -18,11 +19,12 @@ import net.neoforged.neoforge.common.loot.AddTableLootModifier;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 public class GlobalLootModifier extends GlobalLootModifierProvider {
     public GlobalLootModifier(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, KaleidoscopeCookery.MOD_ID);
+        super(output, registries);
     }
 
     @Override
@@ -40,13 +42,13 @@ public class GlobalLootModifier extends GlobalLootModifierProvider {
 
     private void addEntityLootModifier(String name, EntityType<?> type) {
         LootItemCondition condition = LootTableIdCondition.builder(type.getDefaultLootTable().orElseThrow().identifier()).build();
-        var conditions = new LootItemCondition[]{condition};
+        var conditions = Optional.of(Holder.direct(condition));
         this.add(name, new AddTableLootModifier(conditions, IGlobalLootModifier.DEFAULT_PRIORITY, modLoc(name)));
     }
 
     private void addBlockLootModifier(String name, Block block) {
         LootItemCondition condition = LootTableIdCondition.builder(block.getLootTable().orElseThrow().identifier()).build();
-        var conditions = new LootItemCondition[]{condition};
+        var conditions = Optional.of(Holder.direct(condition));
         this.add(name, new AddTableLootModifier(conditions, IGlobalLootModifier.DEFAULT_PRIORITY, modLoc(name)));
     }
 
