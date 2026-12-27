@@ -10,6 +10,7 @@ import com.mojang.authlib.GameProfile;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -19,15 +20,19 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.component.Compostable;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -41,6 +46,7 @@ final class HarvestTests {
         tests.put("harvest_tomato_basket", HarvestTests::tomatoBasket);
         tests.put("harvest_basket_transfer", HarvestTests::basketTransfer);
         tests.put("harvest_basket_comparator", HarvestTests::basketComparator);
+        tests.put("harvest_compost", HarvestTests::compost);
         tests.put("harvest_lunch_bag", HarvestTests::lunchBag);
     }
 
@@ -210,6 +216,21 @@ final class HarvestTests {
             basket.putOn(new ItemStack(Items.APPLE, 64));
         }
         h.assertValueEqual(state.getAnalogOutputSignal(h.getLevel(), absolute, Direction.NORTH), 15, "全满果篮输出十五级");
+        h.succeed();
+    }
+
+    private static void compost(GameTestHelper h) {
+        var low = List.of(ModItems.TOMATO_SEED, ModItems.CHILI_SEED, ModItems.LETTUCE_SEED, ModItems.WILD_RICE_SEED,
+                ModItems.RICE_SEED, ModItems.TEA_SEED, ModItems.FRESH_TEA_LEAVES, ModItems.DRIED_TEA_LEAVES);
+        var medium = List.of(ModItems.TOMATO, ModItems.RED_CHILI, ModItems.GREEN_CHILI, ModItems.LETTUCE, ModItems.RICE_PANICLE);
+        var chances = Map.of(low, ContextIntProviders.COMPOSTABLE_LOW, medium, ContextIntProviders.COMPOSTABLE_MEDIUM,
+                List.of(ModItems.CATERPILLAR), ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE);
+        chances.forEach((items, chance) -> items.forEach(item -> {
+            var stack = new ItemStack(item.get());
+            h.assertValueEqual(stack.get(DataComponents.COMPOSTABLE), new Compostable(chance), "保留堆肥概率 " + item.getId());
+            var villager = stack.getData(NeoForgeDataMaps.VILLAGER_COMPOSTABLES);
+            h.assertTrue(villager != null && villager.canVillagerCompost(), "农民仍可堆肥 " + item.getId());
+        }));
         h.succeed();
     }
 
