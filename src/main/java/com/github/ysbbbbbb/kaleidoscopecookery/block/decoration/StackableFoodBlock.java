@@ -4,7 +4,8 @@ import com.github.ysbbbbbb.kaleidoscopecookery.util.VoxelShapeUtils;
 import com.google.common.collect.Lists;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvent;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -79,13 +80,12 @@ public class StackableFoodBlock extends HorizontalDirectionalBlock {
             int count = state.getValue(this.countProperty);
             if (count < this.maxCount) {
                 level.setBlockAndUpdate(pos, state.cycle(this.countProperty));
-                SoundType soundType = state.getSoundType(level, pos, player);
-                SoundEvent sound = soundType.getPlaceSound();
-                level.playSound(
-                        player, pos, sound, SoundSource.BLOCKS,
-                        (soundType.getVolume() + 1) / 2f,
-                        soundType.getPitch() * 0.8f
-                );
+                BlockSoundSet soundType = state.getSounds(level, pos, player);
+                soundType.placeSound().ifPresent(sound -> level.playSound(
+                        player, pos, sound.value(), SoundSource.BLOCKS,
+                        (soundType.volume() + 1) / 2f,
+                        soundType.pitch() * 0.8f
+                ));
                 if (!player.isCreative()) {
                     itemInHand.shrink(1);
                 }
@@ -153,7 +153,7 @@ public class StackableFoodBlock extends HorizontalDirectionalBlock {
                     .forceSolidOn()
                     .instabreak()
                     .mapColor(MapColor.WOOD)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .pushReaction(PushReaction.POPPED)
                     .noOcclusion();
         }
@@ -177,7 +177,7 @@ public class StackableFoodBlock extends HorizontalDirectionalBlock {
             return this;
         }
 
-        public Builder soundType(SoundType soundType) {
+        public Builder soundType(ResourceKey<BlockSoundSet> soundType) {
             this.properties = this.properties.sound(soundType);
             return this;
         }

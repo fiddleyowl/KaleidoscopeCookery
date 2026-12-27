@@ -20,6 +20,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -60,7 +61,7 @@ public class TrashCanBlock extends HorizontalDirectionalBlock implements SimpleW
 
     public TrashCanBlock(Properties properties) {
         super(properties
-                .sound(SoundType.METAL)
+                .sound(BlockSoundSets.METAL)
                 .mapColor(MapColor.COLOR_BLACK)
                 .noOcclusion()
                 .strength(1.5F, 6.0F));

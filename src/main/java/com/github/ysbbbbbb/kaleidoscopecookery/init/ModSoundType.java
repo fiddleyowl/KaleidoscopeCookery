@@ -1,9 +1,12 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.init;
 
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.SoundType;
+import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 
 public class ModSoundType {
-    public static final SoundType POT = new SoundType(1.0F, 0.8F, SoundEvents.LANTERN_BREAK, SoundEvents.LANTERN_STEP, SoundEvents.LANTERN_PLACE, SoundEvents.LANTERN_HIT, SoundEvents.LANTERN_FALL);
-    public static final SoundType RECIPE_BLOCK = new SoundType(1.0F, 1.0F, ModSounds.BLOCK_RECIPE_BLOCK.get(), ModSounds.BLOCK_RECIPE_BLOCK.get(), ModSounds.BLOCK_RECIPE_BLOCK.get(), ModSounds.BLOCK_RECIPE_BLOCK.get(), ModSounds.BLOCK_RECIPE_BLOCK.get());
+    public static final ResourceKey<BlockSoundSet> POT = ResourceKey.create(Registries.BLOCK_SOUND_SET, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "pot"));
+    public static final ResourceKey<BlockSoundSet> RECIPE_BLOCK = ResourceKey.create(Registries.BLOCK_SOUND_SET, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "recipe_block"));
 }

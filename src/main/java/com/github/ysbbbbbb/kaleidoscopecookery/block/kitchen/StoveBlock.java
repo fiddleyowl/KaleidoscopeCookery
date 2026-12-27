@@ -24,7 +24,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -43,7 +43,7 @@ public class StoveBlock extends HorizontalDirectionalBlock {
     public StoveBlock(Properties properties) {
         super(properties
                 .mapColor(MapColor.STONE)
-                .sound(SoundType.STONE)
+                .sound(BlockSoundSets.STONE)
                 .requiresCorrectToolForDrops()
                 .lightLevel(state -> state.getValue(LIT) ? 13 : 0)
                 .randomTicks()

@@ -23,6 +23,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -80,7 +81,7 @@ public class MillstoneBlock extends HorizontalDirectionalBlock implements Entity
                 .instrument(NoteBlockInstrument.BASEDRUM)
                 .requiresCorrectToolForDrops()
                 .strength(1.5F, 6.0F)
-                .sound(SoundType.STONE)
+                .sound(BlockSoundSets.STONE)
                 .forceSolidOn()
                 .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any()

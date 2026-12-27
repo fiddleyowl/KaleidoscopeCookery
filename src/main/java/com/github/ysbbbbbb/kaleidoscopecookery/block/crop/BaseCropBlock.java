@@ -14,7 +14,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -43,7 +43,7 @@ public class BaseCropBlock extends CropBlock {
                 .noCollision()
                 .randomTicks()
                 .instabreak()
-                .sound(SoundType.CROP)
+                .sound(BlockSoundSets.CROP)
                 .pushReaction(PushReaction.POPPED));
         this.result = result;
         this.seed = seed;
@@ -70,7 +70,7 @@ public class BaseCropBlock extends CropBlock {
                 pos.getX() + 0.5,
                 pos.getY() + 0.5,
                 pos.getZ() + 0.5,
-                SoundEvents.CROP_BREAK,
+                SoundEvents.CROP_BREAK.value(),
                 SoundSource.BLOCKS,
                 1.0F, 1.0F);
         level.setBlock(pos, this.getStateForAge(ageAfterUse), Block.UPDATE_CLIENTS);

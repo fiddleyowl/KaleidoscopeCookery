@@ -243,7 +243,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             this.setLidItem(stack.split(1));
             this.setChanged();
             level.setBlockAndUpdate(worldPosition, blockState.setValue(StockpotBlock.HAS_LID, true));
-            user.playSound(SoundEvents.LANTERN_PLACE, 0.5F, 0.5F);
+            user.playSound(SoundEvents.LANTERN.placeSound().orElseThrow().value(), 0.5F, 0.5F);
             ModTrigger.EVENT.get().trigger(user, ModEventTriggerType.USE_LID_ON_STOCKPOT);
             return true;
         }
@@ -259,7 +259,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             }
             this.setChanged();
             level.setBlockAndUpdate(worldPosition, blockState.setValue(StockpotBlock.HAS_LID, false));
-            user.playSound(SoundEvents.LANTERN_BREAK, 0.5F, 0.5F);
+            user.playSound(SoundEvents.LANTERN.breakSound().orElseThrow().value(), 0.5F, 0.5F);
             return true;
         }
 
@@ -274,7 +274,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         this.setLidItem(stack.split(1));
         this.setChanged();
         level.setBlockAndUpdate(worldPosition, blockState.setValue(StockpotBlock.HAS_LID, true));
-        level.playSound(null, worldPosition, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.5F, 0.5F);
+        level.playSound(null, worldPosition, SoundEvents.LANTERN.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.5F, 0.5F);
         return true;
     }
 
@@ -288,7 +288,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         this.setChanged();
         level.setBlockAndUpdate(worldPosition, blockState.setValue(StockpotBlock.HAS_LID, false));
         BlockDrop.popResource(level, worldPosition, 0.5, lid);
-        level.playSound(null, worldPosition, SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 0.5F, 0.5F);
+        level.playSound(null, worldPosition, SoundEvents.LANTERN.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 0.5F, 0.5F);
     }
 
     public StockpotInput getInput() {
@@ -683,7 +683,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             this.syrupUses--;
             this.takeoutCount--;
 
-            level.playSound(null, this.worldPosition, SoundEvents.HONEY_BLOCK_HIT, SoundSource.BLOCKS, 0.8F, 1.0F);
+            level.playSound(null, this.worldPosition, SoundEvents.HONEY_BLOCK.hitSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8F, 1.0F);
             if (this.syrupUses <= 0) {
                 this.resetAfterTakeout();
             }
@@ -746,7 +746,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             carrierStack.shrink(1);
             this.syrupUses--;
             this.takeoutCount--;
-            level.playSound(null, this.worldPosition, SoundEvents.HONEY_BLOCK_HIT, SoundSource.BLOCKS, 0.8F, 1.0F);
+            level.playSound(null, this.worldPosition, SoundEvents.HONEY_BLOCK.hitSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8F, 1.0F);
             if (this.syrupUses <= 0) {
                 this.resetAfterTakeout();
             }

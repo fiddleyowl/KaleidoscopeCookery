@@ -3,7 +3,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.block.decoration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -16,7 +16,7 @@ public class RedLanternBlock extends Block {
         super(properties
                 .mapColor(MapColor.COLOR_RED)
                 .strength(0.3F)
-                .sound(SoundType.WOOL)
+                .sound(BlockSoundSets.WOOL)
                 .lightLevel(state -> 14)
                 .noOcclusion());
     }

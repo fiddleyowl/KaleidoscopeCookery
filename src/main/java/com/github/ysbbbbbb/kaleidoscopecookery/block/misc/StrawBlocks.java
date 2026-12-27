@@ -12,7 +12,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -23,7 +23,7 @@ public class StrawBlocks extends RotatedPillarBlock {
                 .mapColor(MapColor.COLOR_YELLOW)
                 .instrument(NoteBlockInstrument.BANJO)
                 .strength(0.5F)
-                .sound(SoundType.GRASS));
+                .sound(BlockSoundSets.GRASS));
         this.registerDefaultState(this.stateDefinition.any().setValue(AXIS, Direction.Axis.Y));
     }
 
@@ -36,7 +36,7 @@ public class StrawBlocks extends RotatedPillarBlock {
         if (!(entity instanceof LivingEntity)) {
             return;
         }
-        level.playSound(null, pos, SoundEvents.GRASS_FALL, entity.getSoundSource(), 1.0F, 1.0F);
+        level.playSound(null, pos, SoundEvents.GRASS.fallSound().orElseThrow().value(), entity.getSoundSource(), 1.0F, 1.0F);
         // 三格高不损失稻草
         if (fallDistance < 3) {
             return;

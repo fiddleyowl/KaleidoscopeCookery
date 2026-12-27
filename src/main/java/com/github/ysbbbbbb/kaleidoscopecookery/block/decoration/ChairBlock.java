@@ -4,6 +4,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.ChairBlock
 import com.github.ysbbbbbb.kaleidoscopecookery.entity.SitEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.BlockDrop;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -60,7 +62,7 @@ public class ChairBlock extends HorizontalDirectionalBlock implements SimpleWate
                 .mapColor(MapColor.WOOD)
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(2.0F, 3.0F)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .noOcclusion()
                 .ignitedByLava());
         this.registerDefaultState(this.stateDefinition.any()
@@ -119,7 +121,7 @@ public class ChairBlock extends HorizontalDirectionalBlock implements SimpleWate
         if (!hasCarpet) {
             level.setBlockAndUpdate(pos, state.setValue(HAS_CARPET, true));
             if (level.getBlockEntity(pos) instanceof ChairBlockEntity chairBlockEntity) {
-                level.playSound(null, pos, SoundType.WOOL.getPlaceSound(), player.getSoundSource(), 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.WOOL.placeSound().orElseThrow().value(), player.getSoundSource(), 1.0F, 1.0F);
                 chairBlockEntity.setColor(dyeColor);
                 chairBlockEntity.refresh();
                 itemInHand.shrink(1);
@@ -133,7 +135,7 @@ public class ChairBlock extends HorizontalDirectionalBlock implements SimpleWate
             DyeColor originalColor = chairBlockEntity.getColor();
             ItemStack carpetItem = getCarpetByColor(originalColor).getDefaultInstance();
             BlockDrop.popResource(level, pos, 0.25, carpetItem);
-            level.playSound(null, pos, SoundType.WOOL.getPlaceSound(), player.getSoundSource(), 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.WOOL.placeSound().orElseThrow().value(), player.getSoundSource(), 1.0F, 1.0F);
 
             chairBlockEntity.setColor(dyeColor);
             chairBlockEntity.refresh();

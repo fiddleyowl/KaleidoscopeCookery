@@ -19,6 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -50,7 +51,7 @@ public class OilPotBlock extends HorizontalDirectionalBlock implements SimpleWat
                 .instrument(NoteBlockInstrument.BELL)
                 .instabreak()
                 .pushReaction(PushReaction.POPPED)
-                .sound(SoundType.LANTERN));
+                .sound(BlockSoundSets.LANTERN));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(WATERLOGGED, false)
                 .setValue(FACING, Direction.NORTH)
@@ -96,7 +97,7 @@ public class OilPotBlock extends HorizontalDirectionalBlock implements SimpleWat
             ItemStack oilStack = new ItemStack(ModItems.OIL.get(), needOilCount);
             player.setItemInHand(hand, oilStack);
             oilPot.setOilCount(currentOilCount - needOilCount);
-            player.playSound(SoundEvents.LANTERN_HIT, 1.0F, player.getRandom().nextFloat() * 0.2F + 0.8F);
+            player.playSound(SoundEvents.LANTERN.hitSound().orElseThrow().value(), 1.0F, player.getRandom().nextFloat() * 0.2F + 0.8F);
             return InteractionResult.SUCCESS;
         }
 
@@ -112,7 +113,7 @@ public class OilPotBlock extends HorizontalDirectionalBlock implements SimpleWat
             if (!player.isCreative()) {
                 mainHandItem.shrink(addOilCount);
             }
-            player.playSound(SoundEvents.LANTERN_HIT, 1.0F, player.getRandom().nextFloat() * 0.2F + 0.4F);
+            player.playSound(SoundEvents.LANTERN.hitSound().orElseThrow().value(), 1.0F, player.getRandom().nextFloat() * 0.2F + 0.4F);
             return InteractionResult.SUCCESS;
         }
 

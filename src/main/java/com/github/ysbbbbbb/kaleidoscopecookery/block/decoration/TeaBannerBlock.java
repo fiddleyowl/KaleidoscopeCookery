@@ -20,7 +20,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -49,7 +49,7 @@ public class TeaBannerBlock extends FaceAttachedHorizontalDirectionalBlock imple
                 .strength(1.0F)
                 .noCollision()
                 .noOcclusion()
-                .sound(SoundType.WOOD));
+                .sound(BlockSoundSets.WOOD));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(FACE, AttachFace.FLOOR));
@@ -90,7 +90,7 @@ public class TeaBannerBlock extends FaceAttachedHorizontalDirectionalBlock imple
                 if (!previousPattern.isEmpty()) {
                     popResource(level, pos, previousPattern);
                 }
-                level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.WOOL.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }

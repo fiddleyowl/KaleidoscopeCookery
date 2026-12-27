@@ -633,7 +633,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
             }
             this.inputs.set(i, stack.copyWithCount(1));
         }
-        level.playSound(null, this.worldPosition, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 1.0F, 0.5F);
+        level.playSound(null, this.worldPosition, SoundEvents.LANTERN.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 0.5F);
         this.refresh();
     }
 
@@ -659,7 +659,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
                     ItemUtils.getItemToLivingEntity(user, containerItem.getDefaultInstance());
                 }
                 this.inputs.set(i, itemStack.split(1));
-                level.playSound(null, this.worldPosition, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 1.0F, 0.5F);
+                level.playSound(null, this.worldPosition, SoundEvents.LANTERN.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 0.5F);
                 this.refresh();
                 return true;
             }

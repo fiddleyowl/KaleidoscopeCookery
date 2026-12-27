@@ -17,7 +17,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -45,7 +45,7 @@ public class BambooTrayBlock extends Block implements EntityBlock {
                 .mapColor(MapColor.WOOD)
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(0.5F)
-                .sound(SoundType.BAMBOO)
+                .sound(BlockSoundSets.BAMBOO)
                 .noOcclusion()
                 .pushReaction(PushReaction.POPPED)
                 .ignitedByLava());

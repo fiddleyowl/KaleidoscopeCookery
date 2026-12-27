@@ -93,7 +93,7 @@ public class ChoppingBoardBlockEntity extends BaseBlockEntity implements IChoppi
             this.results = recipe.getResults();
             this.refresh();
             level.playSound(null, this.worldPosition,
-                    SoundEvents.WOOD_PLACE,
+                    SoundEvents.WOOD.placeSound().orElseThrow().value(),
                     SoundSource.BLOCKS,
                     1, 1.2F);
             return true;
@@ -113,7 +113,7 @@ public class ChoppingBoardBlockEntity extends BaseBlockEntity implements IChoppi
             }
             this.resetBoardData();
             level.playSound(null, this.worldPosition,
-                    SoundEvents.WOOD_PLACE,
+                    SoundEvents.WOOD.placeSound().orElseThrow().value(),
                     SoundSource.BLOCKS,
                     1, 2 + level.getRandom().nextFloat() * 0.2f);
             return true;
@@ -172,7 +172,7 @@ public class ChoppingBoardBlockEntity extends BaseBlockEntity implements IChoppi
                     this.worldPosition.getZ() + 0.25 + random.nextDouble() / 2,
                     2, 0, 0, 0, 0.1);
             serverLevel.playSound(null, this.worldPosition,
-                    SoundEvents.WOOD_PLACE,
+                    SoundEvents.WOOD.placeSound().orElseThrow().value(),
                     SoundSource.BLOCKS,
                     1, 1.5f + level.getRandom().nextFloat() * 0.4f);
         }

@@ -19,7 +19,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -42,7 +42,7 @@ public class StrungMushroomsBlock extends Block {
                 .mapColor(MapColor.COLOR_BROWN)
                 .noCollision()
                 .instabreak()
-                .sound(SoundType.GRASS)
+                .sound(BlockSoundSets.GRASS)
                 .pushReaction(PushReaction.POPPED));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(IS_HEAD, true)

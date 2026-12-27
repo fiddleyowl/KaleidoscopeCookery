@@ -19,6 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -51,7 +52,7 @@ public class KitchenShelfBlock extends BaseEntityBlock implements EntityBlock {
         super(properties
                 .mapColor(MapColor.WOOD)
                 .strength(2.0F)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .isRedstoneConductor(KitchenShelfBlock::never)
                 .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any()
@@ -201,7 +202,7 @@ public class KitchenShelfBlock extends BaseEntityBlock implements EntityBlock {
         if (blockEntity instanceof KitchenShelfBlockEntity shelf
             && !itemInHand.is(ModItems.KITCHEN_SHELF.get())
             && shelf.interact(player, player.isShiftKeyDown())) {
-            level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.WOOD.hitSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             return InteractionResult.CONSUME;
         }
         return InteractionResult.TRY_WITH_EMPTY_HAND;

@@ -14,6 +14,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.MapColor;
@@ -31,7 +32,7 @@ public class ClayPotMilkTeaBlock extends HorizontalDirectionalBlock {
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.TERRACOTTA_BROWN)
-                .sound(SoundType.DECORATED_POT)
+                .sound(BlockSoundSets.DECORATED_POT)
                 .pushReaction(PushReaction.POPPED)
                 .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.SOUTH));
@@ -42,7 +43,7 @@ public class ClayPotMilkTeaBlock extends HorizontalDirectionalBlock {
         if (!level.isClientSide()) {
             ItemUtils.getItemToLivingEntity(player, new ItemStack(this));
             level.removeBlock(pos, false);
-            level.playSound(null, pos, SoundEvents.DECORATED_POT_BREAK, SoundSource.BLOCKS);
+            level.playSound(null, pos, SoundEvents.DECORATED_POT.breakSound().orElseThrow().value(), SoundSource.BLOCKS);
         }
         return InteractionResult.SUCCESS;
     }

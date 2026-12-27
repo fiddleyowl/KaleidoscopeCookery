@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -45,7 +45,7 @@ public class CandiedSkewerBlock extends HorizontalDirectionalBlock {
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.WOOD)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .pushReaction(PushReaction.POPPED)
                 .lightLevel(state -> lightLevel)
                 .noCollision());
@@ -93,7 +93,7 @@ public class CandiedSkewerBlock extends HorizontalDirectionalBlock {
             }
             // 数量 +1
             level.setBlockAndUpdate(pos, state.setValue(countProperty, count + 1));
-            level.playSound(player, pos, this.soundType.getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            state.getSounds(level).placeSound().ifPresent(sound -> level.playSound(player, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
             if (!player.isCreative()) {
                 held.shrink(1);
             }
@@ -114,7 +114,7 @@ public class CandiedSkewerBlock extends HorizontalDirectionalBlock {
         } else {
             level.setBlockAndUpdate(pos, state.setValue(countProperty, count - 1));
         }
-        level.playSound(player, pos, this.soundType.getBreakSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+        state.getSounds(level).breakSound().ifPresent(sound -> level.playSound(player, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
         return InteractionResult.SUCCESS;
     }
 

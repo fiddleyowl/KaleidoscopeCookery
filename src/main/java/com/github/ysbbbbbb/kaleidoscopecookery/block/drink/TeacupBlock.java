@@ -24,7 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -54,7 +54,7 @@ public class TeacupBlock extends HorizontalDirectionalBlock {
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.WOOD)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .pushReaction(PushReaction.POPPED)
                 .noOcclusion());
 
@@ -123,7 +123,7 @@ public class TeacupBlock extends HorizontalDirectionalBlock {
             int count = state.getValue(cupCount);
             if (count < this.maxCount) {
                 level.setBlockAndUpdate(pos, state.setValue(cupCount, count + 1));
-                level.playSound(player, pos, this.soundType.getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                state.getSounds(level).placeSound().ifPresent(sound -> level.playSound(player, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
                 itemInHand.shrink(1);
                 return InteractionResult.SUCCESS;
             }
@@ -139,7 +139,7 @@ public class TeacupBlock extends HorizontalDirectionalBlock {
                     level.setBlockAndUpdate(pos, state
                             .setValue(cupCount, cupCountNum + 1)
                             .setValue(teaCount, teaCountNum + 1));
-                    level.playSound(player, pos, this.soundType.getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                    state.getSounds(level).placeSound().ifPresent(sound -> level.playSound(player, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
                     itemInHand.shrink(1);
                     return InteractionResult.SUCCESS;
                 }
@@ -167,7 +167,7 @@ public class TeacupBlock extends HorizontalDirectionalBlock {
                         .setValue(teaCount, teaCountNum - 1)
                         .setValue(cupCount, cupCountNum - 1));
             }
-            level.playSound(player, pos, this.soundType.getBreakSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            state.getSounds(level).breakSound().ifPresent(sound -> level.playSound(player, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
             return InteractionResult.SUCCESS;
         }
 
@@ -179,7 +179,7 @@ public class TeacupBlock extends HorizontalDirectionalBlock {
             } else {
                 level.setBlockAndUpdate(pos, state.setValue(cupCount, cupCountNum - 1));
             }
-            level.playSound(player, pos, this.soundType.getBreakSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            state.getSounds(level).breakSound().ifPresent(sound -> level.playSound(player, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
             return InteractionResult.SUCCESS;
         }
 

@@ -9,7 +9,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 
@@ -19,7 +19,7 @@ public class OilBlock extends Block {
                 .mapColor(MapColor.ICE)
                 // 讨个好彩头，考上 985
                 .friction(0.985f)
-                .sound(SoundType.SLIME_BLOCK)
+                .sound(BlockSoundSets.SLIME_BLOCK)
                 .noOcclusion()
                 .isValidSpawn(OilBlock::never)
         );

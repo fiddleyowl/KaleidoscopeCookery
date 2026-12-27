@@ -21,7 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -45,7 +45,7 @@ public class EmptyCupBlock extends HorizontalDirectionalBlock {
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.WOOD)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .pushReaction(PushReaction.POPPED)
                 .noOcclusion());
 
@@ -97,7 +97,7 @@ public class EmptyCupBlock extends HorizontalDirectionalBlock {
                         .setValue(teacupBlock.getCupCountProperty(), currentCount + 1)
                         .setValue(teacupBlock.getTeaCountProperty(), 1)
                         .setValue(FACING, state.getValue(FACING)));
-                level.playSound(player, pos, this.soundType.getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                state.getSounds(level).placeSound().ifPresent(sound -> level.playSound(player, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
                 itemInHand.shrink(1);
                 return InteractionResult.SUCCESS;
             }
@@ -110,7 +110,7 @@ public class EmptyCupBlock extends HorizontalDirectionalBlock {
             int count = state.getValue(CUP_COUNT);
             if (count < MAX_COUNT) {
                 level.setBlockAndUpdate(pos, state.setValue(CUP_COUNT, count + 1));
-                level.playSound(player, pos, this.soundType.getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                state.getSounds(level).placeSound().ifPresent(sound -> level.playSound(player, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
                 itemInHand.shrink(1);
                 return InteractionResult.SUCCESS;
             }
@@ -129,7 +129,7 @@ public class EmptyCupBlock extends HorizontalDirectionalBlock {
                 } else {
                     level.setBlockAndUpdate(pos, state.setValue(CUP_COUNT, cupCountNum - 1));
                 }
-                level.playSound(player, pos, this.soundType.getBreakSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                state.getSounds(level).breakSound().ifPresent(sound -> level.playSound(player, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
                 return InteractionResult.SUCCESS;
             }
         }

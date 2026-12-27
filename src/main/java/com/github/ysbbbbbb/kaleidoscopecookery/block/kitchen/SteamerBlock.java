@@ -26,6 +26,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -65,7 +66,7 @@ public class SteamerBlock extends FallingBlock implements EntityBlock, SimpleWat
                 .instabreak()
                 .noOcclusion()
                 .pushReaction(PushReaction.POPPED)
-                .sound(SoundType.BAMBOO));
+                .sound(BlockSoundSets.BAMBOO));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(HALF, true)

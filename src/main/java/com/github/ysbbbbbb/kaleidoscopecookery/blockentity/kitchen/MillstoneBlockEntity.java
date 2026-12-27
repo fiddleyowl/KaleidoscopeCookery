@@ -374,7 +374,7 @@ public class MillstoneBlockEntity extends BaseBlockEntity implements IMillstone 
         this.progress = Math.max(Math.round(this.rotSpeedTick), 1);
         this.refresh();
         level.playSound(null, this.worldPosition,
-                SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.8f,
+                SoundEvents.STONE.hitSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8f,
                 level.getRandom().nextFloat() * 0.2f + 0.9f);
     }
 

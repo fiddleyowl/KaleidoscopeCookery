@@ -395,7 +395,7 @@ public class TeapotBlockEntity extends BaseBlockEntity implements ITeapot {
             ItemUtils.getItemToLivingEntity(user, drop);
         }
 
-        level.playSound(null, worldPosition, SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 0.6f,
+        level.playSound(null, worldPosition, SoundEvents.LANTERN.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 0.6f,
                 0.8f + level.getRandom().nextFloat() * 0.2F);
         level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 

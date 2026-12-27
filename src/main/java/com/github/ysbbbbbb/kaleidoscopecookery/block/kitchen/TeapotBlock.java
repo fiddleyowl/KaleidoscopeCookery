@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -58,7 +59,7 @@ public class TeapotBlock extends HorizontalDirectionalBlock implements SimpleWat
 
     public TeapotBlock(Properties properties) {
         super(properties
-                .sound(SoundType.LANTERN)
+                .sound(BlockSoundSets.LANTERN)
                 .mapColor(MapColor.COLOR_ORANGE)
                 .noOcclusion()
                 .pushReaction(PushReaction.POPPED)

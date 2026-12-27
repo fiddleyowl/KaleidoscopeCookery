@@ -10,6 +10,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -32,7 +33,7 @@ public class RedLanternStringAnchorBlock extends DirectionalBlock implements Ent
         super(properties
                 .mapColor(MapColor.WOOD)
                 .strength(0.2F)
-                .sound(SoundType.WOOL)
+                .sound(BlockSoundSets.WOOL)
                 .noOcclusion()
                 .noCollision());
         this.registerDefaultState(this.stateDefinition.any()

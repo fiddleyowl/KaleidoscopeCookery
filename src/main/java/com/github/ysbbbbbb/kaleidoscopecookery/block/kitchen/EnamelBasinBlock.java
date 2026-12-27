@@ -21,7 +21,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -59,7 +59,7 @@ public class EnamelBasinBlock extends Block implements SimpleWaterloggedBlock {
                 .mapColor(MapColor.STONE)
                 .instrument(NoteBlockInstrument.BELL)
                 .strength(1.0F, 1.5F)
-                .sound(SoundType.LANTERN));
+                .sound(BlockSoundSets.LANTERN));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(WATERLOGGED, false)
                 .setValue(HAS_LID, true)
@@ -85,19 +85,19 @@ public class EnamelBasinBlock extends Block implements SimpleWaterloggedBlock {
         // 先判断棍子敲
         if (mainHandItem.is(Items.STICK)) {
             float pitch = 0.6F + (float) Math.random() * 0.2F;
-            level.playSound(player, pos, SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 2, pitch);
+            level.playSound(player, pos, SoundEvents.LANTERN.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 2, pitch);
             return InteractionResult.SUCCESS;
         }
         // 再判断开盖
         boolean hasLid = state.getValue(HAS_LID);
         if (hasLid) {
-            level.playSound(player, pos, SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 0.8f, 0.8f);
+            level.playSound(player, pos, SoundEvents.LANTERN.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8f, 0.8f);
             level.setBlockAndUpdate(pos, state.setValue(HAS_LID, false));
             return InteractionResult.SUCCESS;
         }
         // 没有盖子，并且是空手，那么盖上盖子
         if (mainHandItem.isEmpty()) {
-            level.playSound(player, pos, SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 0.8f, 0.4f);
+            level.playSound(player, pos, SoundEvents.LANTERN.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8f, 0.4f);
             level.setBlockAndUpdate(pos, state.setValue(HAS_LID, true));
             return InteractionResult.SUCCESS;
         }
@@ -111,7 +111,7 @@ public class EnamelBasinBlock extends Block implements SimpleWaterloggedBlock {
             // 尝试直接放满
             int needCount = MAX_OIL_COUNT - value;
             int consumeCount = Math.min(needCount, mainHandItem.getCount());
-            level.playSound(player, pos, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 0.8f, 0.8f);
+            level.playSound(player, pos, SoundEvents.HONEY_BLOCK.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8f, 0.8f);
             mainHandItem.shrink(consumeCount);
             level.setBlockAndUpdate(pos, state.setValue(OIL_COUNT, value + consumeCount));
             return InteractionResult.SUCCESS;
@@ -134,7 +134,7 @@ public class EnamelBasinBlock extends Block implements SimpleWaterloggedBlock {
             if (value >= MAX_OIL_COUNT) {
                 return InteractionResult.FAIL;
             }
-            level.playSound(player, pos, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 0.8f, 0.8f);
+            level.playSound(player, pos, SoundEvents.HONEY_BLOCK.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8f, 0.8f);
             KitchenShovelItem.setHasOil(mainHandItem, false);
             level.setBlockAndUpdate(pos, state.setValue(OIL_COUNT, value + 1));
             return InteractionResult.SUCCESS;
@@ -146,7 +146,7 @@ public class EnamelBasinBlock extends Block implements SimpleWaterloggedBlock {
         }
 
         // 取油
-        level.playSound(player, pos, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 0.8f, 1.2F);
+        level.playSound(player, pos, SoundEvents.HONEY_BLOCK.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8f, 1.2F);
         KitchenShovelItem.setHasOil(mainHandItem, true);
         level.setBlockAndUpdate(pos, state.setValue(OIL_COUNT, value - 1));
         return InteractionResult.SUCCESS;
