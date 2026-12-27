@@ -3,12 +3,12 @@ package com.github.ysbbbbbb.kaleidoscopecookery.client.tooltip;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.inventory.tooltip.RecipeItemTooltip;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeItem;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
 
@@ -45,7 +45,7 @@ public class ClientRecipeItemTooltip implements ClientTooltipComponent {
     public void extractImage(Font font, int pX, int pY, int width, int height, GuiGraphicsExtractor guiGraphics) {
         int ingredientsWidth = font.width(ingredientsText);
         int outputWidth = font.width(outputText);
-        int color = ARGB.opaque(ChatFormatting.GRAY.getColor());
+        int color = ARGB.opaque(TextColor.GRAY.getValue());
 
         guiGraphics.text(font, recipeTypeText, pX, pY + 4, color);
 

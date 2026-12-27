@@ -4,7 +4,6 @@ import com.github.ysbbbbbb.kaleidoscopecookery.api.blockentity.ITeapot;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.TeapotBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.serializer.TeapotRecipeSerializer;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -18,11 +17,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
-public class TeapotOverlay implements GuiLayer {
+public class TeapotOverlay implements HudLayer {
     @Override
-    public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public void render(GuiGraphicsExtractor guiGraphics) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         HitResult hitResult = minecraft.hitResult;
@@ -40,7 +39,7 @@ public class TeapotOverlay implements GuiLayer {
 
         int x = guiGraphics.guiWidth() / 2;
         int y = guiGraphics.guiHeight() - 72;
-        if (minecraft.gui.overlayMessageTime > 0) {
+        if (minecraft.gui.hud.overlayMessageTime > 0) {
             y += 12;
         }
 
@@ -79,7 +78,7 @@ public class TeapotOverlay implements GuiLayer {
             return Component.translatable("mco.configure.world.slot.empty");
         }
         Fluid fluid = BuiltInRegistries.FLUID.getValue(id);
-        return Component.translatable(fluid.getFluidType().getDescriptionId());
+        return fluid.getDescription();
     }
 
     private static Component getItemName(ItemStack stack) {

@@ -9,20 +9,32 @@ import com.github.ysbbbbbb.kaleidoscopecookery.client.render.entity.SitRenderer;
 import com.github.ysbbbbbb.kaleidoscopecookery.entity.ScarecrowEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.entity.SitEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.entity.ThrowableBaoziEntity;
-import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber(value = Dist.CLIENT)
 public class ModEntitiesRender {
     @SubscribeEvent
-    public static void onEntityRenderers(EntityRenderersEvent.RegisterRenderers evt) {
-        EntityRenderers.register(SitEntity.TYPE, SitRenderer::new);
-        EntityRenderers.register(ScarecrowEntity.TYPE, ScarecrowRender::new);
-        EntityRenderers.register(ThrowableBaoziEntity.TYPE, ThrownItemRenderer::new);
+    public static void onEntityRenderers(RegisterEvent event) {
+        if (!event.getRegistryKey().equals(ClientRegistries.ENTITY_RENDERER)) {
+            return;
+        }
+        register(event, SitEntity.TYPE, SitRenderer::new);
+        register(event, ScarecrowEntity.TYPE, ScarecrowRender::new);
+        register(event, ThrowableBaoziEntity.TYPE, ThrownItemRenderer::new);
+    }
+
+    private static <T extends Entity> void register(RegisterEvent event, EntityType<T> type, EntityRendererProvider<T> provider) {
+        event.register(ClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), () -> provider);
     }
 
     @SubscribeEvent

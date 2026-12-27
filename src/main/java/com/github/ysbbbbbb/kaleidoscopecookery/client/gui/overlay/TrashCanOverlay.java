@@ -4,12 +4,12 @@ import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.misc.TrashCanBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.entity.SitEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
-import net.minecraft.client.DeltaTracker;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemStackHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -20,14 +20,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.client.gui.GuiLayer;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
-public class TrashCanOverlay implements GuiLayer {
+public class TrashCanOverlay implements HudLayer {
     private static final Identifier TRASH_CAN_OVERLAY = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "textures/gui/trash_can_overlay.png");
 
     @Override
-    public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public void render(GuiGraphicsExtractor guiGraphics) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.gameMode == null || minecraft.gameMode.getPlayerMode() == GameType.SPECTATOR) {
             return;
@@ -79,7 +78,7 @@ public class TrashCanOverlay implements GuiLayer {
     }
 
     private void renderTextureOverlay(GuiGraphicsExtractor guiGraphics, Identifier shaderLocation, float alpha) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, shaderLocation, 0, 0, 0.0F, 0.0F,
+        guiGraphics.blit(GuiPipeline.TEXTURED, shaderLocation, 0, 0, 0.0F, 0.0F,
                 guiGraphics.guiWidth(), guiGraphics.guiHeight(),
                 guiGraphics.guiWidth(), guiGraphics.guiHeight(), ARGB.white(alpha));
     }

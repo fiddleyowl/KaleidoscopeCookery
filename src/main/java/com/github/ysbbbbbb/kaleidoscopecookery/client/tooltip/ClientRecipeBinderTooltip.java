@@ -3,15 +3,14 @@ package com.github.ysbbbbbb.kaleidoscopecookery.client.tooltip;
 import com.github.ysbbbbbb.kaleidoscopecookery.inventory.tooltip.RecipeBinderTooltip;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeItem;
 import com.google.common.collect.Lists;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -26,7 +25,7 @@ public class ClientRecipeBinderTooltip implements ClientTooltipComponent {
     private @Nullable MutableComponent emptyTip = null;
 
     public ClientRecipeBinderTooltip(RecipeBinderTooltip tooltip) {
-        IItemHandler handler = tooltip.handler();
+        var handler = tooltip.handler();
         int selectedSlot = tooltip.selectedSlot();
         for (int i = 0; i < handler.getSlots(); i++) {
             ItemStack stack = handler.getStackInSlot(i);
@@ -64,7 +63,7 @@ public class ClientRecipeBinderTooltip implements ClientTooltipComponent {
     @Override
     public void extractImage(Font font, int pX, int pY, int width, int height, GuiGraphicsExtractor guiGraphics) {
         if (emptyTip != null) {
-            guiGraphics.text(font, emptyTip, pX, pY, ARGB.opaque(ChatFormatting.GRAY.getColor()));
+            guiGraphics.text(font, emptyTip, pX, pY, ARGB.opaque(TextColor.GRAY.getValue()));
             return;
         }
         for (int i = 0; i < entries.size(); i++) {

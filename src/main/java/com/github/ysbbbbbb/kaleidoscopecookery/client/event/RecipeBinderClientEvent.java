@@ -23,7 +23,7 @@ public class RecipeBinderClientEvent {
     public static void onInteractionKeyMappingTriggered(InputEvent.InteractionKeyMappingTriggered event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.screen != null) {
+        if (player == null || mc.gui.screen() != null) {
             return;
         }
 
@@ -70,7 +70,7 @@ public class RecipeBinderClientEvent {
         }
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.screen != null) {
+        if (player == null || mc.gui.screen() != null) {
             return;
         }
         int delta = event.getAccumulatedScrollY() == 0 ? -event.getAccumulatedScrollX() : event.getAccumulatedScrollY();

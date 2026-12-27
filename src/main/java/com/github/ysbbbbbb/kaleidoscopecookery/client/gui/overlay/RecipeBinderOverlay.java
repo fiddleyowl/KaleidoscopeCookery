@@ -3,32 +3,31 @@ package com.github.ysbbbbbb.kaleidoscopecookery.client.gui.overlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModSounds;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemStackHandler;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeBinderItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.network.message.RecipeBinderSelectMessage;
 import com.google.common.collect.Lists;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.items.ItemStackHandler;
 import org.apache.commons.lang3.StringUtils;
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-public class RecipeBinderOverlay implements GuiLayer {
+public class RecipeBinderOverlay implements HudLayer {
     private static final Identifier CARD_TEXTURE = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "textures/gui/recipe_binder_card.png");
     private static final Identifier TEXT_BG_TEXTURE = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "textures/gui/recipe_binder_text_bg.png");
 
@@ -85,7 +84,7 @@ public class RecipeBinderOverlay implements GuiLayer {
         if (ENTRIES.size() <= MAX_VISIBLE) {
             WINDOW_START = 0;
         } else {
-            WINDOW_START = Mth.clamp(CURSOR - MAX_VISIBLE / 2, 0, ENTRIES.size() - MAX_VISIBLE);
+            WINDOW_START = Math.clamp(CURSOR - MAX_VISIBLE / 2, 0, ENTRIES.size() - MAX_VISIBLE);
         }
 
         OPEN_PROGRESS = 0.0F;
@@ -104,7 +103,7 @@ public class RecipeBinderOverlay implements GuiLayer {
         if (!OPEN || ENTRIES.size() <= 1) {
             return;
         }
-        int next = Mth.clamp(CURSOR + direction, 0, ENTRIES.size() - 1);
+        int next = Math.clamp(CURSOR + direction, 0, ENTRIES.size() - 1);
         if (next != CURSOR) {
             CURSOR = next;
             if (ENTRIES.size() > MAX_VISIBLE) {
@@ -157,7 +156,7 @@ public class RecipeBinderOverlay implements GuiLayer {
         }
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.screen != null) {
+        if (player == null || mc.gui.screen() != null) {
             close(player, false);
             return;
         }
@@ -201,16 +200,16 @@ public class RecipeBinderOverlay implements GuiLayer {
     }
 
     @Override
-    public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public void render(GuiGraphicsExtractor guiGraphics) {
         if (!OPEN || ENTRIES.isEmpty()) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.screen != null) {
+        if (mc.player == null || mc.gui.screen() != null) {
             return;
         }
 
-        float partialTick = deltaTracker.getGameTimeDeltaPartialTick(false);
+        float partialTick = guiGraphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         float anim = Mth.lerp(partialTick, PREV_OPEN_PROGRESS, OPEN_PROGRESS);
         float ease = 1.0F - (1.0F - anim) * (1.0F - anim) * (1.0F - anim);
         float slideOffsetY = (1.0F - ease) * 36.0F;
@@ -219,7 +218,7 @@ public class RecipeBinderOverlay implements GuiLayer {
         int total = ENTRIES.size();
         int visibleCount = Math.min(total, MAX_VISIBLE);
         int maxStart = Math.max(0, total - visibleCount);
-        WINDOW_START = Mth.clamp(WINDOW_START, 0, maxStart);
+        WINDOW_START = Math.clamp(WINDOW_START, 0, maxStart);
 
         // 卡片保持固定位置，光标从左往右依次凸起；到达首尾时固定凸起首尾
         int[] visibleIndices = new int[visibleCount];
@@ -275,7 +274,7 @@ public class RecipeBinderOverlay implements GuiLayer {
         poseStack.translate(leftX, cardTopY);
         poseStack.scale(CARD_SCALE, CARD_SCALE);
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CARD_TEXTURE, 0, 0, 0, 0,
+        guiGraphics.blit(GuiPipeline.TEXTURED, CARD_TEXTURE, 0, 0, 0, 0,
                 TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE, selected ? -1 : 0xFFE0DBD1);
 
         // 成品菜图标放置在 32x32 贴图的红框位置 (x=8, y=6)
@@ -321,22 +320,22 @@ public class RecipeBinderOverlay implements GuiLayer {
         int srcInnerH = texH - border * 2;
 
         // 四个角
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, border, border, texW, texH);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + width - border, y, texW - border, 0, border, border, texW, texH);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y + height - border, 0, texH - border, border, border, texW, texH);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + width - border, y + height - border, texW - border, texH - border, border, border, texW, texH);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, border, border, texW, texH);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, x + width - border, y, texW - border, 0, border, border, texW, texH);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, x, y + height - border, 0, texH - border, border, border, texW, texH);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, x + width - border, y + height - border, texW - border, texH - border, border, border, texW, texH);
 
         // 四条边与中心
         if (innerW > 0) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + border, y, border, 0, innerW, border, srcInnerW, border, texW, texH);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + border, y + height - border, border, texH - border, innerW, border, srcInnerW, border, texW, texH);
+            guiGraphics.blit(GuiPipeline.TEXTURED, texture, x + border, y, border, 0, innerW, border, srcInnerW, border, texW, texH);
+            guiGraphics.blit(GuiPipeline.TEXTURED, texture, x + border, y + height - border, border, texH - border, innerW, border, srcInnerW, border, texW, texH);
         }
         if (innerH > 0) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y + border, 0, border, border, innerH, border, srcInnerH, texW, texH);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + width - border, y + border, texW - border, border, border, innerH, border, srcInnerH, texW, texH);
+            guiGraphics.blit(GuiPipeline.TEXTURED, texture, x, y + border, 0, border, border, innerH, border, srcInnerH, texW, texH);
+            guiGraphics.blit(GuiPipeline.TEXTURED, texture, x + width - border, y + border, texW - border, border, border, innerH, border, srcInnerH, texW, texH);
         }
         if (innerW > 0 && innerH > 0) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + border, y + border, border, border, innerW, innerH, srcInnerW, srcInnerH, texW, texH);
+            guiGraphics.blit(GuiPipeline.TEXTURED, texture, x + border, y + border, border, border, innerW, innerH, srcInnerW, srcInnerH, texW, texH);
         }
     }
 

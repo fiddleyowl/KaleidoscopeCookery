@@ -15,13 +15,16 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModRecipes;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.*;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.ItemOwner;
@@ -29,6 +32,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeMap;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -36,19 +41,18 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import org.jspecify.annotations.Nullable;
 
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 
-import static net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR;
+import static net.neoforged.neoforge.client.gui.VanillaHudLayers.CROSSHAIR;
 
 
 @EventBusSubscriber(value = Dist.CLIENT, modid = KaleidoscopeCookery.MOD_ID)
@@ -89,36 +93,46 @@ public class ClientSetupEvent {
     }
 
     @SubscribeEvent
-    public static void registerItemModelProperties(RegisterRangeSelectItemModelPropertyEvent event) {
-        for (ItemModelProperty property : ItemModelProperty.values()) {
-            event.register(property.id, property.type());
+    public static void registerItemModelProperties(RegisterEvent event) {
+        event.register(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, helper -> {
+            for (ItemModelProperty property : ItemModelProperty.values()) {
+                helper.register(property.id, property.type());
+            }
+        });
+    }
+
+    @SubscribeEvent
+    public static void onEntityRenderers(RegisterEvent event) {
+        if (!event.getRegistryKey().equals(ClientRegistries.BLOCK_ENTITY_RENDERER)) {
+            return;
         }
+        register(event, ModBlocks.POT_BE.get(), PotBlockEntityRender::new);
+        register(event, ModBlocks.FRUIT_BASKET_BE.get(), FruitBasketBlockEntityRender::new);
+        register(event, ModBlocks.CHOPPING_BOARD_BE.get(), ChoppingBoardBlockEntityRender::new);
+        register(event, ModBlocks.STOCKPOT_BE.get(), StockpotBlockEntityRender::new);
+        register(event, ModBlocks.KITCHENWARE_RACKS_BE.get(), KitchenwareRacksBlockEntityRender::new);
+        register(event, ModBlocks.KITCHEN_SHELF_BE.get(), KitchenShelfBlockEntityRender::new);
+        register(event, ModBlocks.BAMBOO_TRAY_BE.get(), BambooTrayBlockEntityRender::new);
+        register(event, ModBlocks.CHAIR_BE.get(), ChairBlockEntityRender::new);
+        register(event, ModBlocks.TABLE_BE.get(), TableBlockEntityRender::new);
+        register(event, ModBlocks.SHAWARMA_SPIT_BE.get(), ShawarmaSpitBlockEntityRender::new);
+        register(event, ModBlocks.MILLSTONE_BE.get(), MillstoneBlockEntityRender::new);
+        register(event, ModBlocks.RECIPE_BLOCK_BE.get(), RecipeBlockEntityRender::new);
+        register(event, ModBlocks.STEAMER_BE.get(), SteamerBlockEntityRender::new);
+        register(event, ModBlocks.COLD_CUT_HAM_SLICES_BE.get(), ColdCutHamSlicesBlockEntityRender::new);
+        register(event, ModBlocks.TEAPOT_BE.get(), TeapotBlockEntityRender::new);
+        register(event, ModBlocks.TRASH_CAN_BE.get(), TrashCanBlockEntityRender::new);
+        register(event, ModBlocks.TEA_BANNER_BE.get(), TeaBannerBlockEntityRenderer::new);
+        register(event, ModBlocks.RED_LANTERN_STRING_ANCHOR_BE.get(), RedLanternStringAnchorBlockEntityRenderer::new);
+    }
+
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> void register(
+            RegisterEvent event, BlockEntityType<T> type, BlockEntityRendererProvider<T, S> provider) {
+        event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), () -> provider);
     }
 
     @SubscribeEvent
-    public static void onEntityRenderers(EntityRenderersEvent.RegisterRenderers evt) {
-        BlockEntityRenderers.register(ModBlocks.POT_BE.get(), PotBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.FRUIT_BASKET_BE.get(), FruitBasketBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.CHOPPING_BOARD_BE.get(), ChoppingBoardBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.STOCKPOT_BE.get(), StockpotBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.KITCHENWARE_RACKS_BE.get(), KitchenwareRacksBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.KITCHEN_SHELF_BE.get(), KitchenShelfBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.BAMBOO_TRAY_BE.get(), BambooTrayBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.CHAIR_BE.get(), ChairBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.TABLE_BE.get(), TableBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.SHAWARMA_SPIT_BE.get(), ShawarmaSpitBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.MILLSTONE_BE.get(), MillstoneBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.RECIPE_BLOCK_BE.get(), RecipeBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.STEAMER_BE.get(), SteamerBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.COLD_CUT_HAM_SLICES_BE.get(), ColdCutHamSlicesBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.TEAPOT_BE.get(), TeapotBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.TRASH_CAN_BE.get(), TrashCanBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.TEA_BANNER_BE.get(), TeaBannerBlockEntityRenderer::new);
-        BlockEntityRenderers.register(ModBlocks.RED_LANTERN_STRING_ANCHOR_BE.get(), RedLanternStringAnchorBlockEntityRenderer::new);
-    }
-
-    @SubscribeEvent
-    public static void onRegisterGuiOverlays(RegisterGuiLayersEvent event) {
+    public static void onRegisterGuiOverlays(RegisterHudLayersEvent event) {
         event.registerAbove(CROSSHAIR, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "pot_overlay"), new PotOverlay());
         event.registerAbove(CROSSHAIR, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "teapot_overlay"), new TeapotOverlay());
         event.registerAbove(CROSSHAIR, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "trash_can_overlay"), new TrashCanOverlay());
