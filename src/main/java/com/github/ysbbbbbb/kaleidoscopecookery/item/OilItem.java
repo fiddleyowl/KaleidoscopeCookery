@@ -1,18 +1,10 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.item;
 
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.block.entity.FuelValues;
-import org.jspecify.annotations.Nullable;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class OilItem extends WithTooltipsItem {
     public OilItem(Properties properties) {
-        super(properties, "oil");
-    }
-
-    @Override
-    public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType, FuelValues fuelValues) {
         // 热值同煤炭
-        return 1600;
+        super(properties.cookingFuel(ContextIntProviders.COOKING_TIME_COAL), "oil");
     }
 }

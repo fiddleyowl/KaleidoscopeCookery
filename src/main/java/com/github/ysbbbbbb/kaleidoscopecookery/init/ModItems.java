@@ -5,6 +5,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.item.*;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -96,16 +97,16 @@ public final class ModItems {
 
     // 种子
     public static DeferredItem<Item> TOMATO_SEED = ITEMS.registerItem("tomato_seed",
-            properties -> new WithTooltipsBlockItem(ModBlocks.TOMATO_CROP.get(), properties.useItemDescriptionPrefix(), "crop_seed"));
+            properties -> new WithTooltipsBlockItem(ModBlocks.TOMATO_CROP.get(), properties.compostable(ContextIntProviders.COMPOSTABLE_LOW).useItemDescriptionPrefix(), "crop_seed"));
     public static DeferredItem<Item> CHILI_SEED = ITEMS.registerItem("chili_seed",
-            properties -> new WithTooltipsBlockItem(ModBlocks.CHILI_CROP.get(), properties.useItemDescriptionPrefix(), "crop_seed"));
+            properties -> new WithTooltipsBlockItem(ModBlocks.CHILI_CROP.get(), properties.compostable(ContextIntProviders.COMPOSTABLE_LOW).useItemDescriptionPrefix(), "crop_seed"));
     public static DeferredItem<Item> LETTUCE_SEED = ITEMS.registerItem("lettuce_seed",
-            properties -> new WithTooltipsBlockItem(ModBlocks.LETTUCE_CROP.get(), properties.useItemDescriptionPrefix(), "crop_seed"));
-    public static DeferredItem<Item> RICE_SEED = ITEMS.registerItem("rice", RiceItem::new);
+            properties -> new WithTooltipsBlockItem(ModBlocks.LETTUCE_CROP.get(), properties.compostable(ContextIntProviders.COMPOSTABLE_LOW).useItemDescriptionPrefix(), "crop_seed"));
+    public static DeferredItem<Item> RICE_SEED = ITEMS.registerItem("rice", properties -> new RiceItem(properties.compostable(ContextIntProviders.COMPOSTABLE_LOW)));
     public static DeferredItem<Item> WILD_RICE_SEED = ITEMS.registerItem("wild_rice",
-            properties -> new WithTooltipsBlockItem(ModBlocks.RICE_CROP.get(), properties.useItemDescriptionPrefix(), "crop_seed"));
+            properties -> new WithTooltipsBlockItem(ModBlocks.RICE_CROP.get(), properties.compostable(ContextIntProviders.COMPOSTABLE_LOW).useItemDescriptionPrefix(), "crop_seed"));
     public static DeferredItem<Item> TEA_SEED = ITEMS.registerItem("tea_seed",
-            properties -> new WithTooltipsBlockItem(ModBlocks.TEA_TREE.get(), properties.useItemDescriptionPrefix(), "crop_seed"));
+            properties -> new WithTooltipsBlockItem(ModBlocks.TEA_TREE.get(), properties.compostable(ContextIntProviders.COMPOSTABLE_LOW).useItemDescriptionPrefix(), "crop_seed"));
 
     // 凳子
     public static DeferredItem<Item> COOK_STOOL_OAK = ITEMS.registerItem("cook_stool_oak",
@@ -187,15 +188,15 @@ public final class ModItems {
             properties -> new BlockItem(ModBlocks.EIGHT_IMMORTALS_TABLE.get(), properties.useBlockDescriptionPrefix()));
 
     // 蔬菜食材
-    public static DeferredItem<Item> TOMATO = ITEMS.registerSimpleItem("tomato", properties -> ModFoods.TOMATO.applyTo(properties));
-    public static DeferredItem<Item> RED_CHILI = ITEMS.registerItem("red_chili", properties -> new ChiliItem(2, properties));
-    public static DeferredItem<Item> GREEN_CHILI = ITEMS.registerItem("green_chili", properties -> new ChiliItem(1, properties));
-    public static DeferredItem<Item> LETTUCE = ITEMS.registerSimpleItem("lettuce", properties -> ModFoods.LETTUCE.applyTo(properties));
-    public static DeferredItem<Item> RICE_PANICLE = ITEMS.registerSimpleItem("rice_panicle");
-    public static DeferredItem<Item> FRESH_TEA_LEAVES = ITEMS.registerSimpleItem("fresh_tea_leaves");
-    public static DeferredItem<Item> DRIED_TEA_LEAVES = ITEMS.registerSimpleItem("dried_tea_leaves");
+    public static DeferredItem<Item> TOMATO = ITEMS.registerSimpleItem("tomato", properties -> ModFoods.TOMATO.applyTo(properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static DeferredItem<Item> RED_CHILI = ITEMS.registerItem("red_chili", properties -> new ChiliItem(2, properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static DeferredItem<Item> GREEN_CHILI = ITEMS.registerItem("green_chili", properties -> new ChiliItem(1, properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static DeferredItem<Item> LETTUCE = ITEMS.registerSimpleItem("lettuce", properties -> ModFoods.LETTUCE.applyTo(properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static DeferredItem<Item> RICE_PANICLE = ITEMS.registerSimpleItem("rice_panicle", properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static DeferredItem<Item> FRESH_TEA_LEAVES = ITEMS.registerSimpleItem("fresh_tea_leaves", properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static DeferredItem<Item> DRIED_TEA_LEAVES = ITEMS.registerSimpleItem("dried_tea_leaves", properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
     public static DeferredItem<Item> CATERPILLAR = ITEMS.registerItem("caterpillar",
-            properties -> new WithTooltipsItem(ModFoods.CATERPILLAR.applyTo(properties), "caterpillar"));
+            properties -> new WithTooltipsItem(ModFoods.CATERPILLAR.applyTo(properties.compostable(ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE)), "caterpillar"));
 
     // 果串
     public static DeferredItem<Item> GLOW_BERRY_SKEWER = ITEMS.registerItem("glow_berry_skewer", properties -> new FruitSkewerItem(properties, ModFoods.BERRY_SKEWER));
