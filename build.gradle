@@ -11,6 +11,15 @@ base.archivesName = "kaleidoscopecookery"
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+sourceSets {
+    gameTest {
+        java.setSrcDirs(['src/gametest/java'])
+        resources.setSrcDirs(['src/gametest/resources'])
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
 neoForge {
     version = project.neo_version
     runs {
@@ -35,6 +44,8 @@ neoForge {
         }
         gameTestServer {
             type = "gameTestServer"
+            gameDirectory = project.file('run/gametest')
+            programArguments.addAll '--tests', "${project.mod_id}:*", '--report', '../../build/gametest.xml'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
         data {
@@ -55,6 +66,11 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+        }
+        if (gradle.startParameter.taskNames.any { it.toLowerCase(Locale.ROOT).contains('gametest') }) {
+            cookery_tests {
+                sourceSet sourceSets.gameTest
+            }
         }
     }
 }

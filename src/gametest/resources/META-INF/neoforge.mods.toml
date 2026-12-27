@@ -1,0 +1,14 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "BSD-3-Clause"
+
+[[mods]]
+modId = "cookery_tests"
+version = "1.0.0"
+displayName = "Kaleidoscope Cookery GameTests"
+
+[[dependencies.cookery_tests]]
+modId = "kaleidoscope_cookery"
+type = "required"
+ordering = "AFTER"
+side = "BOTH"

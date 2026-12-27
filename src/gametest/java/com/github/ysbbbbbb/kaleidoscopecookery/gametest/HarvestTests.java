@@ -1,0 +1,194 @@
+package com.github.ysbbbbbb.kaleidoscopecookery.gametest;
+
+import com.github.ysbbbbbb.kaleidoscopecookery.block.crop.RiceCropBlock;
+import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.FruitBasketBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.MillstoneBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.TransmutationLunchBagItem;
+import io.netty.buffer.Unpooled;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.Map;
+import java.util.function.Consumer;
+
+import static net.minecraft.world.InteractionHand.MAIN_HAND;
+
+final class HarvestTests {
+    static void register(Map<String, Consumer<GameTestHelper>> tests) {
+        tests.put("harvest_rice_sickle", HarvestTests::riceSickle);
+        tests.put("millstone_rice", HarvestTests::millstoneRice);
+        tests.put("harvest_tomato_basket", HarvestTests::tomatoBasket);
+        tests.put("harvest_lunch_bag", HarvestTests::lunchBag);
+    }
+
+    private static void place(GameTestHelper h, Player player, BlockPos pos, ItemStack stack) {
+        var target = h.absolutePos(pos);
+        player.setItemInHand(MAIN_HAND, stack);
+        h.useBlock(pos.below(), player, new BlockHitResult(Vec3.atBottomCenterOf(target), Direction.UP, target.below(), false));
+    }
+
+    private static void grow(GameTestHelper h, Player player, BlockPos pos) {
+        var crop = (CropBlock) h.getBlockState(pos).getBlock();
+        player.setItemInHand(MAIN_HAND, new ItemStack(Items.BONE_MEAL, crop.getMaxAge()));
+        for (int i = 0; i < crop.getMaxAge() && !crop.isMaxAge(h.getBlockState(pos)); i++) {
+            h.useBlock(pos, player);
+        }
+        h.assertTrue(crop.isMaxAge(h.getBlockState(pos)), "骨粉催熟作物");
+    }
+
+    private static void riceSickle(GameTestHelper h) {
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        var root = new BlockPos(4, 1, 4);
+        var seed = new ItemStack(ModItems.RICE_SEED.get());
+        h.setBlock(root.below(), Blocks.FARMLAND);
+        place(h, player, root, seed);
+        h.assertBlockPresent(Blocks.AIR, root);
+        h.assertValueEqual(seed.getCount(), 1, "干地种植不消耗稻米");
+        h.setBlock(root, Blocks.WATER);
+        place(h, player, root, seed);
+        h.assertTrue(player.getMainHandItem().isEmpty(), "水田种植消耗一粒稻米");
+        h.assertBlockPresent(ModBlocks.RICE_CROP.get(), root.above());
+        grow(h, player, root.above());
+        h.assertValueEqual(h.getBlockState(root.above(2)).getValue(CropBlock.AGE), 7, "中段施肥使顶部也成熟");
+
+        player.setItemInHand(MAIN_HAND, new ItemStack(ModItems.SICKLE.get()));
+        h.useBlock(root.above(2), player);
+        int panicles = h.getEntities(EntityType.ITEM, root, 1).stream().map(entity -> entity.getItem())
+                .filter(stack -> stack.is(ModItems.RICE_PANICLE.get())).mapToInt(ItemStack::getCount).sum();
+        h.assertTrue(panicles >= 2 && panicles <= 4, "收割顶部只掉落一份稻穗（2 至 4 个）");
+        h.assertItemEntityPresent(ModItems.WILD_RICE_SEED.get(), root, 1);
+        h.assertValueEqual(player.getMainHandItem().getDamageValue(), 1, "挥镰消耗一点耐久");
+        for (int i = 0; i < 3; i++) {
+            var state = h.getBlockState(root.above(i));
+            h.assertTrue(state.is(ModBlocks.RICE_CROP.get()) && state.getValue(RiceCropBlock.LOCATION) == i
+                    && state.getValue(CropBlock.AGE) == 0, "收割后水稻重置至幼苗，第 " + i + " 段");
+        }
+        h.assertTrue(h.getBlockState(root).getValue(RiceCropBlock.WATERLOGGED), "收割后根部保持含水");
+        h.succeed();
+    }
+
+    private static void millstoneRice(GameTestHelper h) {
+        var pos = new BlockPos(7, 1, 7);
+        for (var floor : BlockPos.betweenClosed(pos.offset(-3, -1, -3), pos.offset(3, -1, 3))) {
+            h.setBlock(floor, Blocks.STONE);
+        }
+        h.setBlock(pos, ModBlocks.MILLSTONE.get());
+        var mill = h.getBlockEntity(pos, MillstoneBlockEntity.class);
+        var cow = h.spawnWithNoFreeWill(EntityType.COW, pos.south(2));
+        mill.bindEntity(cow);
+        h.assertTrue(mill.isBoundTo(cow), "牛牵引磨盘");
+        var panicles = new ItemStack(ModItems.RICE_PANICLE.get(), 9);
+        h.assertTrue(mill.onPutItem(h.getLevel(), panicles), "稻穗可以入磨");
+        h.assertFalse(mill.onPutItem(h.getLevel(), panicles), "运转中拒绝第二批");
+        h.assertValueEqual(panicles.getCount(), 1, "一批最多收八穗");
+        h.succeedWhen(() -> {
+            h.assertItemEntityCountIs(ModItems.RICE_SEED.get(), pos, 2, 24);
+            h.assertTrue(mill.getInput().isEmpty() && mill.isOutputEmpty(), "每穗三粒米，落地后磨盘无残留");
+        });
+    }
+
+    private static ItemStack roundTrip(GameTestHelper h, ItemStack stack) {
+        var registries = h.getLevel().registryAccess();
+        var ops = registries.createSerializationContext(NbtOps.INSTANCE);
+        var saved = ItemStack.CODEC.encodeStart(ops, stack).getOrThrow();
+        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries);
+        try {
+            ItemStack.STREAM_CODEC.encode(buf, ItemStack.CODEC.parse(ops, saved).getOrThrow());
+            var received = ItemStack.STREAM_CODEC.decode(buf);
+            h.assertValueEqual(buf.readableBytes(), 0, "容器同步数据完整");
+            return received;
+        } finally {
+            buf.release();
+        }
+    }
+
+    private static void tomatoBasket(GameTestHelper h) {
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        var crop = new BlockPos(2, 1, 2);
+        h.setBlock(crop.below(), Blocks.FARMLAND);
+        place(h, player, crop, new ItemStack(ModItems.TOMATO_SEED.get()));
+        h.assertBlockPresent(ModBlocks.TOMATO_CROP.get(), crop);
+        grow(h, player, crop);
+        player.setItemInHand(MAIN_HAND, ItemStack.EMPTY);
+        h.useBlock(crop, player);
+        h.assertValueEqual(h.getBlockState(crop).getValue(CropBlock.AGE), 5, "徒手采摘后番茄回到第五阶段");
+        h.assertItemEntityCountIs(ModItems.TOMATO.get(), crop, 1, 1);
+
+        var pos = crop.east(4);
+        h.setBlock(pos.below(), Blocks.STONE);
+        place(h, player, pos, new ItemStack(ModItems.FRUIT_BASKET.get()));
+        var tomato = h.getEntities(EntityType.ITEM, crop, 1).getFirst();
+        player.setItemInHand(MAIN_HAND, tomato.getItem().copy());
+        tomato.discard();
+        h.useBlock(pos, player);
+        h.assertTrue(player.getMainHandItem().isEmpty(), "采摘的番茄放入果篮");
+        player.setItemInHand(MAIN_HAND, new ItemStack(Items.STICK));
+        h.useBlock(pos, player);
+        h.getLevel().destroyBlock(h.absolutePos(pos), true, player);
+        var drops = h.getEntities(EntityType.ITEM, pos, 1);
+        h.assertValueEqual(drops.size(), 1, "破坏果篮只掉落一个装好物品的果篮");
+        var packed = roundTrip(h, drops.getFirst().getItem());
+        drops.getFirst().discard();
+        place(h, player, pos, packed);
+
+        var basket = h.getBlockEntity(pos, FruitBasketBlockEntity.class).getItems();
+        var bag = new ItemStack(ModItems.TRANSMUTATION_LUNCH_BAG.get());
+        player.setItemInHand(MAIN_HAND, bag);
+        h.useBlock(pos, player);
+        var food = TransmutationLunchBagItem.getItems(bag).getStackInSlot(0);
+        h.assertTrue(food.is(ModItems.TOMATO.get()) && food.getCount() == 1, "午餐袋收走果篮中保存的一颗番茄");
+        h.assertTrue(basket.getStackInSlot(0).isEmpty() && basket.getStackInSlot(1).is(Items.STICK), "非食物留在果篮");
+        player.setItemInHand(MAIN_HAND, ItemStack.EMPTY);
+        h.useBlock(pos, player);
+        h.assertValueEqual(player.getInventory().countItem(Items.STICK), 1, "空手取回木棍");
+        player.setItemInHand(MAIN_HAND, bag);
+        h.useBlock(pos, player);
+        h.assertTrue(!TransmutationLunchBagItem.hasItems(bag) && basket.getStackInSlot(0).is(ModItems.TOMATO.get()),
+                "对空果篮使用午餐袋，放回番茄并清空袋子");
+        h.succeed();
+    }
+
+    private static void lunchBag(GameTestHelper h) {
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        var bag = new ItemStack(ModItems.TRANSMUTATION_LUNCH_BAG.get());
+        var contents = TransmutationLunchBagItem.getItems(bag);
+        contents.setStackInSlot(0, new ItemStack(ModItems.COOKED_RICE.get(), 2));
+        contents.setStackInSlot(1, PotionContents.createItemStack(Items.POTION, Potions.WATER));
+        contents.setStackInSlot(2, PotionContents.createItemStack(Items.POTION, Potions.WATER));
+        TransmutationLunchBagItem.setItems(bag, contents);
+        bag = roundTrip(h, bag);
+        player.setItemInHand(MAIN_HAND, bag);
+        player.getFoodData().setFoodLevel(14);
+        h.assertTrue(bag.use(h.getLevel(), player, MAIN_HAND).consumesAction(), "饥饿时可以使用午餐袋");
+        bag.finishUsingItem(h.getLevel(), player);
+        player.stopUsingItem();
+        h.assertValueEqual(player.getFoodData().getFoodLevel(), 20, "米饭补满六点饥饿值");
+        h.assertValueEqual(player.getInventory().countItem(Items.BOWL), 1, "只返还一个空碗");
+        h.assertValueEqual(player.getInventory().countItem(Items.GLASS_BOTTLE), 0, "吃饱后立即停止，不再喝药水");
+        h.assertTrue(bag.use(h.getLevel(), player, MAIN_HAND).consumesAction(), "饱食时仍可喝药水");
+        bag.finishUsingItem(h.getLevel(), player);
+        player.stopUsingItem();
+        var remaining = TransmutationLunchBagItem.getItems(bag);
+        h.assertValueEqual(remaining.getStackInSlot(0).getCount(), 1, "饱食时跳过剩余米饭");
+        h.assertTrue(remaining.getStackInSlot(1).isEmpty() && remaining.getStackInSlot(2).is(Items.POTION),
+                "饱食时只喝第一瓶药水");
+        h.assertValueEqual(player.getInventory().countItem(Items.GLASS_BOTTLE), 1, "只返还一个玻璃瓶");
+        h.succeed();
+    }
+}
