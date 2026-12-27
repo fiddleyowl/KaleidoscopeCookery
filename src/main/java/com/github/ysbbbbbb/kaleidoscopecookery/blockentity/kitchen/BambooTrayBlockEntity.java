@@ -25,8 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
+import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
@@ -64,9 +63,9 @@ public class BambooTrayBlockEntity extends BaseBlockEntity implements WorldlyCon
         }
     };
 
-    private final IItemHandlerModifiable[] handlers = Arrays.stream(Direction.values())
-            .map(direction -> new SidedInvWrapper(this, direction))
-            .toArray(IItemHandlerModifiable[]::new);
+    private final WorldlyContainerWrapper[] handlers = Arrays.stream(Direction.values())
+            .map(direction -> new WorldlyContainerWrapper(this, direction))
+            .toArray(WorldlyContainerWrapper[]::new);
 
     public BambooTrayBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlocks.BAMBOO_TRAY_BE.get(), pos, state);
@@ -358,7 +357,7 @@ public class BambooTrayBlockEntity extends BaseBlockEntity implements WorldlyCon
     }
 
     @Nullable
-    public IItemHandlerModifiable getItemHandler(@Nullable Direction side) {
+    public WorldlyContainerWrapper getItemHandler(@Nullable Direction side) {
         return side == null ? null : this.handlers[side.ordinal()];
     }
 

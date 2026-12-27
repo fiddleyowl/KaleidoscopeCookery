@@ -42,8 +42,8 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemHandlerHelper;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemStackHandler;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -365,7 +365,7 @@ public class ScarecrowEntity extends LivingEntity {
     public void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         input.child(HAND_ITEMS_TAG).ifPresent(items -> {
-            ItemStackHandler handler = new ItemStackHandler();
+            ItemStackHandler handler = new ItemStackHandler(this.handItems.size());
             handler.deserialize(items);
             for (int i = 0; i < this.handItems.size(); ++i) {
                 ItemStack stack = handler.getStackInSlot(i);
@@ -375,7 +375,7 @@ public class ScarecrowEntity extends LivingEntity {
             }
         });
         input.child(ARMOR_ITEMS_TAG).ifPresent(items -> {
-            ItemStackHandler handler = new ItemStackHandler();
+            ItemStackHandler handler = new ItemStackHandler(this.armorItems.size());
             handler.deserialize(items);
             for (int i = 0; i < this.armorItems.size(); ++i) {
                 ItemStack stack = handler.getStackInSlot(i);

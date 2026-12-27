@@ -10,8 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemStackHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -87,7 +86,7 @@ public class SpecialRecipeItemEvent {
         }
     }
 
-    private static void addItems(RecipeItemEvent.CheckItem event, IItemHandler items) {
+    private static void addItems(RecipeItemEvent.CheckItem event, ItemStackHandler items) {
         for (int i = 0; i < items.getSlots(); i++) {
             ItemStack slotStack = items.getStackInSlot(i);
             if (!slotStack.isEmpty()) {
@@ -96,7 +95,7 @@ public class SpecialRecipeItemEvent {
         }
     }
 
-    private static void deductItems(RecipeItemEvent.DeductItem event, IItemHandler items) {
+    private static void deductItems(RecipeItemEvent.DeductItem event, ItemStackHandler items) {
         Item needItem = event.getNeedItem();
         for (int i = 0; i < items.getSlots(); i++) {
             int needCount = event.getNeedCount();

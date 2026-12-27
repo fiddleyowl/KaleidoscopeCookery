@@ -48,9 +48,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemHandlerHelper;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemStackHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -85,7 +84,7 @@ public class MillstoneBlockEntity extends BaseBlockEntity implements IMillstone 
     };
 
     // 仅用于 cap，对外暴露给 Create 溜槽/漏斗等，使其能直接投料
-    private final IItemHandler inputHandler = new MillstoneInputHandler(this);
+    private final MillstoneInputHandler inputHandler = new MillstoneInputHandler(this);
     private final ItemStackResourceHandler inputResources = new ItemStackResourceHandler() {
         @Override
         protected ItemStack getStack() {
@@ -521,7 +520,7 @@ public class MillstoneBlockEntity extends BaseBlockEntity implements IMillstone 
         return this.input;
     }
 
-    public IItemHandler getOutputs() {
+    public ItemStackHandler getOutputs() {
         return this.outputs;
     }
 
@@ -549,7 +548,7 @@ public class MillstoneBlockEntity extends BaseBlockEntity implements IMillstone 
         return Math.abs(value) % 360;
     }
 
-    public IItemHandler getInputHandler() {
+    public MillstoneInputHandler getInputHandler() {
         return this.inputHandler;
     }
 

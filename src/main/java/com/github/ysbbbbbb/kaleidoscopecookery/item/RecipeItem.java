@@ -34,6 +34,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.*;
@@ -45,8 +46,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.wrapper.PlayerMainInvWrapper;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import org.jetbrains.annotations.NotNull;
@@ -206,10 +205,10 @@ public class RecipeItem extends BlockItem {
         }
 
         // 开始检查身上的物品
-        IItemHandler inventory = new PlayerMainInvWrapper(player.getInventory());
+        Inventory inventory = player.getInventory();
         Reference2IntMap<Item> supply = new Reference2IntOpenHashMap<>();
-        for (int slot = 0; slot < inventory.getSlots(); slot++) {
-            ItemStack s = inventory.getStackInSlot(slot);
+        for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
+            ItemStack s = inventory.getItem(slot);
             if (s.isEmpty()) {
                 continue;
             }
@@ -253,8 +252,8 @@ public class RecipeItem extends BlockItem {
         // 物品足够，开始扣除物品
         for (Item item : need.keySet()) {
             int needCount = need.getInt(item);
-            for (int i = 0; i < inventory.getSlots(); i++) {
-                ItemStack inSlot = inventory.getStackInSlot(i);
+            for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
+                ItemStack inSlot = inventory.getItem(i);
                 if (inSlot.isEmpty()) {
                     continue;
                 }
@@ -269,10 +268,10 @@ public class RecipeItem extends BlockItem {
                 }
 
                 // 正常扣除
-                inSlot = inventory.getStackInSlot(i);
+                inSlot = inventory.getItem(i);
                 if (inSlot.is(item)) {
                     int extracted = Math.min(needCount, inSlot.getCount());
-                    inventory.extractItem(i, extracted, false);
+                    inventory.removeItem(i, extracted);
                     needCount -= extracted;
                     if (needCount <= 0) {
                         break;

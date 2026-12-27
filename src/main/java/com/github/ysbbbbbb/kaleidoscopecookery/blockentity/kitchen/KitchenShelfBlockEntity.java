@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -252,7 +251,7 @@ public class KitchenShelfBlockEntity extends BaseBlockEntity {
         wasPowered = input.getBooleanOr("WasPowered", false);
     }
 
-    public IItemHandler getItemHandler() {
+    public KitchenShelfItemHandler getItemHandler() {
         return inventory;
     }
 

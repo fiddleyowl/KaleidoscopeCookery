@@ -36,8 +36,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemHandlerHelper;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemStackHandler;
 
 import org.jspecify.annotations.Nullable;
 import java.util.List;
@@ -463,14 +463,14 @@ public class TransmutationLunchBagItem extends Item {
                 CompoundTag compoundTag = buffer.readNbt();
                 ItemStackHandler handler = new ItemStackHandler(MAX_SIZE);
                 if (compoundTag != null) {
-                    handler.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, buffer.registryAccess(), compoundTag));
+                    handler.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, buffer.registries(), compoundTag));
                 }
                 return new TransmutationLunchBagItem.ItemContainer(handler);
             }
 
             @Override
             public void encode(RegistryFriendlyByteBuf buffer, TransmutationLunchBagItem.ItemContainer value) {
-                TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, buffer.registryAccess());
+                TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, buffer.registries());
                 value.items().serialize(output);
                 buffer.writeNbt(output.buildResult());
             }

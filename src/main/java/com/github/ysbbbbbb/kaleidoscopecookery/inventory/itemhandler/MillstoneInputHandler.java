@@ -4,28 +4,24 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.MillstoneBloc
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.container.SimpleInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.items.IItemHandler;
 
 import java.util.Collections;
 
-public class MillstoneInputHandler implements IItemHandler {
+public class MillstoneInputHandler {
     private final MillstoneBlockEntity millstone;
 
     public MillstoneInputHandler(MillstoneBlockEntity millstone) {
         this.millstone = millstone;
     }
 
-    @Override
     public int getSlots() {
         return 1;
     }
 
-    @Override
     public ItemStack getStackInSlot(int slot) {
         return this.millstone.getInput();
     }
 
-    @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
         if (stack.isEmpty()) {
             return ItemStack.EMPTY;
@@ -56,17 +52,14 @@ public class MillstoneInputHandler implements IItemHandler {
         return stack;
     }
 
-    @Override
     public ItemStack extractItem(int slot, int amount, boolean simulate) {
         return ItemStack.EMPTY;
     }
 
-    @Override
     public int getSlotLimit(int slot) {
         return MillstoneBlockEntity.MAX_INPUT_COUNT;
     }
 
-    @Override
     public boolean isItemValid(int slot, ItemStack stack) {
         return true;
     }

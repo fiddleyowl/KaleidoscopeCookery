@@ -26,8 +26,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemHandlerHelper;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemStackHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -89,7 +89,7 @@ public class RecipeBinderItem extends Item {
         if (index < 0 || index >= MAX_SIZE || index >= items.getSlots()) {
             return ItemStack.EMPTY;
         }
-        ItemStack recipe = items.getStackInSlot(index);
+        ItemStack recipe = items.getTemplateInSlot(index).map(template -> template.create()).orElse(ItemStack.EMPTY);
         return canAdd(recipe) ? recipe : ItemStack.EMPTY;
     }
 

@@ -40,7 +40,7 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -126,7 +126,7 @@ public class FruitBasketBlock extends HorizontalDirectionalBlock implements Enti
     @Override
     public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
         if (level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasket) {
-            return ItemHandlerHelper.calcRedstoneFromInventory(fruitBasket.getItems());
+            return ResourceHandlerUtil.getRedstoneSignalFromResourceHandler(fruitBasket.getItemResourceHandler());
         }
         return 0;
     }

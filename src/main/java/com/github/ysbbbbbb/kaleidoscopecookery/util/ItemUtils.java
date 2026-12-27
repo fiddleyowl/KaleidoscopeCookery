@@ -18,8 +18,8 @@ import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.UseRemainder;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemStackHandler;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemHandlerHelper;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.function.Supplier;
@@ -48,7 +48,7 @@ public class ItemUtils {
         }
     }
 
-    public static Pair<Integer, ItemStack> getLastStack(IItemHandler itemHandler) {
+    public static Pair<Integer, ItemStack> getLastStack(ItemStackHandler itemHandler) {
         for (int i = itemHandler.getSlots(); i > 0; i--) {
             int index = i - 1;
             ItemStack stack = itemHandler.getStackInSlot(index);

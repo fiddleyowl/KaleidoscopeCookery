@@ -21,7 +21,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.ItemStackHandler;
 
 import java.util.List;
 import java.util.Optional;
@@ -105,14 +105,14 @@ public class FruitBasketItem extends BlockItem {
                 CompoundTag compoundTag = buffer.readNbt();
                 ItemStackHandler handler = new ItemStackHandler(8);
                 if (compoundTag != null) {
-                    handler.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, buffer.registryAccess(), compoundTag));
+                    handler.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, buffer.registries(), compoundTag));
                 }
                 return new ItemContainer(handler);
             }
 
             @Override
             public void encode(RegistryFriendlyByteBuf buffer, ItemContainer value) {
-                TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, buffer.registryAccess());
+                TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, buffer.registries());
                 value.items().serialize(output);
                 buffer.writeNbt(output.buildResult());
             }
