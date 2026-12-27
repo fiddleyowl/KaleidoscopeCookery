@@ -1,6 +1,5 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.block.decoration;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -26,8 +25,6 @@ import org.jspecify.annotations.Nullable;
 
 public class EightImmortalsTableBlock extends HorizontalDirectionalBlock {
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
-    private static final MapCodec<EightImmortalsTableBlock> CODEC = simpleCodec(EightImmortalsTableBlock::new);
-
     private static final VoxelShape SELECTION_SHAPE = Block.box(0, 0, 0, 16, 16, 16);
     private static final VoxelShape COLLISION_SHAPE = Block.box(0, 12, 0, 16, 16, 16);
 
@@ -156,11 +153,6 @@ public class EightImmortalsTableBlock extends HorizontalDirectionalBlock {
             case RIGHT_TOP -> pos.relative(bottom);
             case LEFT_TOP -> pos.relative(right).relative(bottom);
         };
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     public enum Part implements StringRepresentable {

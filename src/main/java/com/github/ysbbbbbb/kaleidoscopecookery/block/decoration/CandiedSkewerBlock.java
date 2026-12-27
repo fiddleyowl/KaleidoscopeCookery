@@ -2,7 +2,6 @@ package com.github.ysbbbbbb.kaleidoscopecookery.block.decoration;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.google.common.collect.Lists;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
@@ -32,10 +31,6 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public class CandiedSkewerBlock extends HorizontalDirectionalBlock {
-    public static final MapCodec<CandiedSkewerBlock> CODEC = simpleCodec(p -> new CandiedSkewerBlock(p,
-            12, () -> ModItems.CANDIED_GLOW_BERRY_SKEWER.get(), 8, true
-    ));
-
     private static final VoxelShape UPRIGHT_SHAPE_LITTLE = Block.box(0, 0, 0, 16, 20, 16);
     private static final VoxelShape UPRIGHT_SHAPE_HUGE = Block.box(-4, 0, -4, 20, 20, 20);
     private static final VoxelShape SIDE_SHAPE = Block.box(0, 0, 0, 16, 24, 16);
@@ -79,11 +74,6 @@ public class CandiedSkewerBlock extends HorizontalDirectionalBlock {
 
     public Supplier<Item> getItem() {
         return item;
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

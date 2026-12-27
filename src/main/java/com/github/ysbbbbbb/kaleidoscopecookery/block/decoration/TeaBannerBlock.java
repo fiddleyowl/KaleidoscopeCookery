@@ -1,7 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.block.decoration;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.TeaBannerBlockEntity;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -43,8 +42,6 @@ public class TeaBannerBlock extends FaceAttachedHorizontalDirectionalBlock imple
     private static final VoxelShape SOUTH_SHAPE = box(0, 7, 4, 16, 15, 12);
     private static final VoxelShape WEST_SHAPE = box(4, 7, 0, 12, 15, 16);
     private static final VoxelShape EAST_SHAPE = box(4, 7, 0, 12, 15, 16);
-
-    private static final MapCodec<TeaBannerBlock> CODEC = simpleCodec(TeaBannerBlock::new);
 
     public TeaBannerBlock(Properties properties) {
         super(properties
@@ -108,11 +105,6 @@ public class TeaBannerBlock extends FaceAttachedHorizontalDirectionalBlock imple
         }
 
         return InteractionResult.TRY_WITH_EMPTY_HAND;
-    }
-
-    @Override
-    protected MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

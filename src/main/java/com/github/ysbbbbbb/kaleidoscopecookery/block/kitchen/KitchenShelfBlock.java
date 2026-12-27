@@ -3,7 +3,6 @@ package com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.KitchenShelfBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.google.common.collect.Lists;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -40,7 +39,6 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 
 @SuppressWarnings("deprecation")
 public class KitchenShelfBlock extends BaseEntityBlock implements EntityBlock {
-    public static final MapCodec<KitchenShelfBlock> CODEC = simpleCodec(KitchenShelfBlock::new);
     public static final BooleanProperty SNEAK_PLACED = BooleanProperty.create("sneak_placed");
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
 
@@ -64,11 +62,6 @@ public class KitchenShelfBlock extends BaseEntityBlock implements EntityBlock {
 
     private static boolean never(BlockState state, BlockGetter getter, BlockPos pos) {
         return false;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nullable

@@ -1,7 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.block.crop;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -34,7 +33,6 @@ import net.neoforged.neoforge.common.CommonHooks;
 public class TeaTreeBlock extends BushBlock implements BonemealableBlock {
     public static final int MAX_AGE = 5;
     public static final IntegerProperty AGE = IntegerProperty.create("age", 0, MAX_AGE);
-    private static final MapCodec<BushBlock> CODEC = simpleCodec(TeaTreeBlock::new);
     private static final VoxelShape[] SHAPE_BY_AGE = new VoxelShape[]{
             Block.box(3, 0, 3, 13, 4, 13),
             Block.box(3, 0, 3, 13, 5, 13),
@@ -66,11 +64,6 @@ public class TeaTreeBlock extends BushBlock implements BonemealableBlock {
 
     public boolean isMaxAge(BlockState state) {
         return this.getAge(state) >= MAX_AGE;
-    }
-
-    @Override
-    public MapCodec<BushBlock> codec() {
-        return CODEC;
     }
 
     @Override

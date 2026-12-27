@@ -2,7 +2,6 @@ package com.github.ysbbbbbb.kaleidoscopecookery.block.decoration;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.util.VoxelShapeUtils;
 import com.google.common.collect.Lists;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
@@ -36,8 +35,6 @@ import java.util.function.Supplier;
 
 @SuppressWarnings("deprecation")
 public class StackableFoodBlock extends HorizontalDirectionalBlock {
-    protected static final MapCodec<StackableFoodBlock> STACKABLE_FOOD_CODEC = simpleCodec(p -> new StackableFoodBlock(p, 1, () -> Items.AIR));
-
     protected final IntegerProperty countProperty;
     protected final int maxCount;
     protected final Supplier<Item> item;
@@ -135,11 +132,6 @@ public class StackableFoodBlock extends HorizontalDirectionalBlock {
         }
         Direction direction = state.getValue(FACING);
         return this.shapes[count - 1].getOrDefault(direction, super.getShape(state, level, pos, context));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return STACKABLE_FOOD_CODEC;
     }
 
     public static Builder create() {

@@ -1,7 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.block.decoration;
 
 import com.google.common.collect.Lists;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -36,8 +35,6 @@ import java.util.function.Supplier;
 @SuppressWarnings("deprecation")
 public class PlateBlock extends HorizontalDirectionalBlock {
     public static final VoxelShape AABB = Block.box(1, 0, 1, 15, 2, 15);
-    protected static final MapCodec<PlateBlock> PLATE_BLOCK_CODEC = simpleCodec(properties -> new PlateBlock(properties, 1, List.of()));
-
     protected final IntegerProperty servings;
     protected final List<Supplier<Item>> items;
     protected final int maxCount;
@@ -153,8 +150,4 @@ public class PlateBlock extends HorizontalDirectionalBlock {
         return drops;
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return PLATE_BLOCK_CODEC;
-    }
 }

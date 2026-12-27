@@ -2,7 +2,6 @@ package com.github.ysbbbbbb.kaleidoscopecookery.block.drink;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteAnimateTicks;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -27,8 +26,6 @@ import org.jspecify.annotations.Nullable;
 @SuppressWarnings("deprecation")
 public class ClayPotMilkTeaBlock extends HorizontalDirectionalBlock {
     private static final VoxelShape AABB = Block.box(3, 0, 3, 13, 10, 13);
-    private static final MapCodec<ClayPotMilkTeaBlock> CODEC = simpleCodec(ClayPotMilkTeaBlock::new);
-
     public ClayPotMilkTeaBlock(Properties properties) {
         super(properties
                 .forceSolidOn()
@@ -59,11 +56,6 @@ public class ClayPotMilkTeaBlock extends HorizontalDirectionalBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override
