@@ -5,7 +5,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -17,13 +17,13 @@ public class TagEntityType extends EntityTypeTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         this.tag(TagMod.PIG_OIL_SOURCE)
-                .add(EntityType.PIG, EntityType.PIGLIN, EntityType.PIGLIN_BRUTE, EntityType.HOGLIN, EntityType.ZOMBIFIED_PIGLIN, EntityType.ZOGLIN);
+                .add(EntityTypes.PIG, EntityTypes.PIGLIN, EntityTypes.PIGLIN_BRUTE, EntityTypes.HOGLIN, EntityTypes.ZOMBIFIED_PIGLIN, EntityTypes.ZOGLIN);
 
-        this.tag(TagMod.MILLSTONE_BIND_BLACKLIST).add(EntityType.PLAYER);
+        this.tag(TagMod.MILLSTONE_BIND_BLACKLIST).add(EntityTypes.PLAYER);
 
         this.tag(TagMod.RICE_GROWTH_BOOSTER).add(
-                EntityType.COD, EntityType.SALMON, EntityType.TROPICAL_FISH,
-                EntityType.PUFFERFISH, EntityType.TADPOLE, EntityType.AXOLOTL
+                EntityTypes.COD, EntityTypes.SALMON, EntityTypes.TROPICAL_FISH,
+                EntityTypes.PUFFERFISH, EntityTypes.TADPOLE, EntityTypes.AXOLOTL
         );
     }
 }

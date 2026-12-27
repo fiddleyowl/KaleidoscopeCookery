@@ -57,7 +57,7 @@ public class TeacupBlock extends HorizontalDirectionalBlock {
                 .instabreak()
                 .mapColor(MapColor.WOOD)
                 .sound(SoundType.WOOD)
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .noOcclusion());
 
         this.maxCount = maxCount;

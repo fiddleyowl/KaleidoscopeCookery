@@ -114,7 +114,7 @@ public class EightImmortalsTableBlock extends HorizontalDirectionalBlock {
 
     @Override
     public PushReaction getPistonPushReaction(BlockState state) {
-        return PushReaction.BLOCK;
+        return PushReaction.IMMOVEABLE;
     }
 
     @Override

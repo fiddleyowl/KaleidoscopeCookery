@@ -35,7 +35,7 @@ public class ClayPotMilkTeaBlock extends HorizontalDirectionalBlock {
                 .instabreak()
                 .mapColor(MapColor.TERRACOTTA_BROWN)
                 .sound(SoundType.DECORATED_POT)
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.SOUTH));
     }

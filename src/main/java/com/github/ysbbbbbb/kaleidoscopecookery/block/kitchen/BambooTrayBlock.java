@@ -47,7 +47,7 @@ public class BambooTrayBlock extends Block implements EntityBlock {
                 .strength(0.5F)
                 .sound(SoundType.BAMBOO)
                 .noOcclusion()
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .ignitedByLava());
         this.registerDefaultState(this.stateDefinition.any().setValue(STAND, false));
     }

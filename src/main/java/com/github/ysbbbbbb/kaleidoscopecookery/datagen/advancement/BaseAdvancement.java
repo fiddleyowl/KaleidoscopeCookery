@@ -12,6 +12,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
@@ -63,7 +64,7 @@ public class BaseAdvancement {
         AdvancementHolder dangerousChef = makeChallenge(ModItems.OIL.get(), "dangerous_chef")
                 .parent(oil)
                 .addCriterion("kill_piglin_brute", KilledTrigger.TriggerInstance.playerKilledEntity(
-                        EntityPredicate.Builder.entity().of(entityTypes, EntityType.PIGLIN_BRUTE),
+                        EntityPredicate.Builder.entity().of(entityTypes, EntityTypes.PIGLIN_BRUTE),
                         DamageSourcePredicate.Builder.damageType().direct(EntityPredicate.Builder.entity().equipment(
                                 EntityEquipmentPredicate.Builder.equipment().mainhand(
                                         ItemPredicate.Builder.item().of(items, TagMod.KITCHEN_KNIFE))

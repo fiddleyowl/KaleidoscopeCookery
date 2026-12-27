@@ -5,7 +5,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.entity.ai.CatLieOnBlockGoal;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModEffects;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -15,7 +15,7 @@ import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -27,8 +27,8 @@ public class EntityJoinWorldEvent {
     @SubscribeEvent
     public static void onEntityAttributeModification(EntityAttributeModificationEvent event) {
         // 诱饵 AI 需要该属性，末影人沿用原来的 10 格范围。
-        if (!event.has(EntityType.ENDERMAN, Attributes.TEMPT_RANGE)) {
-            event.add(EntityType.ENDERMAN, Attributes.TEMPT_RANGE, 10.0D);
+        if (!event.has(EntityTypes.ENDERMAN, Attributes.TEMPT_RANGE)) {
+            event.add(EntityTypes.ENDERMAN, Attributes.TEMPT_RANGE, 10.0D);
         }
     }
 
@@ -68,7 +68,7 @@ public class EntityJoinWorldEvent {
                     )
             );
 
-            case EnderMan enderMan -> enderMan.goalSelector.addGoal(
+            case Enderman enderMan -> enderMan.goalSelector.addGoal(
                     3, new TemptGoal(
                             enderMan, 1,
                             Ingredient.of(ModItems.CANDIED_CHORUS_FRUIT_SKEWER.get()), false)

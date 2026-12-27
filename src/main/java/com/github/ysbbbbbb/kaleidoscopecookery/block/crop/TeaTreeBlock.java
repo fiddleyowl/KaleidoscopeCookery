@@ -52,7 +52,7 @@ public class TeaTreeBlock extends BushBlock implements BonemealableBlock {
                 .instabreak()
                 .sound(SoundType.CROP)
                 .offsetType(BlockBehaviour.OffsetType.XZ)
-                .pushReaction(PushReaction.DESTROY));
+                .pushReaction(PushReaction.POPPED));
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
     }
 

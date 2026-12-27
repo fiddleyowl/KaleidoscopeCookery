@@ -8,6 +8,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -26,13 +27,13 @@ public class GlobalLootModifier extends GlobalLootModifierProvider {
 
     @Override
     public void start() {
-        addEntityLootModifier("pig", EntityType.PIG);
-        addEntityLootModifier("zombified_piglin", EntityType.ZOMBIFIED_PIGLIN);
-        addEntityLootModifier("piglin", EntityType.PIGLIN);
-        addEntityLootModifier("piglin_brute", EntityType.PIGLIN_BRUTE);
-        addEntityLootModifier("hoglin", EntityType.HOGLIN);
-        addEntityLootModifier("zoglin", EntityType.ZOGLIN);
-        addEntityLootModifier("donkey", EntityType.DONKEY);
+        addEntityLootModifier("pig", EntityTypes.PIG);
+        addEntityLootModifier("zombified_piglin", EntityTypes.ZOMBIFIED_PIGLIN);
+        addEntityLootModifier("piglin", EntityTypes.PIGLIN);
+        addEntityLootModifier("piglin_brute", EntityTypes.PIGLIN_BRUTE);
+        addEntityLootModifier("hoglin", EntityTypes.HOGLIN);
+        addEntityLootModifier("zoglin", EntityTypes.ZOGLIN);
+        addEntityLootModifier("donkey", EntityTypes.DONKEY);
 
         addBlockLootModifier("straw_hat_seed_drop", Blocks.SHORT_GRASS);
     }

@@ -63,7 +63,7 @@ public class TeapotBlock extends HorizontalDirectionalBlock implements SimpleWat
                 .sound(SoundType.LANTERN)
                 .mapColor(MapColor.COLOR_ORANGE)
                 .noOcclusion()
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .randomTicks()
                 .instabreak());
         this.registerDefaultState(this.stateDefinition.any()

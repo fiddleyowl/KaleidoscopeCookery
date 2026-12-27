@@ -44,7 +44,7 @@ public class BaseCropBlock extends CropBlock {
                 .randomTicks()
                 .instabreak()
                 .sound(SoundType.CROP)
-                .pushReaction(PushReaction.DESTROY));
+                .pushReaction(PushReaction.POPPED));
         this.result = result;
         this.seed = seed;
     }

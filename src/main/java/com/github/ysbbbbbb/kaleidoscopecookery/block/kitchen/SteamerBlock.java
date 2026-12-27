@@ -66,7 +66,7 @@ public class SteamerBlock extends FallingBlock implements EntityBlock, SimpleWat
                 .instrument(NoteBlockInstrument.BASEDRUM)
                 .instabreak()
                 .noOcclusion()
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .sound(SoundType.BAMBOO));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)

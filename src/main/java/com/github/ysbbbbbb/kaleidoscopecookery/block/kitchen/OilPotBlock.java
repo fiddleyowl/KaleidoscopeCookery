@@ -51,7 +51,7 @@ public class OilPotBlock extends HorizontalDirectionalBlock implements SimpleWat
                 .mapColor(MapColor.METAL)
                 .instrument(NoteBlockInstrument.BELL)
                 .instabreak()
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .sound(SoundType.LANTERN));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(WATERLOGGED, false)

@@ -49,7 +49,7 @@ public class PlateBlock extends HorizontalDirectionalBlock {
                 .instabreak()
                 .mapColor(MapColor.WOOD)
                 .sound(SoundType.WOOD)
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .noOcclusion());
 
         this.servings = IntegerProperty.create("servings", 0, maxCount);

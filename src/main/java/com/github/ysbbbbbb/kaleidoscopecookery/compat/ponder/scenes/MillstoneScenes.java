@@ -11,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.animal.equine.Donkey;
 import net.minecraft.world.item.ItemStack;
@@ -78,7 +78,7 @@ public class MillstoneScenes {
                 .placeNearTarget();
         scene.idle(25);
         ElementLink<EntityElement> donkey = scene.world().createEntity(
-                lvl -> new Donkey(EntityType.DONKEY, lvl));
+                lvl -> new Donkey(EntityTypes.DONKEY, lvl));
         scene.world().modifyEntity(donkey, (e) -> {
             e.setPos(grid.at(2, 5, 2).getCenter());
         });

@@ -47,7 +47,7 @@ public class ChiliRistraBlock extends Block {
                 .noCollision()
                 .instabreak()
                 .sound(SoundType.GRASS)
-                .pushReaction(PushReaction.DESTROY));
+                .pushReaction(PushReaction.POPPED));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(IS_HEAD, true)
                 .setValue(SHEARED, false));

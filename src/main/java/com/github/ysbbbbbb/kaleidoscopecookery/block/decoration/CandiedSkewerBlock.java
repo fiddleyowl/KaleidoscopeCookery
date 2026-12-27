@@ -51,7 +51,7 @@ public class CandiedSkewerBlock extends HorizontalDirectionalBlock {
                 .instabreak()
                 .mapColor(MapColor.WOOD)
                 .sound(SoundType.WOOD)
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .lightLevel(state -> lightLevel)
                 .noCollision());
 

@@ -17,6 +17,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.parrot.Parrot;
 import org.jspecify.annotations.Nullable;
@@ -48,7 +49,7 @@ public class ScarecrowRender extends LivingEntityRenderer<ScarecrowEntity, Scare
         if (tag.isEmpty()) {
             return;
         }
-        EntityType.byString(tag.getStringOr("id", "")).filter(type -> type == EntityType.PARROT).ifPresent(type -> {
+        EntityType.byString(tag.getStringOr("id", "")).filter(type -> type == EntityTypes.PARROT).ifPresent(type -> {
             ParrotRenderState parrot = new ParrotRenderState();
             parrot.variant = Parrot.Variant.byId(tag.getIntOr("Variant", 0));
             parrot.pose = ParrotModel.Pose.ON_SHOULDER;

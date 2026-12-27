@@ -12,7 +12,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -69,7 +69,7 @@ final class HarvestTests {
 
         player.setItemInHand(MAIN_HAND, new ItemStack(ModItems.SICKLE.get()));
         h.useBlock(root.above(2), player);
-        int panicles = h.getEntities(EntityType.ITEM, root, 1).stream().map(entity -> entity.getItem())
+        int panicles = h.getEntities(EntityTypes.ITEM, root, 1).stream().map(entity -> entity.getItem())
                 .filter(stack -> stack.is(ModItems.RICE_PANICLE.get())).mapToInt(ItemStack::getCount).sum();
         h.assertTrue(panicles >= 2 && panicles <= 4, "收割顶部只掉落一份稻穗（2 至 4 个）");
         h.assertItemEntityPresent(ModItems.WILD_RICE_SEED.get(), root, 1);
@@ -90,7 +90,7 @@ final class HarvestTests {
         }
         h.setBlock(pos, ModBlocks.MILLSTONE.get());
         var mill = h.getBlockEntity(pos, MillstoneBlockEntity.class);
-        var cow = h.spawnWithNoFreeWill(EntityType.COW, pos.south(2));
+        var cow = h.spawnWithNoFreeWill(EntityTypes.COW, pos.south(2));
         mill.bindEntity(cow);
         h.assertTrue(mill.isBoundTo(cow), "牛牵引磨盘");
         var panicles = new ItemStack(ModItems.RICE_PANICLE.get(), 9);
@@ -133,7 +133,7 @@ final class HarvestTests {
         var pos = crop.east(4);
         h.setBlock(pos.below(), Blocks.STONE);
         place(h, player, pos, new ItemStack(ModItems.FRUIT_BASKET.get()));
-        var tomato = h.getEntities(EntityType.ITEM, crop, 1).getFirst();
+        var tomato = h.getEntities(EntityTypes.ITEM, crop, 1).getFirst();
         player.setItemInHand(MAIN_HAND, tomato.getItem().copy());
         tomato.discard();
         h.useBlock(pos, player);
@@ -141,7 +141,7 @@ final class HarvestTests {
         player.setItemInHand(MAIN_HAND, new ItemStack(Items.STICK));
         h.useBlock(pos, player);
         h.getLevel().destroyBlock(h.absolutePos(pos), true, player);
-        var drops = h.getEntities(EntityType.ITEM, pos, 1);
+        var drops = h.getEntities(EntityTypes.ITEM, pos, 1);
         h.assertValueEqual(drops.size(), 1, "破坏果篮只掉落一个装好物品的果篮");
         var packed = roundTrip(h, drops.getFirst().getItem());
         drops.getFirst().discard();

@@ -10,7 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -110,7 +110,7 @@ final class StockpotTests {
             h.assertValueEqual(pot(h).getTakeoutCount(), 2, "两粒米产出两份米饭");
             h.pulseRedstone(POT.north(), 2);
             h.assertFalse(pot(h).hasLid(), "给汤锅通电弹开盖子");
-            var drops = h.getEntities(EntityType.ITEM, POT, 2);
+            var drops = h.getEntities(EntityTypes.ITEM, POT, 2);
             h.assertTrue(drops.size() == 1 && ItemStack.matches(drops.getFirst().getItem(), lid), "只弹出原先的锅盖并保留耐久");
             dispense(h, dispenser, new ItemStack(Items.FLOWER_POT));
         }).thenExecuteAfter(6, () -> {
