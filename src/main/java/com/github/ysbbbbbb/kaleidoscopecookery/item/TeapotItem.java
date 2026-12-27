@@ -47,7 +47,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.client.fluid.FluidTintSource;
-import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import org.apache.commons.lang3.StringUtils;
 
@@ -138,7 +137,7 @@ public class TeapotItem extends BlockItem {
         output.putString(TeapotBlockEntity.TEA_FLUID_ID, key.toString());
         BlockItem.setBlockEntityData(stack, ModBlocks.TEAPOT_BE.get(), output);
 
-        SoundEvent sound = fluid.getFluidType().getSound(user, SoundActions.BUCKET_FILL);
+        SoundEvent sound = fluid.getPickupSound().orElse(null);
         if (sound != null) {
             user.playSound(sound);
         }
@@ -358,7 +357,7 @@ public class TeapotItem extends BlockItem {
             }
             Identifier key = Identifier.parse(fluidId);
             Fluid fluid = BuiltInRegistries.FLUID.getValue(key);
-            tooltip.accept(Component.translatable(fluid.getFluidType().getDescriptionId()).withStyle(ChatFormatting.GRAY));
+            tooltip.accept(Component.translatable(fluid.getDescriptionId()).withStyle(ChatFormatting.GRAY));
         }
 
         ClientLevel level = Minecraft.getInstance().level;

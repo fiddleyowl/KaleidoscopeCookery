@@ -36,7 +36,7 @@ public class FluidSoupBase implements ISoupBase {
 
     private static Fluid getBucketFluid(Item bucketItem) {
         if (bucketItem instanceof BucketItem bucket) {
-            return bucket.content;
+            return bucket.getContent();
         }
         throw new IllegalArgumentException("Item must be a bucket item when fluid is not specified!");
     }
@@ -63,7 +63,7 @@ public class FluidSoupBase implements ISoupBase {
 
     @Override
     public ItemStack getReturnContainer(Level level, @Nullable LivingEntity user, ItemStack soupBase) {
-        SoundEvent sound = user == null ? null : fluid.getFluidType().getSound(user, SoundActions.BUCKET_EMPTY);
+        SoundEvent sound = user == null ? null : fluid.getSound(SoundActions.BUCKET_EMPTY);
         if (sound != null) {
             Vec3 position = user.position();
             level.playSound(null, position.x(), position.y() + 0.5, position.z(),
@@ -79,7 +79,7 @@ public class FluidSoupBase implements ISoupBase {
 
     @Override
     public ItemStack getReturnSoupBase(Level level, @Nullable LivingEntity user, ItemStack container) {
-        SoundEvent sound = user == null ? null : fluid.getFluidType().getSound(user, SoundActions.BUCKET_FILL);
+        SoundEvent sound = user == null ? null : fluid.getPickupSound().orElse(null);
         if (sound != null) {
             Vec3 position = user.position();
             level.playSound(null, position.x(), position.y() + 0.5, position.z(),

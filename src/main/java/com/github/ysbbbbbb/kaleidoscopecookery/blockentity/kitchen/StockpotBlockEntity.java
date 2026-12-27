@@ -60,6 +60,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.SoundActions;
+import net.neoforged.neoforge.registries.datamaps.builtin.FluidTemperature;
+import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
@@ -462,7 +464,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
                 this.refresh();
 
                 if (soupBase instanceof FluidSoupBase fluidSoupBase) {
-                    SoundEvent sound = fluidSoupBase.getFluid().getFluidType().getSound(SoundActions.BUCKET_EMPTY);
+                    SoundEvent sound = fluidSoupBase.getFluid().getSound(SoundActions.BUCKET_EMPTY);
                     if (sound != null) {
                         level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
                     }
@@ -630,7 +632,9 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             ItemUtils.getItemToLivingEntity(user, stack.copy());
             // 如果是流体汤底，且温度过高，玩家会受到伤害
             ISoupBase soupBase = this.getSoupBase();
-            if (soupBase instanceof FluidSoupBase fluidSoupBase && fluidSoupBase.getFluid().getFluidType().getTemperature() > 500) {
+            if (soupBase instanceof FluidSoupBase fluidSoupBase
+                    && fluidSoupBase.getFluid().builtInRegistryHolder().getData(NeoForgeDataMaps.FLUID_TEMPERATURES) instanceof FluidTemperature(int temperature)
+                    && temperature > 500) {
                 user.hurt(level.damageSources().inFire(), 1);
                 ModTrigger.EVENT.get().trigger(user, ModEventTriggerType.HURT_WHEN_TAKEOUT_FROM_STOCKPOT);
             }
