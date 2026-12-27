@@ -2,14 +2,16 @@ package com.github.ysbbbbbb.kaleidoscopecookery.datagen.recipe;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.datagen.builder.MillstoneRecipeBuilder;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.neoforged.neoforge.common.Tags;
 
 public class MillstoneRecipeProvider extends ModRecipeProvider {
-    public MillstoneRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public MillstoneRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     @Override
@@ -195,7 +197,7 @@ public class MillstoneRecipeProvider extends ModRecipeProvider {
                 .save(consumer, "polished_granite_from_granite");
 
         MillstoneRecipeBuilder.builder()
-                .setIngredient(Tags.Items.GRAVELS, this.items)
+                .setIngredient(Tags.BlockItems.GRAVELS.item(), this.items)
                 .setResult(Items.SAND, 1)
                 .save(consumer, "sand_from_gravel");
 
@@ -330,7 +332,7 @@ public class MillstoneRecipeProvider extends ModRecipeProvider {
                 .save(consumer, "quartz_from_quartz_pillar");
 
         MillstoneRecipeBuilder.builder()
-                .setIngredient(Tags.Items.SANDS_RED, this.items)
+                .setIngredient(Tags.BlockItems.SANDS_RED.item(), this.items)
                 .setResult(Items.SMOOTH_RED_SANDSTONE, 1)
                 .save(consumer, "smooth_red_sandstone_from_red_sand");
 
@@ -360,7 +362,7 @@ public class MillstoneRecipeProvider extends ModRecipeProvider {
                 .save(consumer, "red_dye_from_rose_bush");
 
         MillstoneRecipeBuilder.builder()
-                .setIngredient(Tags.Items.SANDS_COLORLESS, this.items)
+                .setIngredient(Tags.BlockItems.SANDS_COLORLESS.item(), this.items)
                 .setResult(Items.SMOOTH_SANDSTONE, 1)
                 .save(consumer, "smooth_sandstone_from_sand");
 

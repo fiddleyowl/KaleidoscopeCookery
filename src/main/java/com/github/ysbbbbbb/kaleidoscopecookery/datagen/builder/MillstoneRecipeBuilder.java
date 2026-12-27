@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
@@ -21,12 +22,13 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 public class MillstoneRecipeBuilder implements RecipeBuilder {
     private static final String NAME = "millstone";
 
     private @Nullable Ingredient ingredient;
-    private ItemStack result = ItemStack.EMPTY;
+    private ItemStackTemplate result;
 
     public static MillstoneRecipeBuilder builder() {
         return new MillstoneRecipeBuilder();
@@ -43,17 +45,17 @@ public class MillstoneRecipeBuilder implements RecipeBuilder {
     }
 
     public MillstoneRecipeBuilder setResult(ItemStack stack) {
-        this.result = stack;
+        this.result = ItemStackTemplate.fromNonEmptyStack(stack);
         return this;
     }
 
     public MillstoneRecipeBuilder setResult(ItemLike itemLike) {
-        this.result = new ItemStack(itemLike);
+        this.result = new ItemStackTemplate(itemLike.asItem());
         return this;
     }
 
     public MillstoneRecipeBuilder setResult(ItemLike itemLike, int count) {
-        this.result = new ItemStack(itemLike, count);
+        this.result = new ItemStackTemplate(itemLike.asItem(), count);
         return this;
     }
 
@@ -68,7 +70,7 @@ public class MillstoneRecipeBuilder implements RecipeBuilder {
     }
 
     public Item getResult() {
-        return this.result.getItem();
+        return this.result.item().value();
     }
 
     @Override
@@ -86,7 +88,7 @@ public class MillstoneRecipeBuilder implements RecipeBuilder {
 
     @Override
     public void save(RecipeOutput recipeOutput, ResourceKey<Recipe<?>> id) {
-        RandomOutput output = new RandomOutput(this.result, 1.0F);
+        RandomOutput output = new RandomOutput(Optional.of(this.result), 1.0F);
         MillstoneRecipe recipe = new MillstoneRecipe(Objects.requireNonNull(this.ingredient), List.of(output));
         recipeOutput.accept(id, recipe, null);
     }

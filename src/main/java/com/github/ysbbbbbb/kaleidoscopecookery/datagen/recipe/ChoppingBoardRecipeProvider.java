@@ -3,14 +3,16 @@ package com.github.ysbbbbbb.kaleidoscopecookery.datagen.recipe;
 import com.github.ysbbbbbb.kaleidoscopecookery.datagen.builder.ChoppingBoardBuilder;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagCommon;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.Recipe;
 
 public class ChoppingBoardRecipeProvider extends ModRecipeProvider {
-    public ChoppingBoardRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public ChoppingBoardRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     @Override
@@ -94,28 +96,28 @@ public class ChoppingBoardRecipeProvider extends ModRecipeProvider {
 
         ChoppingBoardBuilder.builder()
                 .setIngredient(Items.CHICKEN)
-                .setResults(new ItemStack(ModItems.RAW_CUT_SMALL_MEATS.get(), 3), new ItemStack(Items.BONE))
+                .setResultTemplates(new ItemStackTemplate(ModItems.RAW_CUT_SMALL_MEATS.get(), 3), new ItemStackTemplate(Items.BONE))
                 .setCutCount(4)
                 .setModelId(modLoc("raw_chicken"))
                 .save(consumer, "raw_cut_small_meats_from_chicken");
 
         ChoppingBoardBuilder.builder()
                 .setIngredient(Items.COOKED_CHICKEN)
-                .setResults(new ItemStack(ModItems.COOKED_CUT_SMALL_MEATS.get(), 3), new ItemStack(Items.BONE))
+                .setResultTemplates(new ItemStackTemplate(ModItems.COOKED_CUT_SMALL_MEATS.get(), 3), new ItemStackTemplate(Items.BONE))
                 .setCutCount(4)
                 .setModelId(modLoc("cooked_chicken"))
                 .save(consumer, "cooked_cut_small_meats_from_chicken");
 
         ChoppingBoardBuilder.builder()
                 .setIngredient(Items.RABBIT)
-                .setResults(new ItemStack(ModItems.RAW_CUT_SMALL_MEATS.get(), 3), new ItemStack(Items.BONE))
+                .setResultTemplates(new ItemStackTemplate(ModItems.RAW_CUT_SMALL_MEATS.get(), 3), new ItemStackTemplate(Items.BONE))
                 .setCutCount(4)
                 .setModelId(modLoc("raw_rabbit"))
                 .save(consumer, "raw_cut_small_meats_from_rabbit");
 
         ChoppingBoardBuilder.builder()
                 .setIngredient(Items.COOKED_RABBIT)
-                .setResults(new ItemStack(ModItems.COOKED_CUT_SMALL_MEATS.get(), 3), new ItemStack(Items.BONE))
+                .setResultTemplates(new ItemStackTemplate(ModItems.COOKED_CUT_SMALL_MEATS.get(), 3), new ItemStackTemplate(Items.BONE))
                 .setCutCount(4)
                 .setModelId(modLoc("cooked_rabbit"))
                 .save(consumer, "cooked_cut_small_meats_from_rabbit");

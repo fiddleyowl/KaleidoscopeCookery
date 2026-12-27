@@ -5,22 +5,25 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.PlateRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagCommon;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 
 import static com.github.ysbbbbbb.kaleidoscopecookery.init.registry.PlateRegistry.*;
 
 public class ShapelessRecipeProvider extends ModRecipeProvider {
-    public ShapelessRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public ShapelessRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     @Override
@@ -132,7 +135,7 @@ public class ShapelessRecipeProvider extends ModRecipeProvider {
                 .save(consumer, modRecipeKey("end_style_sashimi"));
 
         shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.TUNDRA_STYLE_SASHIMI), 1)
-                .requires(tag(ItemTags.FLOWERS), 2)
+                .requires(tag(BlockItemTags.FLOWERS.item()), 2)
                 .requires(ModItems.SASHIMI.get(), 4)
                 .requires(Items.BOWL)
                 .unlockedBy("has_sashimi", has(ModItems.SASHIMI.get()))
@@ -213,7 +216,7 @@ public class ShapelessRecipeProvider extends ModRecipeProvider {
 
     private void addRiceBowlRecipe(RecipeOutput consumer, ItemLike dish, Item result, String id) {
         Ingredient ingredient = Ingredient.of(dish);
-        RiceBowlRecipe recipe = new RiceBowlRecipe(CraftingBookCategory.MISC, ingredient, result.getDefaultInstance());
+        RiceBowlRecipe recipe = new RiceBowlRecipe(CraftingBookCategory.MISC, ingredient, new ItemStackTemplate(result));
         consumer.accept(modRecipeKey(id), recipe, null);
     }
 

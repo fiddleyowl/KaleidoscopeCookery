@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
@@ -25,7 +26,7 @@ public class ChoppingBoardBuilder implements RecipeBuilder {
     private static final String NAME = "chopping_board";
 
     private @Nullable Ingredient ingredient;
-    private List<ItemStack> results = List.of();
+    private List<ItemStackTemplate> results = List.of();
     private int cutCount = 3;
     private Identifier modelId;
 
@@ -44,21 +45,26 @@ public class ChoppingBoardBuilder implements RecipeBuilder {
     }
 
     public ChoppingBoardBuilder setResult(ItemStack stack) {
-        this.results = List.of(stack);
+        this.results = List.of(ItemStackTemplate.fromNonEmptyStack(stack));
         return this;
     }
 
     public ChoppingBoardBuilder setResult(ItemLike itemLike) {
-        this.results = List.of(new ItemStack(itemLike));
+        this.results = List.of(new ItemStackTemplate(itemLike.asItem()));
         return this;
     }
 
     public ChoppingBoardBuilder setResult(ItemLike itemLike, int count) {
-        this.results = List.of(new ItemStack(itemLike, count));
+        this.results = List.of(new ItemStackTemplate(itemLike.asItem(), count));
         return this;
     }
 
     public ChoppingBoardBuilder setResults(ItemStack... stacks) {
+        this.results = List.of(stacks).stream().map(ItemStackTemplate::fromNonEmptyStack).toList();
+        return this;
+    }
+
+    public ChoppingBoardBuilder setResultTemplates(ItemStackTemplate... stacks) {
         this.results = List.of(stacks);
         return this;
     }
@@ -84,7 +90,7 @@ public class ChoppingBoardBuilder implements RecipeBuilder {
     }
 
     public Item getResult() {
-        return this.results.getFirst().getItem();
+        return this.results.getFirst().item().value();
     }
 
     @Override
@@ -102,7 +108,7 @@ public class ChoppingBoardBuilder implements RecipeBuilder {
 
     @Override
     public void save(RecipeOutput recipeOutput, ResourceKey<Recipe<?>> id) {
-        ChoppingBoardRecipe recipe = new ChoppingBoardRecipe(Objects.requireNonNull(this.ingredient), this.results, this.cutCount, this.modelId);
+        ChoppingBoardRecipe recipe = ChoppingBoardRecipe.fromTemplates(Objects.requireNonNull(this.ingredient), this.results, this.cutCount, this.modelId);
         recipeOutput.accept(id, recipe, null);
     }
 }

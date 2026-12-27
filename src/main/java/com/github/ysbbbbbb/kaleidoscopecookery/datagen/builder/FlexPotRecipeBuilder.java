@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -32,7 +33,7 @@ public class FlexPotRecipeBuilder implements RecipeBuilder {
     private int stirFryCount = 3;
     private Optional<Ingredient> carrier = Optional.empty();
     private List<Ingredient> ingredients = Lists.newArrayList();
-    private ItemStack result = ItemStack.EMPTY;
+    private ItemStackTemplate result;
 
     public FlexPotRecipeBuilder(HolderGetter<Item> items) {
         this.items = items;
@@ -97,27 +98,27 @@ public class FlexPotRecipeBuilder implements RecipeBuilder {
     }
 
     public FlexPotRecipeBuilder setResult(Item result) {
-        this.result = new ItemStack(result);
+        this.result = new ItemStackTemplate(result);
         return this;
     }
 
     public FlexPotRecipeBuilder setResult(Identifier result) {
-        this.result = new ItemStack(BuiltInRegistries.ITEM.getValue(result));
+        this.result = new ItemStackTemplate(BuiltInRegistries.ITEM.getValue(result));
         return this;
     }
 
     public FlexPotRecipeBuilder setResult(Item result, int count) {
-        this.result = new ItemStack(result, count);
+        this.result = new ItemStackTemplate(result, count);
         return this;
     }
 
     public FlexPotRecipeBuilder setResult(Identifier result, int count) {
-        this.result = new ItemStack(BuiltInRegistries.ITEM.getValue(result), count);
+        this.result = new ItemStackTemplate(BuiltInRegistries.ITEM.getValue(result), count);
         return this;
     }
 
     public FlexPotRecipeBuilder setResult(ItemStack result) {
-        this.result = result;
+        this.result = ItemStackTemplate.fromNonEmptyStack(result);
         return this;
     }
 
@@ -132,7 +133,7 @@ public class FlexPotRecipeBuilder implements RecipeBuilder {
     }
 
     public Item getResult() {
-        return this.result.getItem();
+        return this.result.item().value();
     }
 
     @Override
@@ -150,7 +151,7 @@ public class FlexPotRecipeBuilder implements RecipeBuilder {
 
     @Override
     public void save(RecipeOutput recipeOutput, ResourceKey<Recipe<?>> id) {
-        FlexPotRecipe recipe = new FlexPotRecipe(this.time, this.stirFryCount, this.carrier, this.ingredients, this.result);
+        FlexPotRecipe recipe = new FlexPotRecipe(this.time, this.stirFryCount, this.carrier, this.ingredients, Optional.of(this.result));
         recipeOutput.accept(id, recipe, null);
     }
 }

@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
@@ -27,7 +28,7 @@ public class BambooTrayRecipeBuilder implements RecipeBuilder {
     private final BambooTrayRecipe.Subtype subtype;
 
     private @Nullable Ingredient ingredient;
-    private ItemStack result = ItemStack.EMPTY;
+    private ItemStackTemplate result;
     private int duration = BambooTrayRecipeSerializer.DEFAULT_DURATION;
 
     private BambooTrayRecipeBuilder(BambooTrayRecipe.Subtype subtype) {
@@ -58,17 +59,17 @@ public class BambooTrayRecipeBuilder implements RecipeBuilder {
     }
 
     public BambooTrayRecipeBuilder setResult(ItemLike itemLike) {
-        this.result = new ItemStack(itemLike);
+        this.result = new ItemStackTemplate(itemLike.asItem());
         return this;
     }
 
     public BambooTrayRecipeBuilder setResult(ItemLike itemLike, int count) {
-        this.result = new ItemStack(itemLike, count);
+        this.result = new ItemStackTemplate(itemLike.asItem(), count);
         return this;
     }
 
     public BambooTrayRecipeBuilder setResult(ItemStack result) {
-        this.result = result;
+        this.result = ItemStackTemplate.fromNonEmptyStack(result);
         return this;
     }
 
@@ -88,7 +89,7 @@ public class BambooTrayRecipeBuilder implements RecipeBuilder {
     }
 
     public Item getResult() {
-        return this.result.getItem();
+        return this.result.item().value();
     }
 
     @Override

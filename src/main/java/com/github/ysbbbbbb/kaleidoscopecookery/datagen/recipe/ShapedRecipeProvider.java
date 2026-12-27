@@ -2,18 +2,21 @@ package com.github.ysbbbbbb.kaleidoscopecookery.datagen.recipe;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 
 public class ShapedRecipeProvider extends ModRecipeProvider {
-    public ShapedRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public ShapedRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     @Override
@@ -22,7 +25,7 @@ public class ShapedRecipeProvider extends ModRecipeProvider {
                 .pattern("###")
                 .pattern("#F#")
                 .pattern("###")
-                .define('#', Tags.Items.COBBLESTONES)
+                .define('#', Tags.BlockItems.COBBLESTONES.item())
                 .define('F', Items.CAMPFIRE)
                 .unlockedBy("has_campfire", has(Items.CAMPFIRE))
                 .save(consumer, "kaleidoscope_cookery:stove_campfire");
@@ -31,7 +34,7 @@ public class ShapedRecipeProvider extends ModRecipeProvider {
                 .pattern("###")
                 .pattern("#F#")
                 .pattern("###")
-                .define('#', Tags.Items.COBBLESTONES)
+                .define('#', Tags.BlockItems.COBBLESTONES.item())
                 .define('F', Items.SOUL_CAMPFIRE)
                 .unlockedBy("has_soul_campfire", has(Items.SOUL_CAMPFIRE))
                 .save(consumer, "kaleidoscope_cookery:stove_soul_campfire");
@@ -121,7 +124,7 @@ public class ShapedRecipeProvider extends ModRecipeProvider {
                 .pattern("FFF")
                 .pattern("FHF")
                 .pattern("FFF")
-                .define('F', ItemTags.FLOWERS)
+                .define('F', BlockItemTags.FLOWERS.item())
                 .define('H', ModItems.STRAW_HAT.get())
                 .unlockedBy("has_ingot_iron", has(Items.IRON_INGOT))
                 .save(consumer);
@@ -255,7 +258,7 @@ public class ShapedRecipeProvider extends ModRecipeProvider {
                 .pattern(" F ")
                 .pattern("SG ")
                 .pattern("TTT")
-                .define('F', Tags.Items.FENCES_WOODEN)
+                .define('F', Tags.BlockItems.FENCES_WOODEN.item())
                 .define('S', Items.STICK)
                 .define('G', Items.GRINDSTONE)
                 .define('T', Items.SMOOTH_STONE)

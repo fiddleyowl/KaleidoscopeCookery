@@ -1,14 +1,15 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.datagen.recipe;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.datagen.builder.PotRecipeBuilder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import org.jspecify.annotations.Nullable;
@@ -16,8 +17,8 @@ import org.jspecify.annotations.Nullable;
 import static com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems.*;
 
 public class SimplePotRecipeProvider extends ModRecipeProvider {
-    public SimplePotRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public SimplePotRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     @Override
@@ -59,20 +60,18 @@ public class SimplePotRecipeProvider extends ModRecipeProvider {
     public void addSingleItemRecipe(TagKey<Item> inputItem, Item outputItem, String idInput, @Nullable Ingredient carrier, RecipeOutput consumer) {
         for (int i = 1; i <= 9; i++) {
             TagKey<Item>[] inputs = this.getItemsWithCount(inputItem, i);
-            ItemStack output = new ItemStack(outputItem, i);
             String idOutput = this.getRecipeIdWithCount(outputItem, i);
             String id = String.format("%s_to_%s", idInput, idOutput);
-            PotRecipeBuilder.builder(this.items).addInput((Object[]) inputs).setResult(output).setCarrier(carrier).save(consumer, id);
+            PotRecipeBuilder.builder(this.items).addInput((Object[]) inputs).setResult(outputItem, i).setCarrier(carrier).save(consumer, id);
         }
     }
 
     public void addSingleItemRecipe(ItemLike inputItem, Item outputItem, String idInput, @Nullable Ingredient carrier, RecipeOutput consumer) {
         for (int i = 1; i <= 9; i++) {
             ItemLike[] inputs = this.getItemsWithCount(inputItem, i);
-            ItemStack output = new ItemStack(outputItem, i);
             String idOutput = this.getRecipeIdWithCount(outputItem, i);
             String id = String.format("%s_to_%s", idInput, idOutput);
-            PotRecipeBuilder.builder(this.items).addInput((Object[]) inputs).setResult(output).setCarrier(carrier).save(consumer, id);
+            PotRecipeBuilder.builder(this.items).addInput((Object[]) inputs).setResult(outputItem, i).setCarrier(carrier).save(consumer, id);
         }
     }
 }

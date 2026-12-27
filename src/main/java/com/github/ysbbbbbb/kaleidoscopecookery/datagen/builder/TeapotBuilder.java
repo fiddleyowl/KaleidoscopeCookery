@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
@@ -32,7 +33,7 @@ public class TeapotBuilder implements RecipeBuilder {
     private @Nullable Ingredient ingredient;
     private int ingredientCount = TeapotRecipeSerializer.DEFAULT_INGREDIENT_COUNT;
     private int time = TeapotRecipeSerializer.DEFAULT_TIME;
-    private ItemStack result = ItemStack.EMPTY;
+    private ItemStackTemplate result;
 
     public TeapotBuilder(HolderGetter<Item> items) {
         this.items = items;
@@ -81,12 +82,12 @@ public class TeapotBuilder implements RecipeBuilder {
     }
 
     public TeapotBuilder setResult(ItemStack result) {
-        this.result = result;
+        this.result = ItemStackTemplate.fromNonEmptyStack(result);
         return this;
     }
 
     public TeapotBuilder setResult(ItemLike result) {
-        this.result = new ItemStack(result);
+        this.result = new ItemStackTemplate(result.asItem());
         return this;
     }
 
@@ -101,7 +102,7 @@ public class TeapotBuilder implements RecipeBuilder {
     }
 
     public Item getResult() {
-        return this.result.getItem();
+        return this.result.item().value();
     }
 
     @Override

@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -33,7 +34,7 @@ public class PotRecipeBuilder implements RecipeBuilder {
     private int stirFryCount = 3;
     private Optional<Ingredient> carrier = Optional.empty();
     private List<Ingredient> ingredients = Lists.newArrayList();
-    private ItemStack result = ItemStack.EMPTY;
+    private ItemStackTemplate result;
 
     public PotRecipeBuilder(HolderGetter<Item> items) {
         this.items = items;
@@ -98,27 +99,27 @@ public class PotRecipeBuilder implements RecipeBuilder {
     }
 
     public PotRecipeBuilder setResult(Item result) {
-        this.result = new ItemStack(result);
+        this.result = new ItemStackTemplate(result);
         return this;
     }
 
     public PotRecipeBuilder setResult(Identifier result) {
-        this.result = new ItemStack(Objects.requireNonNull(BuiltInRegistries.ITEM.getValue(result)));
+        this.result = new ItemStackTemplate(Objects.requireNonNull(BuiltInRegistries.ITEM.getValue(result)));
         return this;
     }
 
     public PotRecipeBuilder setResult(Item result, int count) {
-        this.result = new ItemStack(result, count);
+        this.result = new ItemStackTemplate(result, count);
         return this;
     }
 
     public PotRecipeBuilder setResult(Identifier result, int count) {
-        this.result = new ItemStack(Objects.requireNonNull(BuiltInRegistries.ITEM.getValue(result)), count);
+        this.result = new ItemStackTemplate(Objects.requireNonNull(BuiltInRegistries.ITEM.getValue(result)), count);
         return this;
     }
 
     public PotRecipeBuilder setResult(ItemStack result) {
-        this.result = result;
+        this.result = ItemStackTemplate.fromNonEmptyStack(result);
         return this;
     }
 
@@ -133,7 +134,7 @@ public class PotRecipeBuilder implements RecipeBuilder {
     }
 
     public Item getResult() {
-        return this.result.getItem();
+        return this.result.item().value();
     }
 
     @Override
@@ -151,6 +152,6 @@ public class PotRecipeBuilder implements RecipeBuilder {
 
     @Override
     public void save(RecipeOutput recipeOutput, ResourceKey<Recipe<?>> id) {
-        recipeOutput.accept(id, new PotRecipe(this.time, this.stirFryCount, this.carrier, this.ingredients, this.result), null);
+        recipeOutput.accept(id, new PotRecipe(this.time, this.stirFryCount, this.carrier, this.ingredients, Optional.of(this.result)), null);
     }
 }

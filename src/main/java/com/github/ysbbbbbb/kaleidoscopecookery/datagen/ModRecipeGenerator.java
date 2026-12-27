@@ -3,36 +3,35 @@ package com.github.ysbbbbbb.kaleidoscopecookery.datagen;
 import com.github.ysbbbbbb.kaleidoscopecookery.datagen.recipe.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.google.common.collect.Lists;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeGenerator extends ModRecipeProvider {
     private final List<ModRecipeProvider> providers = Lists.newArrayList();
 
-    public ModRecipeGenerator(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
-        providers.add(new ChoppingBoardRecipeProvider(registries, output));
-        providers.add(new DecorationRecipeProvider(registries, output));
-        providers.add(new FoodBiteRecipeProvider(registries, output));
-        providers.add(new PotRecipeProvider(registries, output));
-        providers.add(new ShapedRecipeProvider(registries, output));
-        providers.add(new ShapelessRecipeProvider(registries, output));
-        providers.add(new SimpleCookingRecipeProvider(registries, output));
-        providers.add(new SimplePotRecipeProvider(registries, output));
-        providers.add(new StockpotRecipeProvider(registries, output));
-        providers.add(new MillstoneRecipeProvider(registries, output));
-        providers.add(new SteamerRecipeProvider(registries, output));
-        providers.add(new TeapotRecipeProvider(registries, output));
-        providers.add(new BambooTrayRecipeProvider(registries, output));
+    public ModRecipeGenerator(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
+        providers.add(new ChoppingBoardRecipeProvider(recipes, advancements));
+        providers.add(new DecorationRecipeProvider(recipes, advancements));
+        providers.add(new FoodBiteRecipeProvider(recipes, advancements));
+        providers.add(new PotRecipeProvider(recipes, advancements));
+        providers.add(new ShapedRecipeProvider(recipes, advancements));
+        providers.add(new ShapelessRecipeProvider(recipes, advancements));
+        providers.add(new SimpleCookingRecipeProvider(recipes, advancements));
+        providers.add(new SimplePotRecipeProvider(recipes, advancements));
+        providers.add(new StockpotRecipeProvider(recipes, advancements));
+        providers.add(new MillstoneRecipeProvider(recipes, advancements));
+        providers.add(new SteamerRecipeProvider(recipes, advancements));
+        providers.add(new TeapotRecipeProvider(recipes, advancements));
+        providers.add(new BambooTrayRecipeProvider(recipes, advancements));
     }
 
     @Override
@@ -44,22 +43,6 @@ public class ModRecipeGenerator extends ModRecipeProvider {
                 .save(consumer, "netherite_kitchen_knife_smithing");
         for (ModRecipeProvider provider : providers) {
             provider.buildRecipes(consumer);
-        }
-    }
-
-    public static class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-            super(output, registries);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-            return new ModRecipeGenerator(registries, output);
-        }
-
-        @Override
-        public String getName() {
-            return "Recipes";
         }
     }
 }

@@ -2,9 +2,11 @@ package com.github.ysbbbbbb.kaleidoscopecookery.datagen.recipe;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.datagen.builder.BambooTrayRecipeBuilder;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
@@ -12,8 +14,8 @@ public class BambooTrayRecipeProvider extends ModRecipeProvider {
     private static final int DRYING_DURATION = 90 * 20;
     private static final int WETTING_DURATION = 45 * 20;
 
-    public BambooTrayRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public BambooTrayRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     @Override
@@ -71,7 +73,7 @@ public class BambooTrayRecipeProvider extends ModRecipeProvider {
                 .save(consumer, "dirt_to_mud");
         BambooTrayRecipeBuilder.wetting()
                 .setIngredient(Blocks.COPPER_BLOCK.weathering().unaffected())
-                .setResult(Blocks.OXIDIZED_COPPER)
+                .setResult(Blocks.COPPER_BLOCK.weathering().oxidized())
                 .setDuration(WETTING_DURATION)
                 .save(consumer, "copper_block_to_oxidized_copper");
         BambooTrayRecipeBuilder.wetting()
