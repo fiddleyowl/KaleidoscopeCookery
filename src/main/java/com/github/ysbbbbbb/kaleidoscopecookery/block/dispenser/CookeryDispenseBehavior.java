@@ -12,7 +12,7 @@ import java.util.Map;
 public abstract class CookeryDispenseBehavior implements DispenseBehavior {
     private static final Map<Item, List<DispenseBehavior>> BEHAVIORS = new IdentityHashMap<>();
 
-    public static void registerBehavior(Item item, CookeryDispenseBehavior behavior) {
+    public static void registerBehavior(Item item, DispenseBehavior behavior) {
         // 后注册的汤底、容器优先尝试，失败后仍能调用同一物品先前的行为。
         BEHAVIORS.computeIfAbsent(item, key -> new ArrayList<>()).addFirst(behavior);
     }

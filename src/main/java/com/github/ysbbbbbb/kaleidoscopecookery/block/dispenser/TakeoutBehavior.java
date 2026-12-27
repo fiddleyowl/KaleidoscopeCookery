@@ -50,4 +50,15 @@ public class TakeoutBehavior extends CookeryDispenseBehavior {
         }
         return DispenseResult.success(stack);
     }
+
+    @Override
+    public void playAnimation(BlockSource source, Direction facing) {
+        // 锅铲未取到菜时只播放失败音效，烟雾留到成功时播放。
+    }
+
+    @Override
+    public void playSuccessSound(BlockSource source) {
+        super.playSuccessSound(source);
+        super.playAnimation(source, source.state().getValue(DispenserBlock.FACING));
+    }
 }

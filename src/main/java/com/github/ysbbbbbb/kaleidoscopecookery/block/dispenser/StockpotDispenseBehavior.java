@@ -4,6 +4,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.api.recipe.soupbase.ISoupBase;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.soupbase.SoupBaseManager;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.google.common.collect.Sets;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -55,6 +56,8 @@ public final class StockpotDispenseBehavior {
         // 糖葫芦果串
         TakeoutBehavior skewerBehavior = new TakeoutBehavior();
         for (Item skewer : SKEWERS) {
+            // 果串取餐失败时直接弹出，不再尝试其它行为。
+            CookeryDispenseBehavior.registerBehavior(skewer, DropItemDispenseBehavior.INSTANCE);
             CookeryDispenseBehavior.registerBehavior(skewer, skewerBehavior);
         }
     }
