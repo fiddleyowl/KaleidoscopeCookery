@@ -7,6 +7,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModEnchantments;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -45,7 +46,7 @@ import java.util.function.Consumer;
 
 public class SickleItem extends Item {
     public SickleItem(ToolMaterial material, Properties properties) {
-        this(material, properties, createToolProperties());
+        this(material, properties, null);
     }
 
     public SickleItem(ToolMaterial material, Properties properties, Tool toolComponentData) {
@@ -57,17 +58,17 @@ public class SickleItem extends Item {
     public SickleItem(Properties properties) {
         this(properties.durability(2000) // 耐久度
                 .enchantable(5) // 附魔值
-                .repairable(Items.FLINT), createToolProperties());
+                .repairable(Items.FLINT), null);
     }
 
     private SickleItem(Properties properties, Tool toolComponentData) {
-        super(properties.component(DataComponents.TOOL, toolComponentData)
+        super((toolComponentData == null ? properties.delayedComponent(DataComponents.TOOL, SickleItem::createToolProperties)
+                : properties.component(DataComponents.TOOL, toolComponentData))
                 .component(DataComponents.WEAPON, new Weapon(1)));
     }
 
     // 镰刀使用剑的挖掘规则，攻击属性由物品属性决定。
-    private static Tool createToolProperties() {
-        var blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
+    private static Tool createToolProperties(HolderLookup.Provider blocks) {
         return new Tool(List.of(
                 Tool.Rule.minesAndDrops(HolderSet.direct(Blocks.COBWEB.builtInRegistryHolder()), 15.0F),
                 Tool.Rule.overrideSpeed(blocks.getOrThrow(BlockTags.SWORD_INSTANTLY_MINES), Float.MAX_VALUE),
@@ -93,7 +94,7 @@ public class SickleItem extends Item {
             return super.useOn(context);
         }
         Level level = context.getLevel();
-        if (!(level instanceof ServerLevel serverLevel)) {
+        if (!(level instanceof ServerLevel serverLevel) || !(player instanceof ServerPlayer serverPlayer)) {
             return InteractionResult.SUCCESS;
         }
 
@@ -109,7 +110,7 @@ public class SickleItem extends Item {
         for (int x = -radius; x <= radius; x++) {
             for (int y = 0; y <= 1; y++) {
                 for (int z = -radius; z <= radius; z++) {
-                    harvest(pos, x, y, z, level, player, stack);
+                    harvest(pos, x, y, z, serverLevel, serverPlayer, stack);
                 }
             }
         }
@@ -133,7 +134,7 @@ public class SickleItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
-    private boolean harvest(BlockPos pos, int x, int y, int z, Level level, Player player, ItemStack stack) {
+    private boolean harvest(BlockPos pos, int x, int y, int z, ServerLevel level, ServerPlayer player, ItemStack stack) {
         BlockPos newPos = pos.offset(x, y, z);
         if (!level.mayInteract(player, newPos)) {
             return false;
@@ -191,11 +192,9 @@ public class SickleItem extends Item {
 
         // 如果是灌木，直接破坏
         if (block instanceof BushBlock) {
-            if (player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.gameMode.destroyBlock(newPos);
-                level.levelEvent(null, LevelEvent.PARTICLES_DESTROY_BLOCK, newPos, Block.getId(blockState));
-                return true;
-            }
+            player.gameMode.destroyBlock(newPos);
+            level.levelEvent(null, LevelEvent.PARTICLES_DESTROY_BLOCK, newPos, Block.getId(blockState));
+            return true;
         }
         return false;
     }

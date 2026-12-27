@@ -9,7 +9,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.HoeItem;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -30,7 +30,7 @@ public class HoeUseEvent {
         ItemStack stack = event.getItemStack();
 
         // 判断是否为锄头
-        if (!(stack.getItem() instanceof HoeItem)) {
+        if (!stack.is(ItemTags.HOES)) {
             return;
         }
 
