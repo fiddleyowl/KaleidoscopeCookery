@@ -80,7 +80,7 @@ public class MillstoneScenes {
         ElementLink<EntityElement> donkey = scene.world().createEntity(
                 lvl -> new Donkey(EntityTypes.DONKEY, lvl));
         scene.world().modifyEntity(donkey, (e) -> {
-            e.setPos(grid.at(2, 5, 2).getCenter());
+            e.setPos(Vec3.atCenterOf(grid.at(2, 5, 2)));
         });
 
         for (int i = 0; i < 10; i++) {
@@ -97,7 +97,7 @@ public class MillstoneScenes {
         scene.world().modifyEntity(donkey, e -> {
             Vec3 pos = (new Vec3(0.0F, 0.0F, 2.5F))
                     .yRot(0)
-                    .add(millstonePos.getCenter().relative(Direction.DOWN, 0.5f));
+                    .add(Vec3.atCenterOf(millstonePos).relative(Direction.DOWN, 0.5f));
             e.snapTo(pos.x, pos.y, pos.z);
             e.setYBodyRot(-90);
             e.setYHeadRot(-90);
@@ -119,7 +119,7 @@ public class MillstoneScenes {
                 float rot = (j * 1.8f) % 360;
                 Vec3 pos = (new Vec3(0.0F, 0.0F, 2.5F))
                         .yRot(rot * ((float) Math.PI / 180F))
-                        .add(millstonePos.getCenter().relative(Direction.DOWN, 0.5f));
+                        .add(Vec3.atCenterOf(millstonePos).relative(Direction.DOWN, 0.5f));
                 Vec3 vec = new Vec3(pos.x() - pre.get().x(),
                         0,
                         pos.z() - pre.get().z());

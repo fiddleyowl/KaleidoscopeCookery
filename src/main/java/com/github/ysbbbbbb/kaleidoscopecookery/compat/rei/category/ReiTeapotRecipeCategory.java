@@ -110,7 +110,7 @@ public class ReiTeapotRecipeCategory implements DisplayCategory<ReiTeapotRecipeC
         ClientSetupEvent.getRecipeMap().byType(ModRecipes.TEAPOT_RECIPE)
                 .forEach(r -> {
                     Fluid fluid = BuiltInRegistries.FLUID.getValue(r.value().teaFluid());
-                    Item bucket = fluid.getBucket();
+                    Item bucket = BuiltInRegistries.ITEM.getValue(fluid.getBucket());
                     List<EntryIngredient> fluidInput = ReiUtil.ofItems(bucket);
                     EntryIngredient ingredient = ReiUtil.ofIngredient(r.value().ingredient()).map(entry -> {
                         ItemStack stack = entry.castValue();

@@ -76,7 +76,7 @@ public class TeapotRecipeCategory implements IRecipeCategory<RecipeHolder<Teapot
         ItemStack output = recipe.result().copyWithCount(TeapotRecipe.OUTPUT_COUNT);
 
         Fluid fluid = BuiltInRegistries.FLUID.getValue(recipe.teaFluid());
-        Item bucket = fluid.getBucket();
+        Item bucket = BuiltInRegistries.ITEM.getValue(fluid.getBucket());
 
         builder.addSlot(RecipeIngredientRole.INPUT, 65, 0).setStandardSlotBackground().addItemLike(bucket);
         var inputSlot = builder.addSlot(RecipeIngredientRole.INPUT, 83, 0).setStandardSlotBackground();
