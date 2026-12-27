@@ -13,6 +13,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.item.KitchenShovelItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.OilPotItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.Quality;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -20,6 +21,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.ArrayList;
@@ -33,6 +37,7 @@ final class CookingTests {
     static void register(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("cooking_chopping_board", CookingTests::choppingBoard);
         tests.put("cooking_oil_sources", CookingTests::oilSources);
+        tests.put("cooking_shovel_block_use", CookingTests::shovelBlockUse);
         tests.put("cooking_shovel_and_serving", CookingTests::shovelAndServing);
         tests.put("cooking_too_few_stirs", CookingTests::tooFewStirs);
         tests.put("cooking_flex_quality", h -> slimeBallMeal(h, 4, 3));
@@ -97,6 +102,32 @@ final class CookingTests {
         KitchenShovelItem.setHasOil(shovel, true);
         use(h, player, shovel);
         h.assertTrue(pot.hasOil() && !KitchenShovelItem.hasOil(shovel) && !shovel.isEmpty(), "锅铲只转移油");
+        h.succeed();
+    }
+
+    private static void shovelBlockUse(GameTestHelper h) {
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        var shovel = new ItemStack(ModItems.KITCHEN_SHOVEL.get());
+        KitchenShovelItem.setHasOil(shovel, true);
+        h.setBlock(POS, Blocks.CAMPFIRE);
+        use(h, player, shovel);
+        h.assertFalse(h.getBlockState(POS).getValue(CampfireBlock.LIT), "锅铲扑灭营火");
+        h.assertFalse(KitchenShovelItem.hasOil(shovel), "扑灭营火后清除锅铲上的油");
+        h.assertValueEqual(shovel.getDamageValue(), 1, "扑灭营火只消耗一点耐久");
+
+        KitchenShovelItem.setHasOil(shovel, true);
+        h.useBlock(POS, player);
+        h.assertTrue(KitchenShovelItem.hasOil(shovel) && shovel.getDamageValue() == 1, "再次点击熄灭的营火不耗油或耐久");
+        h.setBlock(POS, Blocks.SOUL_CAMPFIRE);
+        var pos = h.absolutePos(POS);
+        h.useBlock(POS, player, new BlockHitResult(Vec3.atBottomCenterOf(pos), Direction.DOWN, pos, false));
+        h.assertTrue(h.getBlockState(POS).getValue(CampfireBlock.LIT)
+                && KitchenShovelItem.hasOil(shovel) && shovel.getDamageValue() == 1, "点击底面不灭火也不消耗");
+
+        h.setBlock(POS, Blocks.DIRT);
+        h.useBlock(POS, player);
+        h.assertBlockPresent(Blocks.DIRT_PATH, POS);
+        h.assertTrue(!KitchenShovelItem.hasOil(shovel) && shovel.getDamageValue() == 2, "铲出土径清油并消耗一点耐久");
         h.succeed();
     }
 

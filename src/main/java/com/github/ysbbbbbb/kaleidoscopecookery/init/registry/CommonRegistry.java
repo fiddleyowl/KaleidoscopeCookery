@@ -21,6 +21,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.compat.harvest.HarvestCompat;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModSoupBases;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.BowlFoodBlockItem;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.KitchenShovelItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.PlateBlockItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.TeacupItem;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -35,7 +36,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.DefaultDataComponentsBoundEvent;
+import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber(modid = KaleidoscopeCookery.MOD_ID)
@@ -56,6 +59,7 @@ public class CommonRegistry {
         event.enqueueWork(ModSoupBases::registerAll);
         event.enqueueWork(CommonRegistry::modCompat);
         event.enqueueWork(CommonRegistry::addDispenserBehavior);
+        event.enqueueWork(() -> NeoForge.EVENT_BUS.addListener(UseItemOnBlockEvent.class, KitchenShovelItem::onUseCampfire));
     }
 
     @SubscribeEvent
