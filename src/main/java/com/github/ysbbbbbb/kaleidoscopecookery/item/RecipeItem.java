@@ -272,6 +272,7 @@ public class RecipeItem extends BlockItem {
                 if (inSlot.is(item)) {
                     int extracted = Math.min(needCount, inSlot.getCount());
                     inventory.removeItem(i, extracted);
+                    inventory.setChanged();
                     needCount -= extracted;
                     if (needCount <= 0) {
                         break;

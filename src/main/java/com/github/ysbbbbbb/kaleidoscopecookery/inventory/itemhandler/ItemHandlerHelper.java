@@ -11,6 +11,18 @@ import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 public final class ItemHandlerHelper {
+    // 26.4 的 ResourceHandlerUtil 只对非空槽取平均，旧果篮需要按全部槽位计算。
+    public static int calcRedstoneFromInventory(ItemStackHandler inventory) {
+        float fullness = 0;
+        for (int slot = 0; slot < inventory.getSlots(); slot++) {
+            ItemStack stack = inventory.getStackInSlot(slot);
+            if (!stack.isEmpty()) {
+                fullness += (float) stack.getCount() / Math.min(inventory.getSlotLimit(slot), stack.getMaxStackSize());
+            }
+        }
+        return fullness == 0 ? 0 : 1 + (int) (fullness / inventory.getSlots() * 14);
+    }
+
     public static ItemStack insertItemStacked(ItemStackHandler inventory, ItemStack stack, boolean simulate) {
         if (stack.isEmpty()) {
             return ItemStack.EMPTY;
